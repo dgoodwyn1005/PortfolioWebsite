@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/supabase/require-admin"
 import { getStripe } from "@/lib/stripe"
 import { NextRequest, NextResponse } from "next/server"
 
@@ -59,6 +60,9 @@ export async function GET() {
 
 // Create a new product
 export async function POST(request: NextRequest) {
+  const denied = await requireAdmin()
+  if (denied) return denied
+
   try {
     const stripe = await getStripe()
     const { name, description, price, image_url } = await request.json()
@@ -82,6 +86,9 @@ export async function POST(request: NextRequest) {
 
 // Update an existing product
 export async function PUT(request: NextRequest) {
+  const denied = await requireAdmin()
+  if (denied) return denied
+
   try {
     const stripe = await getStripe()
     const { id, name, description, price, image_url } = await request.json()
@@ -112,6 +119,9 @@ export async function PUT(request: NextRequest) {
 
 // Archive a product (Stripe doesn't allow true deletion)
 export async function DELETE(request: NextRequest) {
+  const denied = await requireAdmin()
+  if (denied) return denied
+
   try {
     const stripe = await getStripe()
     const { searchParams } = new URL(request.url)
