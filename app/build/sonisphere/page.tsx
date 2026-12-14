@@ -47,7 +47,7 @@ export default async function SonispherePage() {
             <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.6fr)] lg:items-end">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-violet-300">Flagship / Software × Music</p>
-                <h1 className="mt-5 text-[clamp(3.2rem,11vw,9rem)] font-semibold leading-[0.86] tracking-[-0.07em]">Sonisphere<span className="block text-violet-300">.</span></h1>
+                <h1 className="mt-5 text-[clamp(2.65rem,10.5vw,8.5rem)] font-semibold leading-[0.86] tracking-[-0.07em]">Sonisphere<span className="text-violet-300">.</span></h1>
               </div>
               <div className="pb-2">
                 <p className="text-3xl font-medium tracking-tight sm:text-4xl">Music, made spatial.</p>
@@ -68,7 +68,7 @@ export default async function SonispherePage() {
                 {["01 / Load the live demo", "02 / Choose Play demo inside the stage", "03 / Generate a new world or go fullscreen"].map(step => <p key={step}>{step}</p>)}
               </div>
             </div>
-            <p className="mt-4 text-xs text-slate-400">The stage loads only when requested. Audio and rendering stop when you close it or leave its viewport. No microphone or sign-in required.</p>
+            <p className="mt-4 text-xs text-slate-400">The stage loads only when requested. The embedded session closes when you leave its viewport. No microphone or sign-in required.</p>
           </div>
         </section>
 
