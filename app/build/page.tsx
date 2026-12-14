@@ -98,7 +98,7 @@ export default async function BuildPage() {
                 </h1>
 
                 {wyntech && <Link href="/wyntech#contact" className="mr-4 mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-medium text-background">Start a project <ArrowUpRight className="size-4" aria-hidden="true" /></Link>}
-                {flagship && <Link href="#sonisphere" className="mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4">Explore Sonisphere <ArrowDown className="size-4" aria-hidden="true" /></Link>}
+                {flagship && <Link href="/build/sonisphere" className="mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4">Explore Sonisphere <ArrowUpRight className="size-4" aria-hidden="true" /></Link>}
 
                 <div className="mt-12 grid overflow-hidden border border-border/70 bg-border/70 sm:grid-cols-3">
                   {[
