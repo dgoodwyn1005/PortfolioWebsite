@@ -60,8 +60,12 @@ const navLinks = [
 
 export function CompanyNavbar({
   company,
+  hasPortfolio = true,
+  hasTestimonials = true,
 }: {
   company: Company
+  hasPortfolio?: boolean
+  hasTestimonials?: boolean
 }) {
   const [isOpen, setIsOpen] =
     useState(false)
@@ -141,6 +145,8 @@ export function CompanyNavbar({
     }
   }, [isOpen])
 
+  const visibleLinks = navLinks.filter(link => (link.href !== "#portfolio" || hasPortfolio) && (link.href !== "#testimonials" || hasTestimonials))
+
   const commercialLabel =
     company.slug === "wynora"
       ? "Request Booking"
@@ -203,6 +209,7 @@ export function CompanyNavbar({
 
             <Link
               href={`/${company.slug}`}
+              aria-label={`${company.name} home`}
               className="flex min-w-0 items-center gap-2"
             >
               {company.logo_url ? (
@@ -229,7 +236,7 @@ export function CompanyNavbar({
           </div>
 
           <div className="hidden items-center gap-1 lg:flex">
-            {navLinks.map(
+            {visibleLinks.map(
               (link) => (
                 <a
                   key={link.name}
@@ -366,7 +373,7 @@ export function CompanyNavbar({
           >
             <div className="max-h-[calc(100dvh-4rem)] space-y-2 overflow-y-auto px-4 pb-6 pt-3">
               {mounted && <button type="button" onClick={toggleTheme} className="flex min-h-11 items-center gap-2 text-sm min-[400px]:hidden">{resolvedTheme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />} Switch theme</button>}
-              {navLinks.map(
+              {visibleLinks.map(
                 (link) => (
                   <a
                     key={link.name}
