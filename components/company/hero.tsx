@@ -1,5 +1,6 @@
 "use client"
 
+import { useReducedMotion } from "@/lib/use-reduced-motion"
 import { motion } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -16,9 +17,11 @@ interface Company {
 }
 
 export function CompanyHero({ company }: { company: Company }) {
+  const reduceMotion = useReducedMotion()
+  const hasImage = Boolean(company.hero_background_image)
   return (
     <section 
-      className="min-h-screen flex items-center justify-center relative overflow-hidden bg-cover bg-center"
+      className="min-h-[100svh] flex items-center justify-center relative overflow-hidden bg-cover bg-center"
       style={{
         backgroundImage: company.hero_background_image 
           ? `url('${company.hero_background_image}')` 
@@ -41,14 +44,14 @@ export function CompanyHero({ company }: { company: Company }) {
 
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24 relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="text-center"
         >
           {company.logo_url && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.1 }}
               className="mb-8"
@@ -62,46 +65,46 @@ export function CompanyHero({ company }: { company: Company }) {
           )}
 
           <motion.p
-            initial={{ opacity: 0 }}
+            initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
             className="text-sm uppercase tracking-widest mb-4"
-            style={{ color: company.primary_color }}
+            style={{ color: hasImage ? "#ffffff" : company.primary_color }}
           >
             {company.tagline}
           </motion.p>
 
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground mb-6 text-balance"
+            className={`text-4xl md:text-6xl lg:text-7xl font-bold mb-6 text-balance ${hasImage ? "text-white" : "text-foreground"}`}
           >
             {company.hero_title}
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0 }}
+            initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4 }}
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 text-pretty"
+            className={`text-lg md:text-xl max-w-2xl mx-auto mb-8 text-pretty ${hasImage ? "text-white/85" : "text-muted-foreground"}`}
           >
             {company.hero_subtitle}
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
-            <Button size="lg" className="text-white" style={{ backgroundColor: company.primary_color }} asChild>
+            <Button size="lg" className="min-h-12 bg-foreground text-background" asChild>
               <a href="#contact">
                 {company.slug === "wynora" ? "Request a booking" : "Start a project"}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
             </Button>
-            <Button size="lg" variant="outline" asChild>
+            <Button size="lg" variant="outline" className="min-h-12" asChild>
               <a href="#services">View Services</a>
             </Button>
           </motion.div>
