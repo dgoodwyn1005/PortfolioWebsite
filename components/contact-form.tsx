@@ -1,5 +1,7 @@
 "use client"
 
+import { track } from "@vercel/analytics"
+
 import type {
   FormEvent,
 } from "react"
@@ -327,6 +329,10 @@ export function ContactForm({
         throw new Error(message)
       }
 
+      // Record only the response outcome and fixed venture label, never form content.
+      if (!formData.website) {
+        try { track("inquiry_accepted", { venture: companySlug === "wynora" ? "wynora" : companySlug === "wyntech" ? "wyntech" : "general", service_selected: Boolean(formData.selectedService) }) } catch { /* never block confirmation */ }
+      }
       setFormData(
         initialFormData,
       )

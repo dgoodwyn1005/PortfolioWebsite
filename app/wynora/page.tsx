@@ -94,9 +94,7 @@ export default async function WynoraPage() {
 
   return (
     <>
-      <CompanyNavbar
-        company={company}
-      />
+      <CompanyNavbar company={company} hasPortfolio={portfolio.length > 0} hasTestimonials={testimonials.length > 0} />
 
       <main
         id="main-content"

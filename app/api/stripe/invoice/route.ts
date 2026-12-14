@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/supabase/require-admin"
 import { getStripe } from "@/lib/stripe"
 import { type NextRequest, NextResponse } from "next/server"
 
@@ -40,6 +41,9 @@ function getDaysUntilDue(dueDate?: string) {
 export async function POST(
   request: NextRequest,
 ) {
+  const denied = await requireAdmin()
+  if (denied) return denied
+
   try {
     const stripe = await getStripe()
 

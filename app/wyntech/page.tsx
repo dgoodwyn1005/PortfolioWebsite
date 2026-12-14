@@ -76,9 +76,7 @@ export default async function WynTechPage() {
 
   return (
     <>
-      <CompanyNavbar
-        company={company}
-      />
+      <CompanyNavbar company={company} hasPortfolio={portfolio.length > 0} hasTestimonials={testimonials.length > 0} />
 
       <main
         id="main-content"
@@ -96,10 +94,7 @@ export default async function WynTechPage() {
         />
 
         {/* Show me that you can do it */}
-        <CompanyPortfolio
-          company={company}
-          portfolio={portfolio}
-        />
+        {portfolio.length > 0 && <CompanyPortfolio company={company} portfolio={portfolio} />}
 
         {/* What did other people think? */}
         {testimonials.length >

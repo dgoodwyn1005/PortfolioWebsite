@@ -1,43 +1,29 @@
-Welcome to the source code behind deshawngoodwyn.com — a personal website built to showcase my work, ideas, and growth as a developer.
+# Deshawn Goodwyn — Build · Music · Life
 
-This website serves as a central hub for:
+[Live website](https://www.deshawngoodwyn.com)
 
--Projects – A curated collection of my work, highlighting what I’ve built and what I’m learning
--Professional Presence – A place to present my skills, experience, and goals
--Content & Insights – Sharing thoughts, lessons, and perspectives as I grow in tech
--Contact & Networking – Easy ways to connect and collaborate
+A personal platform connecting software, music and life. Build highlights Sonisphere and Wyntech; Music presents performances and Wynora; Life documents athletics and experience. Wyntech and Wynora have direct service inquiry paths.
 
-One of the key aspects of this project is that it was **created with the help of AI tools**.
+## Stack and development
 
-This wasn’t just about building a website—it was about:
+Next.js App Router, React, TypeScript, Tailwind, Supabase (content, auth, leads), Vercel (deployment, Blob, analytics), Stripe and Resend. Use Node 24 and the pnpm version declared in package.json.
 
--Learning how to effectively use AI in development workflows
--Improving my ability to prompt, iterate, and refine outputs
--Understanding how AI can accelerate design, coding, and problem-solving
--Gaining hands-on experience integrating AI into real-world projects
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+pnpm typecheck
+pnpm test
+```
 
-AI acted as a collaborative tool, not a replacement—helping me move faster while deepening my understanding along the way.
+Set the public Supabase URL and publishable/anon key for local content. Keep service-role, Stripe secret, Blob and email credentials server-only. Production deployments require a reachable content database for static generation. Never put secrets in public site settings.
 
-🛠️ Tech & Approach
+The browser smoke suite uses an isolated local fixture and intercepted contact submissions; it does not contact live payment or email providers. Install Playwright and Chromium, then run `python tests/browser-smoke.py`. Pull-request CI runs type checks, unit tests and browser checks; the public-link workflow checks fixed official destinations weekly.
 
-While the exact stack may evolve, the focus of this project includes:
+## Operations
 
-Clean, responsive design
-Modern web development practices
-Performance and accessibility awareness
-Continuous improvement through iteration
+- [Admin operating system](docs/admin-operating-system.md)
+- [Lead handling](docs/lead-system.md)
+- [Portfolio refinement](docs/portfolio-refinement.md)
+- [Security and release checks](docs/security-release-checks.md)
 
-📈 Purpose
-This site represents more than just a portfolio—it's a living project that grows alongside my skills.
-
-It reflects:
-
-My journey into tech
-My willingness to learn and adapt
-My commitment to using new tools (like AI) to push my capabilities further
-
-👉 Visit: https://deshawngoodwyn.com
-
-📌 Final Note
-
-This project is part of a broader effort to build in public, experiment with new technologies, and continuously improve.
+Admin workflow: Capture → Ship → Prove → Sell. Public content is database-backed; keep pricing and service details in the CMS rather than duplicating them in page code.

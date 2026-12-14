@@ -1,7 +1,11 @@
+import { requireAdmin } from "@/lib/supabase/require-admin"
 import { list, del } from "@vercel/blob"
 import { NextResponse, type NextRequest } from "next/server"
 
 export async function GET() {
+  const denied = await requireAdmin()
+  if (denied) return denied
+
   try {
     const { blobs } = await list()
 
@@ -18,6 +22,9 @@ export async function GET() {
 }
 
 export async function DELETE(request: NextRequest) {
+  const denied = await requireAdmin()
+  if (denied) return denied
+
   try {
     const { url } = await request.json()
 

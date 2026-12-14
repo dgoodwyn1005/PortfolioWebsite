@@ -4,12 +4,7 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 3
-    allow:
-      - dependency-name: "next"
-      - dependency-name: "eslint-config-next"
-      - dependency-name: "react"
-      - dependency-name: "react-dom"
+    open-pull-requests-limit: 6
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
@@ -22,3 +17,16 @@ updates:
         patterns:
           - "react"
           - "react-dom"
+      production-patches:
+        dependency-type: "production"
+        update-types: ["patch"]
+        exclude-patterns: ["next", "react", "react-dom"]
+      development-patches:
+        dependency-type: "development"
+        update-types: ["patch"]
+        exclude-patterns: ["eslint-config-next"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 2

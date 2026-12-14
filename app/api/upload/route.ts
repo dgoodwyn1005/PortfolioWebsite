@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/supabase/require-admin"
 import { put } from "@vercel/blob"
 import { type NextRequest, NextResponse } from "next/server"
 
@@ -57,6 +58,9 @@ function getExtension(filename: string, mimeType: string): string {
 }
 
 export async function POST(request: NextRequest) {
+  const denied = await requireAdmin()
+  if (denied) return denied
+
   try {
     const formData = await request.formData()
     const file = formData.get("file") as File
