@@ -11,9 +11,19 @@ export function PortfolioEngagement() {
       if (!(event.target instanceof Element)) return
       const control = event.target.closest<HTMLElement>("[data-portfolio-event]")
       const name = control?.dataset.portfolioEvent
-      if (!control || !name || !events.has(name)) return
       const page = window.location.pathname
-      if (!["/", "/build", "/music", "/life", "/wynora"].includes(page)) return
+      if (!["/", "/build", "/music", "/life", "/wynora", "/wyntech"].includes(page)) return
+      const link = event.target.closest<HTMLAnchorElement>("a[href]")
+      if (link) {
+        const destination = new URL(link.href, window.location.origin)
+        if (destination.origin === window.location.origin && destination.hash === "#contact") {
+          const venture = destination.pathname === "/wynora" ? "wynora" : destination.pathname === "/wyntech" ? "wyntech" : destination.pathname === "/" ? "general" : null
+          if (venture) {
+            try { track("inquiry_intent", { page, venture, service_selected: destination.searchParams.has("service") }) } catch { /* never block navigation */ }
+          }
+        }
+      }
+      if (!control || !name || !events.has(name)) return
       const props: Record<string, string> = { page }
       const id = control.dataset.contentId
       if (id && /^[a-zA-Z0-9_-]{1,64}$/.test(id)) props.content_id = id
