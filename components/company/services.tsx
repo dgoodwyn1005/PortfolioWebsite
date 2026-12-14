@@ -14,6 +14,9 @@ import {
   PenTool,
   Server,
   Smartphone,
+  Piano,
+  Music2,
+  Mic2,
 } from "lucide-react"
 
 import {
@@ -103,16 +106,16 @@ export function CompanyServices({
           </p>
         </motion.div>
 
+        {services.length === 0 && <p className="mx-auto max-w-xl text-center text-muted-foreground">Tell us what you need and we can discuss a custom quote. <a href="#contact" className="font-medium text-foreground underline underline-offset-4">Send an inquiry</a>.</p>}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {services.map(
             (
               service,
               index,
             ) => {
-              const Icon =
-                iconMap[
-                  service.title
-                ] || Code
+              const Icon = company.slug === "wynora"
+                ? (/record|session/i.test(service.title) ? Mic2 : /arrang|accompan/i.test(service.title) ? Music2 : Piano)
+                : iconMap[service.title] || Code
 
               const href =
                 `/${company.slug}` +
@@ -142,7 +145,7 @@ export function CompanyServices({
                 >
                   <Card
                     className={[
-                      "relative h-full overflow-hidden",
+                      "relative flex h-full flex-col overflow-hidden",
                       service.is_featured
                         ? "border-2"
                         : "",
@@ -164,7 +167,7 @@ export function CompanyServices({
                             company.primary_color,
                         }}
                       >
-                        Popular
+                        Featured
                       </Badge>
                     )}
 
@@ -199,7 +202,7 @@ export function CompanyServices({
                       </CardDescription>
                     </CardHeader>
 
-                    <CardContent>
+                    <CardContent className="flex flex-1 flex-col">
                       <p className="mb-4 text-2xl font-bold text-foreground">
                         {service.price}
                       </p>
@@ -233,7 +236,7 @@ export function CompanyServices({
                       </ul>
 
                       <Button
-                        className="w-full text-white"
+                        className="mt-auto min-h-12 w-full text-white"
                         style={{
                           backgroundColor:
                             company.primary_color,
