@@ -4,6 +4,7 @@ Uses an isolated local Supabase fixture, never a real database or email provider
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import threading
 import time
@@ -24,6 +25,7 @@ class Fixture(BaseHTTPRequestHandler):
             slug = query.get('slug', ['eq.wyntech'])[0].removeprefix('eq.')
             rows = [dict(id=slug, slug=slug, name=slug.title(), primary_color='#334455',
                          description='Fixture company', tagline='Professional services',
+                         hero_title='Professional services', hero_subtitle='Fixture introduction',
                          is_active=True, contact_email='test@example.test')]
         elif path.path.endswith('/company_services'):
             rows = [dict(id='service', title='Web Development', description='Fixture service',
@@ -43,7 +45,7 @@ log = open('/tmp/portfolio-browser-server.log', 'w')
 process = subprocess.Popen(['node', 'node_modules/next/dist/bin/next', 'dev', '-p', '3001'],
                            env=environment, stdout=log, stderr=log)
 try:
-    for _ in range(60):
+    for _ in range(120):
         try:
             urllib.request.urlopen('http://127.0.0.1:3001/robots.txt', timeout=1)
             break
@@ -52,8 +54,20 @@ try:
     else:
         raise RuntimeError('Next dev did not start')
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
+        browser = p.chromium.launch(executable_path=shutil.which('chromium') or None, args=['--no-sandbox'])
         page = browser.new_page(viewport={'width': 1280, 'height': 900}, reduced_motion='reduce')
+        # No real providers are configured. Every privileged route must reject anonymous access
+        # before parsing a body or invoking Stripe/Blob.
+        for method, path in [
+            ('POST', '/api/upload'), ('GET', '/api/images'), ('DELETE', '/api/images'),
+            ('POST', '/api/stripe/invoice'), ('GET', '/api/stripe/seed-products'),
+            ('POST', '/api/stripe/seed-products'), ('POST', '/api/stripe/test'),
+            ('POST', '/api/stripe/products'), ('PUT', '/api/stripe/products'),
+            ('DELETE', '/api/stripe/products'),
+        ]:
+            result = page.request.fetch('http://127.0.0.1:3001' + path, method=method)
+            assert result.status == 401, (method, path, result.status)
+        print('PASS anonymous privileged API rejection')
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.on('console', lambda message: errors.append(message.text)
@@ -85,7 +99,7 @@ try:
             assert page.locator(f'nav a[href="{target}"]').count(), name
         assert page.get_by_role('link', name='Work With Me').first.is_visible()
         for slug, label in [('wyntech', 'Start a Project'), ('wynora', 'Request Booking')]:
-            for width in [320, 375, 768, 1280]:
+            for width in [320, 375, 430, 768, 1024, 1280]:
                 page.set_viewport_size({'width': width, 'height': 850})
                 page.goto(f'http://127.0.0.1:3001/{slug}')
                 page.wait_for_timeout(350)
