@@ -18,6 +18,7 @@ import {
 
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { followupFilter } from "@/lib/admin/lead-views"
 import { createClient } from "@/lib/supabase/server"
 
 function metric(count: number | null | undefined) {
@@ -70,6 +71,10 @@ export default async function AdminDashboard() {
     companiesActiveRes,
     testimonialsVisibleRes,
     ordersRes,
+    followupRes,
+    wyntechOpenRes,
+    wynoraOpenRes,
+    attentionRes,
   ] = await Promise.all([
     supabase.from("contact_submissions").select("id", { count: "exact", head: true }).eq("status", "new"),
     supabase
@@ -101,6 +106,10 @@ export default async function AdminDashboard() {
     supabase.from("companies").select("id", { count: "exact", head: true }).eq("is_active", true),
     supabase.from("company_testimonials").select("id", { count: "exact", head: true }).eq("is_visible", true),
     supabase.from("orders").select("id", { count: "exact", head: true }),
+    supabase.from("contact_submissions").select("id", { count: "exact", head: true }).in("status", ["contacted", "qualified"]).or(followupFilter()),
+    supabase.from("contact_submissions").select("id", { count: "exact", head: true }).eq("company_slug", "wyntech").in("status", ["new", "contacted", "qualified"]),
+    supabase.from("contact_submissions").select("id", { count: "exact", head: true }).eq("company_slug", "wynora").in("status", ["new", "contacted", "qualified"]),
+    supabase.from("contact_submissions").select("id", { count: "exact", head: true }).or("status.eq.new,owner_notification_status.in.(failed,skipped)"),
   ])
 
   const newLeads = metric(newLeadsRes.count)
@@ -172,10 +181,26 @@ export default async function AdminDashboard() {
   ]
 
   const recentLeads = recentLeadsRes.data ?? []
-  const attentionCount = newLeads + notificationIssues
+  const attentionCount = attentionRes.error ? "—" : metric(attentionRes.count)
+  const dataUnavailable = [newLeadsRes, leads30Res, won30Res, notificationIssuesRes, recentLeadsRes, projectsTotalRes, projectsVisibleRes, galleryTotalRes, galleryVisibleRes, videosTotalRes, videosVisibleRes, servicesTotalRes, servicesVisibleRes, companiesActiveRes, testimonialsVisibleRes, ordersRes, followupRes, wyntechOpenRes, wynoraOpenRes, attentionRes].some(result => result.error)
+  const workQueue = [
+    { label: "New inquiries", value: newLeadsRes.error ? "—" : newLeads, detail: "Respond to new interest", href: "/admin/submissions?status=new" },
+    { label: "Follow-up review", value: followupRes.error ? "—" : metric(followupRes.count), detail: "Contacted or qualified · 7 days without update", href: "/admin/submissions?view=followup" },
+    { label: "Delivery issues", value: notificationIssuesRes.error ? "—" : notificationIssues, detail: "Failed or skipped owner notifications", href: "/admin/submissions?view=delivery" },
+    { label: "Wyntech open leads", value: wyntechOpenRes.error ? "—" : metric(wyntechOpenRes.count), detail: "New, contacted or qualified", href: "/admin/submissions?company=wyntech" },
+    { label: "Wynora open leads", value: wynoraOpenRes.error ? "—" : metric(wynoraOpenRes.count), detail: "New, contacted or qualified", href: "/admin/submissions?company=wynora" },
+    { label: "Orders recorded", value: ordersRes.error ? "—" : metric(ordersRes.count), detail: "Order records, not total revenue", href: "/admin/orders" },
+  ]
 
   return (
     <div className="space-y-10">
+      {dataUnavailable && <p role="alert" className="rounded-xl border border-amber-500/50 bg-amber-500/10 p-4 text-sm">Some dashboard queries failed. Counts may be incomplete; refresh before making decisions.</p>}
+      <section className="rounded-2xl border border-border bg-card p-5 sm:p-8">
+        <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Command center / Today</p>
+        <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">What needs your attention?</h2>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{workQueue.map(item => <Link key={item.label} href={item.href} className="group rounded-xl border border-border p-4 hover:border-foreground/50"><div className="flex items-center justify-between gap-3"><span className="text-sm font-medium">{item.label}</span><ArrowUpRight className="size-4 text-muted-foreground" /></div><p className="mt-3 text-3xl font-semibold tabular-nums">{item.value}</p><p className="mt-2 text-xs text-muted-foreground">{item.detail}</p></Link>)}</div>
+        <div className="mt-6 flex flex-wrap gap-3 text-sm"><Link className="min-h-11 rounded-lg border border-border px-4 py-3" href="/admin/invoices">Invoices</Link><Link className="min-h-11 rounded-lg border border-border px-4 py-3" href="/admin/projects">Publish work</Link><a className="min-h-11 rounded-lg border border-border px-4 py-3" href="https://github.com/dgoodwyn1005/PortfolioWebsite/actions" target="_blank" rel="noopener noreferrer">Automated checks <ArrowUpRight className="ml-1 inline size-3" /></a><a className="min-h-11 rounded-lg border border-border px-4 py-3" href="https://vercel.com/wyntech/v0-personal-portfolio-website" target="_blank" rel="noopener noreferrer">Deployment health <ArrowUpRight className="ml-1 inline size-3" /></a></div>
+      </section>
       <section className="overflow-hidden rounded-[2rem] border border-border/70 bg-card">
         <div className="grid gap-0 lg:grid-cols-[minmax(0,1.6fr)_minmax(18rem,0.7fr)]">
           <div className="p-6 sm:p-8 lg:p-10">
@@ -212,7 +237,7 @@ export default async function AdminDashboard() {
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Attention</p>
             <div className="mt-5 flex items-end gap-3">
               <span className="text-6xl font-semibold tracking-[-0.06em]">{attentionCount}</span>
-              <span className="pb-2 text-sm text-muted-foreground">items to review</span>
+              <span className="pb-2 text-sm text-muted-foreground">distinct new / delivery leads</span>
             </div>
             <div className="mt-6 space-y-3 border-t border-border/60 pt-5 text-sm">
               <div className="flex items-center justify-between gap-4">
@@ -268,8 +293,8 @@ export default async function AdminDashboard() {
             },
             {
               label: "Notification health",
-              value: notificationIssues === 0 ? "Clear" : notificationIssues.toString(),
-              detail: notificationIssues === 0 ? "Owner alerts are healthy" : "Failed or skipped alerts",
+              value: notificationIssuesRes.error ? "Unavailable" : notificationIssues === 0 ? "Clear" : notificationIssues.toString(),
+              detail: notificationIssuesRes.error ? "Unable to load delivery status" : notificationIssues === 0 ? "No recorded failed or skipped alerts" : "Failed or skipped alerts",
               icon: notificationIssues === 0 ? CheckCircle2 : BellRing,
               href: "/admin/submissions",
             },
