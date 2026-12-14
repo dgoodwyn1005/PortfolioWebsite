@@ -1,5 +1,7 @@
 "use client"
 
+import { useReducedMotion } from "@/lib/use-reduced-motion"
+
 import {
   motion,
 } from "framer-motion"
@@ -45,6 +47,7 @@ export function CompanyContact({
   company: Company
   faqs: FAQ[]
 }) {
+  const reduceMotion = useReducedMotion()
   const schedulingUrl =
     company.scheduling_url ||
     company.calendly_url
@@ -67,10 +70,7 @@ export function CompanyContact({
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{
-            opacity: 0,
-            y: 20,
-          }}
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{
             opacity: 1,
             y: 0,
@@ -104,10 +104,7 @@ export function CompanyContact({
 
         <div className="grid gap-12 lg:grid-cols-2">
           <motion.div
-            initial={{
-              opacity: 0,
-              y: 20,
-            }}
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{
               opacity: 1,
               y: 0,
@@ -189,10 +186,7 @@ export function CompanyContact({
           </motion.div>
 
           <motion.div
-            initial={{
-              opacity: 0,
-              y: 20,
-            }}
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{
               opacity: 1,
               y: 0,
@@ -201,6 +195,13 @@ export function CompanyContact({
               once: true,
             }}
           >
+            <div className="mb-8 rounded-2xl border border-border bg-card p-5 sm:p-7">
+              <h3 className="text-xl font-semibold">What happens next?</h3>
+              <ol className="mt-5 space-y-4 text-sm leading-relaxed text-muted-foreground">
+                {(isWynora ? ["Share the event, date and location.", "I review availability and your musical needs.", "We agree on the details and quote before confirming."] : ["Describe the problem or project.", "I review the scope and discuss requirements.", "We agree on a proposal before work begins."]).map((step, index) => <li key={step} className="flex gap-3"><span className="font-mono text-xs font-medium text-foreground">0{index + 1}</span><span>{step}</span></li>)}
+              </ol>
+              <p className="mt-5 border-t border-border pt-4 text-xs text-muted-foreground">An inquiry is not a confirmed booking or a payment.</p>
+            </div>
             <h3 className="mb-6 text-xl font-semibold text-foreground">
               Frequently Asked
               Questions
