@@ -240,3 +240,27 @@
 .homeWorldTile { transition: border-color 220ms ease, background-color 220ms ease; }
 .homeWorldTile:hover, .homeWorldTile:focus-visible { border-color: color-mix(in oklab, var(--border) 40%, var(--foreground) 60%); }
 .lifeCanvas { background: radial-gradient(circle at 12% 18%, oklch(0.76 0.10 75 / .18), transparent 32%), radial-gradient(circle at 88% 22%, oklch(0.75 0.12 155 / .17), transparent 32%), radial-gradient(circle at 62% 86%, oklch(0.82 0.08 75 / .12), transparent 33%); }
+
+/* Sonisphere's visual language: restrained orbit motifs, not simulated audio. */
+.sonisphereHero {
+  isolation: isolate;
+  background-image: radial-gradient(ellipse at 78% 12%, rgb(119 89 229 / .23), transparent 52%), radial-gradient(ellipse at 10% 70%, rgb(44 126 194 / .13), transparent 55%);
+}
+.sonisphereHero::before, .homeOrbit {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: min(78vw, 52rem);
+  aspect-ratio: 1;
+  top: -12%;
+  right: -15%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 3.6rem, rgb(151 130 255 / .12) 3.6rem calc(3.6rem + 1px), transparent calc(3.6rem + 1px) 4rem);
+  mask-image: radial-gradient(circle, black, transparent 72%);
+}
+.homeOrbit { top: 3%; right: -12%; opacity: .65; }
+.buildGrid { background-image: radial-gradient(ellipse at 82% 15%, oklch(0.70 0.14 240 / .18), transparent 58%); }
+.musicStage { background-image: radial-gradient(ellipse at 50% 8%, oklch(0.82 0.12 75 / .27), transparent 45%), radial-gradient(ellipse at 90% 80%, oklch(0.67 0.08 45 / .12), transparent 45%); }
+.lifeCanvas { background-image: radial-gradient(ellipse at 12% 18%, oklch(0.76 0.10 75 / .18), transparent 38%), radial-gradient(ellipse at 88% 22%, oklch(0.75 0.12 155 / .20), transparent 38%); }
+@media (prefers-reduced-motion: reduce) { .homeWorldTile { transition: none; } }
