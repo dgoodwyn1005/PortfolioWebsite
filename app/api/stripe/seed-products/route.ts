@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/supabase/require-admin"
 import { NextResponse } from "next/server"
 import { getStripe } from "@/lib/stripe"
 
@@ -21,6 +22,9 @@ const PRODUCTS = [
 ]
 
 export async function POST() {
+  const denied = await requireAdmin()
+  if (denied) return denied
+
   try {
     const stripe = await getStripe()
     
@@ -82,6 +86,9 @@ export async function POST() {
 }
 
 export async function GET() {
+  const denied = await requireAdmin()
+  if (denied) return denied
+
   return NextResponse.json({ 
     message: "POST to this endpoint to seed all Wynora and WynTech products with prices",
     products: PRODUCTS.map(p => ({ name: p.name, price: `$${(p.price / 100).toFixed(2)}` }))
