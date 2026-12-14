@@ -1,6 +1,11 @@
+import { parseLeadCompany, parseLeadStatus, parseLeadView } from "@/lib/admin/lead-views"
 import { SubmissionsManager } from "@/components/admin/submissions-manager"
 
-export default function SubmissionsPage() {
+export default async function SubmissionsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const params = await searchParams
+  const view = parseLeadView(params.view)
+  const status = parseLeadStatus(params.status)
+  const company = parseLeadCompany(params.company)
   return (
     <div className="space-y-8">
       <div>
@@ -10,7 +15,7 @@ export default function SubmissionsPage() {
           Keep every serious inquiry moving from first contact to a clear outcome while preserving the history that makes future decisions better.
         </p>
       </div>
-      <SubmissionsManager />
+      <SubmissionsManager key={`${view}-${status}-${company}`} initialView={view} initialStatus={status} initialCompany={company} />
     </div>
   )
 }
