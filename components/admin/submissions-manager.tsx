@@ -138,6 +138,8 @@ export function SubmissionsManager({ initialView = "all", initialStatus = "all",
 
     if (view === "followup") {
       query = query.in("status", ["contacted", "qualified"]).or(followupFilter())
+    } else if (view === "open") {
+      query = query.in("status", ["new", "contacted", "qualified"])
     } else if (view === "delivery") {
       query = query.in("owner_notification_status", ["failed", "skipped"])
     }
@@ -214,7 +216,7 @@ export function SubmissionsManager({ initialView = "all", initialStatus = "all",
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap gap-2" aria-label="Lead views">
-        {([["all", "All inquiries"], ["followup", "Follow-up · 7 days"], ["delivery", "Delivery issues"]] as const).map(([value, label]) => <Button key={value} variant={view === value ? "default" : "outline"} aria-pressed={view === value} onClick={() => { setView(value); setStatusFilter("all") }}>{label}</Button>)}
+        {([["all", "All inquiries"], ["open", "Open inquiries"], ["followup", "Follow-up · 7 days"], ["delivery", "Delivery issues"]] as const).map(([value, label]) => <Button key={value} variant={view === value ? "default" : "outline"} aria-pressed={view === value} onClick={() => { setView(value); setStatusFilter("all") }}>{label}</Button>)}
       </div>
       {view === "followup" && <p className="text-sm text-muted-foreground">Contacted or qualified inquiries with no recorded update in seven days. Review before following up; no messages are sent automatically.</p>}
       {mutationError && <p role="alert" className="rounded-lg border border-destructive p-3 text-sm text-destructive">{mutationError}</p>}
