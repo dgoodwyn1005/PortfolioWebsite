@@ -1,5 +1,6 @@
 "use client"
 
+import { useReducedMotion } from "@/lib/use-reduced-motion"
 import type React from "react"
 
 import {
@@ -70,6 +71,7 @@ export function CompanyServices({
   company: Company
   services: Service[]
 }) {
+  const reduceMotion = useReducedMotion()
   const actionLabel =
     company.slug === "wynora"
       ? "Request Booking"
@@ -82,10 +84,7 @@ export function CompanyServices({
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{
-            opacity: 0,
-            y: 20,
-          }}
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{
             opacity: 1,
             y: 0,
@@ -127,10 +126,7 @@ export function CompanyServices({
               return (
                 <motion.div
                   key={service.id}
-                  initial={{
-                    opacity: 0,
-                    y: 20,
-                  }}
+                  initial={reduceMotion ? false : { opacity: 0, y: 20 }}
                   whileInView={{
                     opacity: 1,
                     y: 0,
@@ -140,7 +136,7 @@ export function CompanyServices({
                   }}
                   transition={{
                     delay:
-                      index * 0.1,
+                      reduceMotion ? 0 : Math.min(index * 0.07, 0.3),
                   }}
                 >
                   <Card
@@ -161,11 +157,7 @@ export function CompanyServices({
                   >
                     {service.is_featured && (
                       <Badge
-                        className="absolute right-4 top-4 text-white"
-                        style={{
-                          backgroundColor:
-                            company.primary_color,
-                        }}
+                        className="absolute right-4 top-4 bg-foreground text-background"
                       >
                         Featured
                       </Badge>
@@ -236,11 +228,7 @@ export function CompanyServices({
                       </ul>
 
                       <Button
-                        className="mt-auto min-h-12 w-full text-white"
-                        style={{
-                          backgroundColor:
-                            company.primary_color,
-                        }}
+                        className="mt-auto min-h-12 w-full bg-foreground text-background"
                         asChild
                       >
                         <a href={href}>

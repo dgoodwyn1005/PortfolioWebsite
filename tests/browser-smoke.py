@@ -27,6 +27,8 @@ class Fixture(BaseHTTPRequestHandler):
                          description='Fixture company', tagline='Professional services',
                          hero_title='Professional services', hero_subtitle='Fixture introduction',
                          is_active=True, contact_email='test@example.test')]
+        elif path.path.endswith('/projects'):
+            rows = [dict(id='sonisphere', title='Sonisphere', slug='sonisphere', description='Interactive music visualization', tech=['Web Audio'], image_url=None, live_url='https://www.sonisphere.dev', github_url=None, year=None, world='build')]
         elif path.path.endswith('/company_services'):
             rows = [dict(id='service', title='Web Development', description='Fixture service',
                          price='Custom quote', features=['Accessible'], is_visible=True)]
@@ -73,7 +75,7 @@ try:
         page.on('console', lambda message: errors.append(message.text)
                 if message.type == 'error' and any(word in message.text.lower()
                     for word in ['hydration', 'did not match', 'minified react']) else None)
-        for route in ['/', '/build', '/music', '/life', '/wyntech', '/wynora']:
+        for route in ['/', '/build', '/build/sonisphere', '/music', '/life', '/wyntech', '/wynora']:
             response = page.goto('http://127.0.0.1:3001' + route)
             assert response.status == 200, (route, response.status)
             page.wait_for_timeout(350)
@@ -81,7 +83,7 @@ try:
             print('PASS route', route)
         for width in [320, 375, 430, 768, 1024, 1280]:
             page.set_viewport_size({'width': width, 'height': 850})
-            for route in ['/', '/build', '/music', '/life']:
+            for route in ['/', '/build', '/build/sonisphere', '/music', '/life']:
                 assert page.goto('http://127.0.0.1:3001' + route).status == 200
                 page.wait_for_timeout(350)
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), (route, width)
@@ -89,11 +91,25 @@ try:
                     assert page.locator('main a[href="/wynora#contact"]').first.is_visible(), (route, width, 'booking link')
                 elif route == '/build':
                     assert page.locator('main a[href="/wyntech#contact"]').first.is_visible(), (route, width, 'project link')
+                elif route == '/build/sonisphere':
+                    assert page.get_by_role('button', name='Load live demo').is_visible()
+                    assert page.locator('iframe').count() == 0
                 elif route == '/':
+                    assert page.locator('main a[href="/build/sonisphere"]').first.is_visible()
                     assert page.locator('main a[href="/wynora#contact"]').first.is_visible()
                     assert page.locator('main a[href="/wyntech#contact"]').first.is_visible()
             print('PASS public responsive routes and conversion links', width)
         page.set_viewport_size({'width': 1280, 'height': 900})
+        # Mock the allowlisted production embed; no external renderer or audio runs in CI.
+        page.route('https://www.sonisphere.dev/embed', lambda route: route.fulfill(status=200, content_type='text/html', body='<html><body>Fixture stage<script>setTimeout(() => parent.postMessage({type:"sonisphere:embed-ready"}, "*"), 300)</script></body></html>'))
+        page.goto('http://127.0.0.1:3001/build/sonisphere')
+        page.get_by_role('button', name='Load live demo').click()
+        page.get_by_text('Live Sonisphere', exact=True).wait_for()
+        assert page.locator('iframe[title="Live Sonisphere interactive music visualizer"]').count() == 1
+        page.get_by_role('button', name='Close demo').click()
+        assert page.locator('iframe').count() == 0
+        page.unroute('https://www.sonisphere.dev/embed')
+        print('PASS flagship opt-in, mocked ready handshake and close')
         page.goto('http://127.0.0.1:3001/')
         for name, target in [('Build', '/build'), ('Music', '/music'), ('Life', '/life')]:
             assert page.locator(f'nav a[href="{target}"]').count(), name
@@ -111,7 +127,7 @@ try:
             assert page.get_by_role('button', name='Close navigation', exact=True).get_attribute('aria-expanded') == 'true'
             page.keyboard.press('Escape')
             assert page.get_by_role('button', name='Open navigation', exact=True).get_attribute('aria-expanded') == 'false'
-            page.locator('#services a').first.click()
+            page.locator('section[aria-labelledby="inquiry-guide-heading"] a[href*="?service="]').first.click()
             page.wait_for_timeout(500)
             assert '?service=Web%20Development#contact' in page.url
             assert page.locator('#contact-form').get_by_text('Web Development', exact=True).is_visible()
@@ -133,7 +149,7 @@ try:
             page.unroute('**/api/contact', handle_submission)
             print('PASS mobile CTA, menu, service selection, simplified form submission', slug)
         page.emulate_media(reduced_motion="no-preference")
-        for route in ['/', '/build', '/music', '/life', '/wyntech', '/wynora']:
+        for route in ['/', '/build', '/build/sonisphere', '/music', '/life', '/wyntech', '/wynora']:
             assert page.goto('http://127.0.0.1:3001' + route).status == 200
             page.wait_for_timeout(600)
         assert not errors, errors

@@ -48,10 +48,12 @@ const worlds = [
 interface HeroSectionProps {
   backgroundImage?: string | null
   description?: string | null
+  hasSonisphere?: boolean
 }
 
 export function HeroSection({
   backgroundImage = null,
+  hasSonisphere = false,
   description =
     "I build digital products, make music, compete, and document the work and life connecting it all.",
 }: HeroSectionProps) {
@@ -95,6 +97,7 @@ export function HeroSection({
         className="absolute inset-0 -z-10 bg-gradient-to-b from-background/60 via-background/80 to-background"
       />
 
+      {hasSonisphere && <div aria-hidden="true" className={styles.homeOrbit} />}
       <div className="mx-auto flex min-h-[100svh] max-w-7xl flex-col px-4 pb-8 pt-28 sm:px-6 sm:pb-10 sm:pt-32 lg:px-8 lg:pb-12">
         <div className="flex flex-1 items-center">
           <div className="w-full">
@@ -187,6 +190,7 @@ export function HeroSection({
 
                 <ArrowDown className="size-4 transition-transform group-hover:translate-y-1" />
               </Link>
+              {hasSonisphere && <Link href="/build/sonisphere" className="mt-4 flex w-fit min-h-12 max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-violet-400/40 bg-background/85 px-4 py-3 text-sm transition-colors hover:border-violet-400"><span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Flagship</span><span className="font-medium">Sonisphere · Music, made spatial.</span><ArrowUpRight className="size-4" aria-hidden="true" /></Link>}
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link href="/wynora#contact" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border bg-background/80 px-4 text-sm font-medium">Book piano & music <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
                 <Link href="/wyntech#contact" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border bg-background/80 px-4 text-sm font-medium">Hire Wyntech <ArrowUpRight className="size-4" aria-hidden="true" /></Link>

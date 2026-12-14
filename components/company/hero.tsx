@@ -21,7 +21,7 @@ export function CompanyHero({ company }: { company: Company }) {
   const hasImage = Boolean(company.hero_background_image)
   return (
     <section 
-      className="min-h-[100svh] flex items-center justify-center relative overflow-hidden bg-cover bg-center"
+      className="min-h-[75svh] sm:min-h-[82svh] flex items-center justify-center relative overflow-hidden bg-cover bg-center"
       style={{
         backgroundImage: company.hero_background_image 
           ? `url('${company.hero_background_image}')` 
@@ -42,7 +42,7 @@ export function CompanyHero({ company }: { company: Company }) {
         }}
       />
 
-      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24 relative z-10">
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 pt-28 sm:py-28 relative z-10">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -98,7 +98,7 @@ export function CompanyHero({ company }: { company: Company }) {
             transition={{ delay: 0.5 }}
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
-            <Button size="lg" className="min-h-12 bg-foreground text-background" asChild>
+            <Button size="lg" className={hasImage ? "min-h-12 bg-white text-slate-950 hover:bg-white/90" : "min-h-12 bg-foreground text-background"} asChild>
               <a href="#contact">
                 {company.slug === "wynora" ? "Request a booking" : "Start a project"}
                 <ArrowRight className="ml-2 h-4 w-4" />

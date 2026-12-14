@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 import { CompanyNavbar } from "@/components/company/navbar"
+import { InquiryGuide } from "@/components/company/inquiry-guide"
 import { CompanyHero } from "@/components/company/hero"
 import { CompanyAbout } from "@/components/company/about"
 import { CompanyServices } from "@/components/company/services"
@@ -86,6 +87,8 @@ export default async function WynTechPage() {
         <CompanyHero
           company={company}
         />
+
+        <InquiryGuide slug={company.slug} services={services} />
 
         {/* What can I hire you for? */}
         <CompanyServices

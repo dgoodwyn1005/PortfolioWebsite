@@ -29,9 +29,7 @@ import { createClient } from "@/lib/supabase/client"
 
 const PAGE_SIZE = 25
 
-const leadStatuses = ["new", "contacted", "qualified", "won", "lost", "archived"] as const
-
-type LeadStatus = (typeof leadStatuses)[number]
+import { leadStatuses, followupFilter, type LeadStatus, type LeadView } from "@/lib/admin/lead-views"
 
 interface Submission {
   id: string
@@ -85,11 +83,14 @@ function notificationClass(status: string | null) {
   return "text-muted-foreground"
 }
 
-export function SubmissionsManager() {
+export function SubmissionsManager({ initialView = "all", initialStatus = "all", initialCompany = "all" }: { initialView?: LeadView; initialStatus?: LeadStatus | "all"; initialCompany?: string }) {
   const [submissions, setSubmissions] = useState<Submission[]>([])
   const [isLoading, setIsLoading] = useState(true)
-  const [statusFilter, setStatusFilter] = useState("all")
-  const [companyFilter, setCompanyFilter] = useState("all")
+  const [statusFilter, setStatusFilter] = useState<string>(initialStatus)
+  const [view, setView] = useState<LeadView>(initialView)
+  const [loadError, setLoadError] = useState("")
+  const [mutationError, setMutationError] = useState("")
+  const [companyFilter, setCompanyFilter] = useState(initialCompany)
   const [search, setSearch] = useState("")
   const [debouncedSearch, setDebouncedSearch] = useState("")
   const [page, setPage] = useState(0)
@@ -105,7 +106,7 @@ export function SubmissionsManager() {
 
   useEffect(() => {
     setPage(0)
-  }, [statusFilter, companyFilter, debouncedSearch])
+  }, [statusFilter, companyFilter, debouncedSearch, view])
 
   const fetchPipelineCounts = useCallback(async () => {
     const supabase = createClient()
@@ -118,6 +119,7 @@ export function SubmissionsManager() {
       ),
     )
 
+    if (results.some(result => result.error)) { setStageCounts({}); return }
     const counts = Object.fromEntries(
       leadStatuses.map((status, index) => [status, results[index].count ?? 0]),
     )
@@ -126,6 +128,7 @@ export function SubmissionsManager() {
 
   const fetchSubmissions = useCallback(async () => {
     setIsLoading(true)
+    setLoadError("")
     const supabase = createClient()
 
     let query = supabase
@@ -133,6 +136,13 @@ export function SubmissionsManager() {
       .select("*", { count: "exact" })
       .order("created_at", { ascending: false })
 
+    if (view === "followup") {
+      query = query.in("status", ["contacted", "qualified"]).or(followupFilter())
+    } else if (view === "open") {
+      query = query.in("status", ["new", "contacted", "qualified"])
+    } else if (view === "delivery") {
+      query = query.in("owner_notification_status", ["failed", "skipped"])
+    }
     if (statusFilter !== "all") {
       query = query.eq("status", statusFilter)
     }
@@ -158,13 +168,16 @@ export function SubmissionsManager() {
 
     if (error) {
       console.error("Error fetching submissions:", error)
+      setLoadError("Unable to load inquiries. Refresh to retry.")
+      setSubmissions([])
+      setTotal(0)
     } else {
       setSubmissions((data ?? []) as Submission[])
       setTotal(count ?? 0)
     }
 
     setIsLoading(false)
-  }, [companyFilter, debouncedSearch, page, statusFilter])
+  }, [companyFilter, debouncedSearch, page, statusFilter, view])
 
   useEffect(() => {
     void fetchSubmissions()
@@ -175,6 +188,7 @@ export function SubmissionsManager() {
   }, [fetchPipelineCounts])
 
   const updateStatus = async (id: string, status: LeadStatus) => {
+    setMutationError("")
     const supabase = createClient()
     const { error } = await supabase
       .from("contact_submissions")
@@ -188,7 +202,8 @@ export function SubmissionsManager() {
         ),
       )
       void fetchPipelineCounts()
-    }
+      void fetchSubmissions()
+    } else { setMutationError("Status update failed. Refresh and try again.") }
   }
 
   const visibleRange = useMemo(() => {
@@ -200,6 +215,11 @@ export function SubmissionsManager() {
 
   return (
     <div className="space-y-6">
+      <div className="flex flex-wrap gap-2" aria-label="Lead views">
+        {([["all", "All inquiries"], ["open", "Open inquiries"], ["followup", "Follow-up · 7 days"], ["delivery", "Delivery issues"]] as const).map(([value, label]) => <Button key={value} variant={view === value ? "default" : "outline"} aria-pressed={view === value} onClick={() => { setView(value); setStatusFilter("all") }}>{label}</Button>)}
+      </div>
+      {view === "followup" && <p className="text-sm text-muted-foreground">Contacted or qualified inquiries with no recorded update in seven days. Review before following up; no messages are sent automatically.</p>}
+      {mutationError && <p role="alert" className="rounded-lg border border-destructive p-3 text-sm text-destructive">{mutationError}</p>}
       <div className="grid gap-3 sm:grid-cols-3 xl:grid-cols-6">
         {leadStatuses.map((status) => (
           <button
@@ -213,7 +233,7 @@ export function SubmissionsManager() {
             <p className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${statusFilter === status ? "text-background/60" : "text-muted-foreground"}`}>
               {displayValue(status)}
             </p>
-            <p className="mt-3 text-2xl font-semibold tracking-[-0.04em]">{stageCounts[status] ?? 0}</p>
+            <p className="mt-3 text-2xl font-semibold tracking-[-0.04em]">{stageCounts[status] ?? "—"}</p>
           </button>
         ))}
       </div>
@@ -281,6 +301,8 @@ export function SubmissionsManager() {
         <div className="flex items-center justify-center rounded-[1.5rem] border border-border/70 bg-card py-16">
           <Loader2 className="size-7 animate-spin text-primary" />
         </div>
+      ) : loadError ? (
+        <p role="alert" className="rounded-xl border border-destructive p-5 text-sm text-destructive">{loadError}</p>
       ) : submissions.length === 0 ? (
         <Card>
           <CardContent className="py-14 text-center">

@@ -12,7 +12,7 @@ export function PortfolioEngagement() {
       const control = event.target.closest<HTMLElement>("[data-portfolio-event]")
       const name = control?.dataset.portfolioEvent
       const page = window.location.pathname
-      if (!["/", "/build", "/music", "/life", "/wynora", "/wyntech"].includes(page)) return
+      if (!["/", "/build", "/build/sonisphere", "/music", "/life", "/wynora", "/wyntech"].includes(page)) return
       const link = event.target.closest<HTMLAnchorElement>("a[href]")
       if (link) {
         const destination = new URL(link.href, window.location.origin)
