@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/supabase/require-admin"
 import { type NextRequest, NextResponse } from "next/server"
 import Stripe from "stripe"
 
@@ -7,6 +8,9 @@ interface StripeTestRequest {
 }
 
 export async function POST(request: NextRequest) {
+  const denied = await requireAdmin()
+  if (denied) return denied
+
   try {
     const body = (await request.json()) as StripeTestRequest
 
