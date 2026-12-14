@@ -187,8 +187,8 @@ export default async function AdminDashboard() {
     { label: "New inquiries", value: newLeadsRes.error ? "—" : newLeads, detail: "Respond to new interest", href: "/admin/submissions?status=new" },
     { label: "Follow-up review", value: followupRes.error ? "—" : metric(followupRes.count), detail: "Contacted or qualified · 7 days without update", href: "/admin/submissions?view=followup" },
     { label: "Delivery issues", value: notificationIssuesRes.error ? "—" : notificationIssues, detail: "Failed or skipped owner notifications", href: "/admin/submissions?view=delivery" },
-    { label: "Wyntech open leads", value: wyntechOpenRes.error ? "—" : metric(wyntechOpenRes.count), detail: "New, contacted or qualified", href: "/admin/submissions?company=wyntech" },
-    { label: "Wynora open leads", value: wynoraOpenRes.error ? "—" : metric(wynoraOpenRes.count), detail: "New, contacted or qualified", href: "/admin/submissions?company=wynora" },
+    { label: "Wyntech open leads", value: wyntechOpenRes.error ? "—" : metric(wyntechOpenRes.count), detail: "New, contacted or qualified", href: "/admin/submissions?view=open&company=wyntech" },
+    { label: "Wynora open leads", value: wynoraOpenRes.error ? "—" : metric(wynoraOpenRes.count), detail: "New, contacted or qualified", href: "/admin/submissions?view=open&company=wynora" },
     { label: "Orders recorded", value: ordersRes.error ? "—" : metric(ordersRes.count), detail: "Order records, not total revenue", href: "/admin/orders" },
   ]
 
