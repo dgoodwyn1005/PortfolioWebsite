@@ -1,10 +1,10 @@
 export const leadStatuses = ["new", "contacted", "qualified", "won", "lost", "archived"] as const
 export type LeadStatus = (typeof leadStatuses)[number]
-export type LeadView = "all" | "followup" | "delivery"
+export type LeadView = "all" | "open" | "followup" | "delivery"
 export const FOLLOWUP_DAYS = 7
 
 export function parseLeadView(value: unknown): LeadView {
-  return value === "followup" || value === "delivery" ? value : "all"
+  return value === "open" || value === "followup" || value === "delivery" ? value : "all"
 }
 export function parseLeadStatus(value: unknown): LeadStatus | "all" {
   return leadStatuses.find(status => status === value) ?? "all"
