@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 
+import { isSonisphere } from "@/components/sonisphere-spotlight"
 import { HeroSection } from "@/components/sections/hero"
 import { AboutSection } from "@/components/sections/about"
 import { ProjectsSection } from "@/components/sections/projects"
@@ -56,6 +57,7 @@ export default async function Home() {
 
       <main id="main-content">
         <HeroSection
+          hasSonisphere={projects.some(isSonisphere)}
           backgroundImage={
             hero.backgroundImage
           }
