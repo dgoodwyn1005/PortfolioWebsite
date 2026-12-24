@@ -28,7 +28,7 @@ class Fixture(BaseHTTPRequestHandler):
                          hero_title='Professional services', hero_subtitle='Fixture introduction',
                          is_active=True, contact_email='test@example.test')]
         elif path.path.endswith('/projects'):
-            rows = [dict(id='sonisphere', title='Sonisphere', slug='sonisphere', description='Interactive music visualization', tech=['Web Audio'], image_url=None, live_url='https://www.sonisphere.dev', github_url=None, year=None, world='build')]
+            rows = [dict(id='sonisphere', title='Sonisphere', slug='sonisphere', description='Interactive music visualization', tech=['Web Audio'], image_url=None, live_url='https://www.sonisphere.dev', github_url='https://github.com/dgoodwyn1005/Sonisphere', year=None, world='build')]
         elif path.path.endswith('/company_services'):
             rows = [dict(id='service', title='Web Development', description='Fixture service',
                          price='Custom quote', features=['Accessible'], is_visible=True)]
@@ -75,7 +75,7 @@ try:
         page.on('console', lambda message: errors.append(message.text)
                 if message.type == 'error' and any(word in message.text.lower()
                     for word in ['hydration', 'did not match', 'minified react']) else None)
-        for route in ['/', '/build', '/build/sonisphere', '/music', '/life', '/wyntech', '/wynora']:
+        for route in ['/', '/career', '/build', '/build/sonisphere', '/music', '/life', '/wyntech', '/wynora']:
             response = page.goto('http://127.0.0.1:3001' + route)
             assert response.status == 200, (route, response.status)
             page.wait_for_timeout(350)
@@ -83,19 +83,28 @@ try:
             print('PASS route', route)
         for width in [320, 375, 430, 768, 1024, 1280]:
             page.set_viewport_size({'width': width, 'height': 850})
-            for route in ['/', '/build', '/build/sonisphere', '/music', '/life']:
+            for route in ['/', '/career', '/build', '/build/sonisphere', '/music', '/life']:
                 assert page.goto('http://127.0.0.1:3001' + route).status == 200
                 page.wait_for_timeout(350)
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), (route, width)
                 if route == '/music':
                     assert page.locator('main a[href="/wynora#contact"]').first.is_visible(), (route, width, 'booking link')
                 elif route == '/build':
+                    assert page.locator('a[href="https://github.com/dgoodwyn1005/Sonisphere"]').count() == 0
                     assert page.locator('main a[href="/wyntech#contact"]').first.is_visible(), (route, width, 'project link')
                 elif route == '/build/sonisphere':
                     assert page.get_by_role('button', name='Load live demo').is_visible()
                     assert page.locator('iframe').count() == 0
+                    assert page.locator('a[href="https://github.com/dgoodwyn1005/Sonisphere"]').count() == 0
+                    assert page.get_by_role('heading', name='The hard decisions.').count() == 1
+                elif route == '/career':
+                    assert page.get_by_text('Computer Science · Expected graduation May 2027', exact=True).count() == 1
+                    assert page.locator('main a[href="/build/sonisphere#engineering"]').count() == 1
+                    assert page.get_by_role('link', name='View résumé', exact=True).count() == 0
                 elif route == '/':
                     assert page.locator('main a[href="/build/sonisphere"]').first.is_visible()
+                    assert page.locator('main a[href="/career"]').first.is_visible()
+                    assert page.get_by_text('Expected graduation · May 2027', exact=True).count() == 1
                     assert page.locator('main a[href="/wynora#contact"]').first.is_visible()
                     assert page.locator('main a[href="/wyntech#contact"]').first.is_visible()
             print('PASS public responsive routes and conversion links', width)
@@ -149,7 +158,7 @@ try:
             page.unroute('**/api/contact', handle_submission)
             print('PASS mobile CTA, menu, service selection, simplified form submission', slug)
         page.emulate_media(reduced_motion="no-preference")
-        for route in ['/', '/build', '/build/sonisphere', '/music', '/life', '/wyntech', '/wynora']:
+        for route in ['/', '/career', '/build', '/build/sonisphere', '/music', '/life', '/wyntech', '/wynora']:
             assert page.goto('http://127.0.0.1:3001' + route).status == 200
             page.wait_for_timeout(600)
         assert not errors, errors
