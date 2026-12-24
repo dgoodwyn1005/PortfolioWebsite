@@ -58,6 +58,7 @@ export default async function Home() {
       <main id="main-content">
         <HeroSection
           hasSonisphere={projects.some(isSonisphere)}
+          resumeUrl={about.resumeUrl}
           backgroundImage={
             hero.backgroundImage
           }

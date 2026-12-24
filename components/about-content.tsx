@@ -1,5 +1,7 @@
 "use client"
 
+import Link from "next/link"
+import { publicResumeUrl } from "@/lib/content/career"
 import { useReducedMotion } from "@/lib/use-reduced-motion"
 
 import { motion } from "framer-motion"
@@ -30,6 +32,7 @@ export function AboutContent({
   stats,
 }: AboutContentProps) {
   const shouldReduceMotion = useReducedMotion()
+  const resume = publicResumeUrl(resumeUrl)
 
   /*
    * Homepage = curation, not completeness.
@@ -176,22 +179,25 @@ export function AboutContent({
               </div>
             </div>
 
-            {resumeUrl && (
-              <div className="mt-8 sm:mt-10">
+            <div className="mt-8 flex flex-wrap items-center gap-4 sm:mt-10">
+              <Link href="/career" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4"><FileText className="size-4" aria-hidden="true" /> Career profile <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
+            {resume && (
+              <div>
                 <a
-                  href={resumeUrl}
+                  href={resume}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group inline-flex min-h-11 items-center gap-3 border-b border-foreground/30 pb-1 text-sm font-medium text-foreground transition-colors hover:border-foreground"
                 >
                   <FileText className="size-4" />
 
-                  View portfolio / résumé
+                  View résumé
 
                   <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               </div>
             )}
+            </div>
           </motion.div>
         </div>
 

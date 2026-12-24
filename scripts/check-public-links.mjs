@@ -9,7 +9,8 @@ const urls = [
   "https://www.sonisphere.dev/try",
   "https://www.sonisphere.dev/embed",
   "https://www.sonisphere.dev/docs",
-  "https://github.com/dgoodwyn1005/Sonisphere",
+  "https://www.deshawngoodwyn.com/build/sonisphere",
+  "https://www.deshawngoodwyn.com/career",
 ]
 let failed = false
 for (const url of urls) {

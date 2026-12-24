@@ -1,11 +1,13 @@
 "use client"
 
+import { graduation, availability, publicResumeUrl } from "@/lib/content/career"
 import { useReducedMotion } from "@/lib/use-reduced-motion"
 
 import Link from "next/link"
 
 import {
   ArrowDown,
+  FileText,
   ArrowUpRight,
 } from "lucide-react"
 
@@ -49,17 +51,20 @@ interface HeroSectionProps {
   backgroundImage?: string | null
   description?: string | null
   hasSonisphere?: boolean
+  resumeUrl?: string | null
 }
 
 export function HeroSection({
   backgroundImage = null,
   hasSonisphere = false,
+  resumeUrl = null,
   description =
     "I build digital products, make music, compete, and document the work and life connecting it all.",
 }: HeroSectionProps) {
   const shouldReduceMotion =
     useReducedMotion()
 
+  const resume = publicResumeUrl(resumeUrl)
   const transition = {
     duration:
       shouldReduceMotion
@@ -182,6 +187,14 @@ export function HeroSection({
                 {description}
               </p>
 
+              <div className="mt-6 border-l-2 border-foreground/40 pl-4">
+                <p className="text-sm font-semibold">Expected graduation · {graduation}</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{availability}</p>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  <Link href="/career" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-4 text-sm font-semibold text-background"><FileText className="size-4" aria-hidden="true" /> Career & résumé <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
+                  {resume && <a href={resume} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium">View résumé <ArrowUpRight className="size-4" aria-hidden="true" /></a>}
+                </div>
+              </div>
               <Link
                 href="/#projects"
                 className="group mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-foreground"
