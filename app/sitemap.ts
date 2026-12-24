@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projects = await getProjectsByWorld("build", true)
   return [
     { url: siteUrl },
+    { url: `${siteUrl}/career` },
     { url: `${siteUrl}/build` },
     ...(projects.some(isSonisphere) ? [{ url: `${siteUrl}/build/sonisphere` }] : []),
     { url: `${siteUrl}/music` },
