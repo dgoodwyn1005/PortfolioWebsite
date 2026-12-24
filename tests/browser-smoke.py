@@ -13,6 +13,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
 
 class Fixture(BaseHTTPRequestHandler):
+    resume_published = False
+    resume_id = '12345678-0000-4000-8000-000000000001'
     def log_message(self, *args):
         pass
 
@@ -21,12 +23,22 @@ class Fixture(BaseHTTPRequestHandler):
         path = urlparse(self.path)
         query = parse_qs(path.query)
         rows = []
+        if '/storage/v1/object/' in path.path and path.path.endswith('/resume-archive/' + self.resume_id + '.pdf'):
+            data = b'%PDF-1.4\n% fixture only\n%%EOF\n'
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/pdf')
+            self.send_header('Content-Length', str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
         if path.path.endswith('/companies'):
             slug = query.get('slug', ['eq.wyntech'])[0].removeprefix('eq.')
             rows = [dict(id=slug, slug=slug, name=slug.title(), primary_color='#334455',
                          description='Fixture company', tagline='Professional services',
                          hero_title='Professional services', hero_subtitle='Fixture introduction',
                          is_active=True, contact_email='test@example.test')]
+        elif path.path.endswith('/resume_versions'):
+            rows = [dict(id=self.resume_id)] if self.resume_published else []
         elif path.path.endswith('/projects'):
             rows = [dict(id='sonisphere', title='Sonisphere', slug='sonisphere', description='Interactive music visualization', tech=['Web Audio'], image_url=None, live_url='https://www.sonisphere.dev', github_url='https://github.com/dgoodwyn1005/Sonisphere', year=None, world='build')]
         elif path.path.endswith('/company_services'):
@@ -42,7 +54,7 @@ class Fixture(BaseHTTPRequestHandler):
 server = ThreadingHTTPServer(('127.0.0.1', 54329), Fixture)
 threading.Thread(target=server.serve_forever, daemon=True).start()
 environment = dict(os.environ, NEXT_PUBLIC_SUPABASE_URL='http://127.0.0.1:54329',
-                   NEXT_PUBLIC_SUPABASE_ANON_KEY='local-fixture-only')
+                   NEXT_PUBLIC_SUPABASE_ANON_KEY='local-fixture-only', SUPABASE_SERVICE_ROLE_KEY='local-fixture-server-only')
 log = open('/tmp/portfolio-browser-server.log', 'w')
 process = subprocess.Popen(['node', 'node_modules/next/dist/bin/next', 'dev', '-p', '3001'],
                            env=environment, stdout=log, stderr=log)
@@ -66,10 +78,25 @@ try:
             ('POST', '/api/stripe/seed-products'), ('POST', '/api/stripe/test'),
             ('POST', '/api/stripe/products'), ('PUT', '/api/stripe/products'),
             ('DELETE', '/api/stripe/products'),
+            ('GET', '/api/admin/resumes'),
+            ('GET', '/api/admin/resumes?id=12345678-0000-4000-8000-000000000001'),
+            ('POST', '/api/admin/resumes'), ('PATCH', '/api/admin/resumes'),
         ]:
             result = page.request.fetch('http://127.0.0.1:3001' + path, method=method)
             assert result.status == 401, (method, path, result.status)
         print('PASS anonymous privileged API rejection')
+        empty_resume = page.request.get('http://127.0.0.1:3001/resume.pdf')
+        assert empty_resume.status == 404, empty_resume.status
+        assert 'no-store' in empty_resume.headers['cache-control']
+        print('PASS unpublished public resume returns 404')
+        Fixture.resume_published = True
+        published_resume = page.request.get('http://127.0.0.1:3001/resume.pdf?id=other-version')
+        assert published_resume.status == 200, published_resume.status
+        assert published_resume.body().startswith(b'%PDF-1.4')
+        assert published_resume.headers['content-type'] == 'application/pdf'
+        assert 'no-store' in published_resume.headers['cache-control']
+        Fixture.resume_published = False
+        print('PASS published resume uses only the active version, with no public archive selector')
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.on('console', lambda message: errors.append(message.text)

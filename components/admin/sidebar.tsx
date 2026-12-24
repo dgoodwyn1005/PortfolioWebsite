@@ -65,6 +65,7 @@ const navGroups: NavGroup[] = [
     description: "Your public body of work",
     items: [
       { name: "Site Settings", href: "/admin/settings", icon: Settings },
+      { name: "Résumé Manager", href: "/admin/resume", icon: FileText },
       { name: "Projects", href: "/admin/projects", icon: Folders },
       { name: "Photo Gallery", href: "/admin/gallery", icon: Camera },
       { name: "Videos", href: "/admin/videos", icon: Video },

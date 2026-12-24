@@ -4,6 +4,7 @@ import type React from "react"
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
+import NextLink from "next/link"
 import { createClient } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -36,7 +37,6 @@ const settingGroups = [
       { key: "about_paragraph_2", label: "Paragraph 2", type: "textarea" },
       { key: "about_paragraph_3", label: "Paragraph 3", type: "textarea" },
       { key: "about_profile_image", label: "Profile Image", type: "image" },
-      { key: "resume_url", label: "Resume/Portfolio PDF URL", type: "input" },
     ],
   },
   {
@@ -125,7 +125,9 @@ export function SettingsForm({ settings }: SettingsFormProps) {
     const supabase = createClient()
 
     try {
+      const editableKeys = new Set(settingGroups.flatMap(group => group.fields.map(field => field.key)))
       for (const [key, value] of Object.entries(formData)) {
+        if (!editableKeys.has(key)) continue
         const { error } = await supabase
           .from("site_settings")
           .upsert({ key, value, updated_at: new Date().toISOString() }, { onConflict: "key" })
@@ -259,6 +261,8 @@ export function SettingsForm({ settings }: SettingsFormProps) {
           </Card>
         )
       })}
+
+      <Card><CardHeader><CardTitle>Career résumé</CardTitle><CardDescription>Upload PDFs, choose the active edition, and retain older versions in the private archive.</CardDescription></CardHeader><CardContent><NextLink href="/admin/resume" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4">Open résumé manager <Link className="size-4" aria-hidden="true" /></NextLink></CardContent></Card>
 
       {message && (
         <p className={`text-sm ${message.type === "success" ? "text-green-500" : "text-destructive"}`}>
