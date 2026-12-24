@@ -125,7 +125,6 @@ export function AboutContent({
                 className="aspect-[4/5] bg-muted"
               />
             )}
-            </div>
           </motion.div>
 
           {/* Story */}
@@ -198,6 +197,7 @@ export function AboutContent({
                 </a>
               </div>
             )}
+            </div>
           </motion.div>
         </div>
 
