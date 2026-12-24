@@ -30,6 +30,10 @@ export function ResumeManager() {
   const [loaded, setLoaded] = useState(false)
   const [confirm, setConfirm] = useState<string | null>(null)
   const fileInput = useRef<HTMLInputElement>(null)
+  const confirmPanel = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (confirm !== null) confirmPanel.current?.focus()
+  }, [confirm])
   const active = versions.find(version => version.is_active)
   const pendingVersion = versions.find(version => version.id === confirm)
 
@@ -103,7 +107,7 @@ export function ResumeManager() {
       </form>
     </section>
 
-    {confirm !== null && <section className="rounded-xl border border-border bg-muted/30 p-5" aria-labelledby="resume-confirm-heading"><h2 id="resume-confirm-heading" className="font-semibold">{confirm === "unpublish" ? "Remove the public résumé?" : `Publish ${pendingVersion?.label ?? "this version"}?`}</h2><p className="mt-2 text-sm text-muted-foreground">{confirm === "unpublish" ? "The stable URL will no longer serve a PDF. All files remain in your archive." : "Anyone with the stable link can access this PDF. The previous edition becomes private. Existing downloaded copies cannot be recalled."}</p><div className="mt-4 flex flex-wrap gap-2"><Button disabled={busy} onClick={publish}>{confirm === "unpublish" ? "Confirm unpublish" : "Confirm publish"}</Button><Button variant="outline" onClick={() => setConfirm(null)}>Cancel</Button></div></section>}
+    {confirm !== null && <section ref={confirmPanel} tabIndex={-1} className="rounded-xl border border-border bg-muted/30 p-5" aria-labelledby="resume-confirm-heading"><h2 id="resume-confirm-heading" className="font-semibold">{confirm === "unpublish" ? "Remove the public résumé?" : `Publish ${pendingVersion?.label ?? "this version"}?`}</h2><p className="mt-2 text-sm text-muted-foreground">{confirm === "unpublish" ? "The stable URL will no longer serve a PDF. All files remain in your archive." : "Anyone with the stable link can access this PDF. The previous edition becomes private. Existing downloaded copies cannot be recalled."}</p><div className="mt-4 flex flex-wrap gap-2"><Button disabled={busy} onClick={publish}>{confirm === "unpublish" ? "Confirm unpublish" : "Confirm publish"}</Button><Button variant="outline" onClick={() => setConfirm(null)}>Cancel</Button></div></section>}
     {error && <p role="alert" className="rounded-xl border border-destructive p-4 text-sm text-destructive">{error}</p>}
     {notice && <p role="status" className="rounded-xl border border-border bg-card p-4 text-sm">{notice}</p>}
 
