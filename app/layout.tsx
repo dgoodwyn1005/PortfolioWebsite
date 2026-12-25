@@ -5,6 +5,7 @@ import "@fontsource-variable/geist-mono"
 import { PortfolioEngagement } from "@/components/portfolio-engagement"
 import { Analytics } from "@vercel/analytics/next"
 
+import { createPublicClient } from "@/lib/supabase/server"
 import { ThemeProvider } from "@/components/theme-provider"
 
 import "./globals.css"
@@ -16,7 +17,7 @@ const siteUrl =
 const siteDescription =
   "The official website of Deshawn Goodwyn — software, music, athletics, ventures, and the work connecting them."
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
   applicationName: "Deshawn Goodwyn",
@@ -41,11 +42,11 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/apple-icon.png",
+        url: "/brand-icon",
         type: "image/png",
       },
     ],
-    apple: "/apple-icon.png",
+    apple: "/brand-icon",
   },
 
   robots: {
@@ -84,6 +85,27 @@ export const metadata: Metadata = {
     images: ["/og-image"],
     creator: "@dgoodwyn",
   },
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const { data, error } = await createPublicClient()
+      .from("site_settings")
+      .select("key,value")
+      .in("key", ["site_favicon", "site_logo"])
+    if (error) return baseMetadata
+    const settings = Object.fromEntries((data ?? []).map(({ key, value }) => [key, value]))
+    for (const candidate of [settings.site_favicon, settings.site_logo]) {
+      if (typeof candidate !== "string" || !candidate.trim()) continue
+      const value = candidate.trim()
+      const url = new URL(value, siteUrl)
+      if (url.protocol !== "https:" || url.username || url.password || /^\/(apple-icon\.png|icon\.svg|placeholder-logo\.(png|svg))$/i.test(url.pathname)) continue
+      return { ...baseMetadata, icons: { icon: url.href, apple: url.href } }
+    }
+  } catch {
+    // Branding must not prevent the public site from rendering.
+  }
+  return baseMetadata
 }
 
 export const viewport: Viewport = {
