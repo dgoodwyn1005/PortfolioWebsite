@@ -1,3 +1,5 @@
+import { MobileActionBar } from "@/components/mobile-action-bar"
+import { MobileWorldLinks } from "@/components/mobile-world-links"
 import type {
   Metadata,
 } from "next"
