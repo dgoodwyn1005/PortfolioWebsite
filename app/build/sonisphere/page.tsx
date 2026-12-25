@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, AudioLines, Orbit, SlidersHorizontal, Share2, MonitorPlay, Layers3 } from "lucide-react"
+import { MobileActionBar } from "@/components/mobile-action-bar"
+import { MobileWorldLinks } from "@/components/mobile-world-links"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { SonisphereEmbed } from "@/components/sonisphere-embed"
@@ -49,12 +51,12 @@ export default async function SonispherePage() {
       <Navbar logo={site.navigation.logo} linkedinUrl={site.navigation.linkedinUrl} />
       <main id="main-content">
         <section className={styles.sonisphereHero + " relative overflow-hidden border-b border-white/10 bg-[#080a13] text-white"}>
-          <div className="mx-auto max-w-7xl px-4 pb-14 pt-28 sm:px-6 sm:pb-20 lg:px-8 lg:pt-32">
+          <div className="mx-auto max-w-7xl px-4 pb-10 pt-24 sm:px-6 sm:pb-20 lg:px-8 lg:pt-32">
             <Link href="/build" className="inline-flex min-h-11 items-center gap-2 text-sm text-slate-300 hover:text-white"><ArrowLeft className="size-4" aria-hidden="true" /> Back to Build</Link>
-            <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.6fr)] lg:items-end">
+            <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.6fr)] lg:items-end">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-violet-300">Flagship / Software × Music</p>
-                <h1 className="mt-5 text-[clamp(2.65rem,10.5vw,8.5rem)] font-semibold leading-[0.86] tracking-[-0.07em]">Sonisphere<span className="text-violet-300">.</span></h1>
+                <h1 className="mt-3 text-[clamp(2.65rem,10.5vw,8.5rem)] font-semibold leading-[0.86] tracking-[-0.07em]">Sonisphere<span className="text-violet-300">.</span></h1>
               </div>
               <div className="pb-2">
                 <p className="text-3xl font-medium tracking-tight sm:text-4xl">Music, made spatial.</p>
@@ -66,7 +68,7 @@ export default async function SonispherePage() {
                 </div>
               </div>
             </div>
-            <div id="experience" className="mt-10 scroll-mt-24 overflow-hidden rounded-2xl border border-white/20 bg-black shadow-2xl sm:mt-14">
+            <div id="experience" className="mt-6 scroll-mt-24 overflow-hidden rounded-2xl border border-white/20 bg-black shadow-2xl sm:mt-14">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 px-4 py-3 sm:px-6">
                 <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-violet-200"><span className="size-2 rounded-full bg-violet-300" aria-hidden="true" /> Interactive stage</div>
                 <span className="text-xs text-slate-300">Real Sonisphere renderer · Sound is opt-in</span>
@@ -132,8 +134,10 @@ export default async function SonispherePage() {
         </section>
 
         <section className="py-16 sm:py-24"><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div className="rounded-2xl bg-[#101322] p-6 text-white sm:p-12"><p className="font-mono text-xs uppercase tracking-widest text-violet-300">Built by Deshawn Goodwyn</p><h2 className="mt-4 max-w-3xl text-3xl font-medium tracking-tight sm:text-5xl">Two worlds. One product.</h2><p className="mt-4 max-w-xl leading-relaxed text-slate-300">Sonisphere connects my work as a software builder with my life as a musician. Explore either side of that story, or talk to me about building something of your own.</p><div className="mt-7 flex flex-wrap gap-3"><Link href="/music" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/25 px-5 text-sm font-medium">Explore Music <ArrowRight className="size-4" aria-hidden="true" /></Link><Link href="/wyntech#contact" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-slate-950">Start a project <ArrowUpRight className="size-4" aria-hidden="true" /></Link></div></div></div></section>
+        <MobileWorldLinks current="/build" />
       </main>
       <Footer />
+      <MobileActionBar tone="sonisphere" primary={{ href: "#experience", label: "Try the demo" }} secondary={{ href: "#engineering", label: "Case study" }} />
     </>
   )
 }
