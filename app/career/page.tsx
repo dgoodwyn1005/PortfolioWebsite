@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowUpRight, ArrowLeft, FileText } from "lucide-react"
+import { MobileActionBar } from "@/components/mobile-action-bar"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { getHomeSiteContent } from "@/lib/content/site"
@@ -48,7 +49,7 @@ export default async function CareerPage() {
         </section>
         <section className="py-8 print:break-inside-avoid"><h2 className="text-xl font-semibold">Technical focus</h2><p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">Web application development, real-time audio processing, interactive 3D graphics, software architecture and product design.</p><p className="mt-5 text-sm">Portfolio: <a href="https://www.deshawngoodwyn.com" className="underline underline-offset-4">deshawngoodwyn.com</a></p></section>
       </main>
-      <div className="print:hidden"><Footer /></div>
+      <div className="print:hidden"><Footer /><MobileActionBar primary={{ href: "/#contact", label: "Career inquiry" }} secondary={{ href: "/build", label: "Work" }} /></div>
     </>
   )
 }
