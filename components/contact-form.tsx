@@ -409,7 +409,7 @@ export function ContactForm({
       }}
       aria-busy={isSubmitting}
       className={[
-        "space-y-4 sm:space-y-6",
+        "scroll-mt-24 space-y-4 sm:space-y-6",
         className,
       ].join(" ")}
     >
