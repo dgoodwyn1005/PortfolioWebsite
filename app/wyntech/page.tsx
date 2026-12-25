@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
+import { MobileActionBar } from "@/components/mobile-action-bar"
+import { MobileWorldLinks } from "@/components/mobile-world-links"
 import { CompanyNavbar } from "@/components/company/navbar"
 import { InquiryGuide } from "@/components/company/inquiry-guide"
 import { CompanyHero } from "@/components/company/hero"
@@ -133,11 +135,13 @@ export default async function WynTechPage() {
           company={company}
           faqs={faqs}
         />
+        <MobileWorldLinks current="/build" />
       </main>
 
       <CompanyFooter
         company={company}
       />
+      <MobileActionBar tone="build" primary={{ href: "#contact", label: "Start a project" }} secondary={{ href: "#services", label: "Services" }} />
     </>
   )
 }
