@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
+import { MobileActionBar } from "@/components/mobile-action-bar"
+import { MobileWorldLinks } from "@/components/mobile-world-links"
 import { CompanyNavbar } from "@/components/company/navbar"
 import { InquiryGuide } from "@/components/company/inquiry-guide"
 import { CompanyHero } from "@/components/company/hero"
@@ -200,11 +202,13 @@ export default async function WynoraPage() {
           company={company}
           faqs={faqs}
         />
+        <MobileWorldLinks current="/music" />
       </main>
 
       <CompanyFooter
         company={company}
       />
+      <MobileActionBar tone="music" primary={{ href: "#contact", label: "Request booking" }} secondary={{ href: "#services", label: "Services" }} />
     </>
   )
 }
