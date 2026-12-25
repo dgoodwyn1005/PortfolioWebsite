@@ -80,7 +80,7 @@ export function CompanyHero({ company }: { company: Company }) {
             transition={{ delay: 0.3 }}
             className={`text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-4 text-balance ${hasImage ? "text-white" : "text-foreground"}`}
           >
-            {company.slug === "wynora" ? "Live piano for your occasion." : company.hero_title}
+            {company.slug === "wynora" && company.hero_title?.trim().toLowerCase() === "music that heals" ? "Live piano for your occasion." : company.hero_title}
           </motion.h1>
 
           <motion.p
