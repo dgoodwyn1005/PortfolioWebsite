@@ -176,6 +176,11 @@ try:
             assert page.locator('#contact-form').get_by_text('Web Development', exact=True).is_visible()
             required = page.locator('#contact-form [required]').evaluate_all('(elements) => elements.map(e => e.name)')
             assert sorted(required) == ['email', 'message', 'name'], required
+            optional = page.locator('#contact-form details')
+            assert optional.count() == 1 and optional.get_attribute('open') is None
+            optional.locator('summary').click()
+            assert optional.get_attribute('open') is not None
+            optional.locator('summary').click()
             assert page.locator('#contact-form').get_by_text('$450', exact=False).count() == 0
             captured = []
             def handle_submission(route):
@@ -191,6 +196,40 @@ try:
             assert captured[-1]['companySlug'] == slug
             page.unroute('**/api/contact', handle_submission)
             print('PASS mobile CTA, menu, service selection, simplified form submission', slug)
+        # A touch viewport and shorter heights catch first-screen issues beyond overflow checks.
+        mobile = browser.new_page(viewport={'width': 320, 'height': 568}, is_mobile=True, has_touch=True, device_scale_factor=2, reduced_motion='reduce')
+        mobile.goto('http://127.0.0.1:3001/')
+        first_action = mobile.locator('main a[href="#work-with-me"]').first
+        first_action.wait_for()
+        rect = first_action.bounding_box()
+        assert rect and rect['y'] + rect['height'] <= 568, rect
+        assert mobile.locator('[data-arrival-reveal]').count() == 0
+        assert mobile.locator('main #explore a').count() == 3
+        assert mobile.locator('iframe').count() == 0
+        first_action.tap()
+        mobile.locator('#work-with-me a[href="/wynora#contact"]').first.tap()
+        mobile.locator('#contact-form').wait_for()
+        assert '/wynora#contact' in mobile.url
+        assert mobile.locator('[data-mobile-action-bar]').count() == 0
+        mobile.locator('#contact-form input[name="name"]').focus()
+        assert mobile.locator('[data-mobile-action-bar]').count() == 0
+        mobile.goto('http://127.0.0.1:3001/build')
+        mobile.locator('#projects').scroll_into_view_if_needed()
+        mobile.locator('[data-mobile-action-bar]').wait_for()
+        assert mobile.locator('[data-mobile-action-bar] a[href="/wyntech#contact"]').count() == 1
+        mobile.get_by_role('button', name='Open navigation', exact=True).click()
+        mobile.locator('[data-mobile-action-bar]').wait_for(state='hidden')
+        mobile.close()
+        print('PASS small touch viewport, direct booking, safe contextual action visibility')
+        arrival = browser.new_page(viewport={'width': 390, 'height': 740}, is_mobile=True, has_touch=True, reduced_motion='no-preference')
+        arrival.goto('http://127.0.0.1:3001/')
+        arrival.wait_for_function("sessionStorage.getItem('dg-arrival-v1') === '1'")
+        arrival.locator('[data-arrival-reveal]').wait_for(state='hidden')
+        arrival.goto('http://127.0.0.1:3001/')
+        arrival.wait_for_timeout(400)
+        assert arrival.locator('[data-arrival-reveal]').count() == 0
+        arrival.close()
+        print('PASS nonblocking once-per-session name reveal')
         page.emulate_media(reduced_motion="no-preference")
         for route in ['/', '/career', '/build', '/build/sonisphere', '/music', '/life', '/wyntech', '/wynora']:
             assert page.goto('http://127.0.0.1:3001' + route).status == 200
