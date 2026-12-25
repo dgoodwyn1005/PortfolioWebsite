@@ -192,7 +192,7 @@ export function HeroSection({
               className="mt-5 max-w-2xl sm:mt-8"
             >
               <p className="text-lg font-medium leading-snug text-foreground sm:text-2xl">Software builder. Pianist. Student-athlete.</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Virginia State University · Expected graduation · {graduation}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Virginia State University · <span>Expected graduation · {graduation}</span></p>
               <div className="mt-5 grid gap-2 sm:flex sm:flex-wrap">
                 <Link href="#work-with-me" className="inline-flex min-h-12 items-center justify-between gap-2 rounded-xl bg-foreground px-4 py-3 text-sm font-semibold text-background">Book or work with me <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
                 <Link href="#explore" className="inline-flex min-h-12 items-center justify-between gap-2 rounded-xl border border-border bg-background/70 px-4 py-3 text-sm font-medium">Explore my world <ArrowDown className="size-4" aria-hidden="true" /></Link>
@@ -201,7 +201,7 @@ export function HeroSection({
                 <Link href="/career" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4"><FileText className="size-4" aria-hidden="true" /> Career & résumé</Link>
                 {resume && <a href={resume} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4">View résumé <ArrowUpRight className="size-4" aria-hidden="true" /></a>}
               </div>
-              <p className="sr-only">{availability}</p>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{availability}</p>
               <details className="mt-1 max-w-xl text-sm text-muted-foreground"><summary className="min-h-11 cursor-pointer py-3 font-medium">More about my path</summary><p className="pb-3 leading-relaxed">{description || "I build digital products, make music, compete, and document the work and life connecting it all."}</p></details>
             </motion.div>
           </div>
@@ -268,7 +268,7 @@ export function HeroSection({
             ),
           )}
         </motion.div>
-        {hasSonisphere && <Link href="/build/sonisphere" data-portfolio-event="world_explore" className="mt-3 flex min-h-16 items-center justify-between gap-3 rounded-xl border border-violet-400/40 bg-background/85 px-4 py-3"><span className="min-w-0"><span className="block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Flagship product</span><span className="mt-1 block text-sm font-semibold sm:text-base">Sonisphere · Music, made spatial.</span></span><ArrowUpRight className="size-5 shrink-0 text-violet-500 dark:text-violet-300" aria-hidden="true"/></Link>}
+        {hasSonisphere && <Link href="/build/sonisphere" className="mt-3 flex min-h-16 items-center justify-between gap-3 rounded-xl border border-violet-400/40 bg-background/85 px-4 py-3"><span className="min-w-0"><span className="block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Flagship product</span><span className="mt-1 block text-sm font-semibold sm:text-base">Sonisphere · Music, made spatial.</span></span><ArrowUpRight className="size-5 shrink-0 text-violet-500 dark:text-violet-300" aria-hidden="true"/></Link>}
       </div>
     </section>
   )
