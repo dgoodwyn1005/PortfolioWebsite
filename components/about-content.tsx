@@ -4,6 +4,7 @@ import Link from "next/link"
 import { publicResumeUrl } from "@/lib/content/career"
 import { useReducedMotion } from "@/lib/use-reduced-motion"
 
+import { ResilientImage } from "@/components/resilient-image"
 import { motion } from "framer-motion"
 import { ArrowUpRight, FileText } from "lucide-react"
 
@@ -33,6 +34,7 @@ export function AboutContent({
 }: AboutContentProps) {
   const shouldReduceMotion = useReducedMotion()
   const resume = publicResumeUrl(resumeUrl)
+  const portrait = profileImage?.trim() || null
 
   /*
    * Homepage = curation, not completeness.
@@ -82,9 +84,9 @@ export function AboutContent({
         </motion.div>
 
         {/* Main editorial composition */}
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className={portrait ? "grid gap-10 lg:grid-cols-12 lg:gap-12" : "max-w-4xl"}>
           {/* Photography */}
-          <motion.div
+          {portrait && <motion.div
             initial={
               shouldReduceMotion
                 ? false
@@ -104,28 +106,10 @@ export function AboutContent({
             }}
             className="lg:col-span-5"
           >
-            {profileImage ? (
-              <div className="relative overflow-hidden bg-muted">
-                <div className="aspect-[4/5] sm:aspect-[5/6] lg:aspect-[4/5]">
-                  <img
-                    src={profileImage}
-                    alt="Deshawn Goodwyn"
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                    onError={(event) => {
-                      event.currentTarget.style.display = "none"
-                    }}
-                  />
-                </div>
-              </div>
-            ) : (
-              <div
-                aria-hidden="true"
-                className="aspect-[4/5] bg-muted"
-              />
-            )}
-          </motion.div>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-muted sm:aspect-[5/6] lg:aspect-[4/5]" data-profile-portrait>
+              <ResilientImage sources={[portrait]} alt="Deshawn Goodwyn" fallbackLabel="Deshawn Goodwyn" fallbackDetail="Build · Music · Life" fallbackTone="neutral" sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
+            </div>
+          </motion.div>}
 
           {/* Story */}
           <motion.div
@@ -147,7 +131,7 @@ export function AboutContent({
               delay: shouldReduceMotion ? 0 : 0.08,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="flex flex-col justify-between lg:col-span-7 lg:pl-6"
+            className={portrait ? "flex flex-col justify-between lg:col-span-7 lg:pl-6" : "flex flex-col justify-between"}
           >
             <div>
               <h2
