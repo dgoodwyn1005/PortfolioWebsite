@@ -11,6 +11,8 @@ import {
   Mic2,
 } from "lucide-react"
 
+import { MobileActionBar } from "@/components/mobile-action-bar"
+import { MobileWorldLinks } from "@/components/mobile-world-links"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 
@@ -59,9 +61,9 @@ export default async function MusicPage() {
 
       <main id="main-content">
         <section
-          className={`${styles.musicStage} min-h-[92svh] border-b border-border/60`}
+          className={`${styles.musicStage} lg:min-h-[92svh] border-b border-border/60`}
         >
-          <div className="mx-auto flex min-h-[92svh] max-w-7xl flex-col px-4 pb-10 pt-32 sm:px-6 sm:pb-14 lg:px-8 lg:pb-16 lg:pt-40">
+          <div className="mx-auto flex lg:min-h-[92svh] max-w-7xl flex-col px-4 pb-8 pt-24 sm:px-6 sm:pb-14 lg:px-8 lg:pb-16 lg:pt-40">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/60 pb-4">
               <p className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
                 02 / Music
@@ -72,7 +74,7 @@ export default async function MusicPage() {
               </p>
             </div>
 
-            <div className="flex flex-1 flex-col items-center justify-center py-16 text-center sm:py-20">
+            <div className="flex flex-1 flex-col items-center justify-center py-8 text-center sm:py-20">
               <p className="mb-7 text-xs font-medium uppercase tracking-[0.28em] text-muted-foreground">
                 A room for listening
               </p>
@@ -83,7 +85,7 @@ export default async function MusicPage() {
                 piano.
               </h1>
 
-              <p className="mt-9 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                 Performance,
                 arranging, listening,
                 learning, and the
@@ -91,14 +93,14 @@ export default async function MusicPage() {
                 around the instrument.
               </p>
 
-              <div className="mt-8 flex w-full flex-wrap justify-center gap-3">
+              <div className="mt-5 flex w-full flex-wrap justify-center gap-3">
                 {wynora && <Link href="/wynora#contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-foreground px-6 text-sm font-semibold text-background">Request a booking <ArrowUpRight className="size-4" aria-hidden="true" /></Link>}
                 {videos.length > 0 && <Link href="#videos" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border bg-background/70 px-5 text-sm font-medium">Watch performances <ArrowDown className="size-4" aria-hidden="true" /></Link>}
                 {wynora && <Link href="/wynora#services" className="inline-flex min-h-12 items-center px-4 text-sm font-medium underline underline-offset-4">Services & pricing</Link>}
               </div>
             </div>
 
-            <div className="grid gap-8 border-t border-border/60 pt-6 lg:grid-cols-12">
+            <div className="grid gap-4 border-t border-border/60 pt-6 lg:grid-cols-12">
               <ArrowDown className="size-5 text-muted-foreground lg:col-span-4" />
 
               <div className="lg:col-span-8 lg:flex lg:items-end lg:justify-between lg:gap-8">
@@ -119,6 +121,13 @@ export default async function MusicPage() {
             </div>
           </div>
         </section>
+
+        {videos.length > 0 && (
+          <VideoShowcase
+            videos={videos}
+            variant="stage"
+          />
+        )}
 
         {audioSamples.length > 0 && (
           <div className="border-b border-border/60 bg-muted/10">
@@ -166,12 +175,6 @@ export default async function MusicPage() {
           </div>
         </section>
 
-        {videos.length > 0 && (
-          <VideoShowcase
-            videos={videos}
-            variant="stage"
-          />
-        )}
 
         {wynora && (
           <section id="wynora" aria-labelledby="wynora-heading" className="scroll-mt-24 border-b border-border/60 py-16 sm:py-24 lg:py-28">
@@ -276,9 +279,11 @@ export default async function MusicPage() {
             </Link>
           </div>
         </section>}
+        <MobileWorldLinks current="/music" />
       </main>
 
       <Footer />
+      <MobileActionBar tone="music" primary={wynora ? { href: "/wynora#contact", label: "Book piano" } : { href: "/#contact", label: "Contact me" }} secondary={wynora ? { href: "/wynora#services", label: "Services" } : videos.length ? { href: "#videos", label: "Listen" } : undefined} />
     </>
   )
 }
