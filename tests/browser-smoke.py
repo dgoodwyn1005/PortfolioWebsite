@@ -208,9 +208,10 @@ try:
         assert mobile.locator('iframe').count() == 0
         first_action.tap()
         mobile.locator('#work-with-me a[href="/wynora#contact"]').first.tap()
-        mobile.locator('#contact-form').wait_for()
-        assert '/wynora#contact' in mobile.url
-        assert mobile.locator('[data-mobile-action-bar]').count() == 0
+        mobile.wait_for_url('**/wynora#contact')
+        mobile.locator('form#contact-form').wait_for()
+        assert mobile.locator('#contact-form').count() == 1
+        mobile.locator('[data-mobile-action-bar]').wait_for(state='hidden')
         mobile.locator('#contact-form input[name="name"]').focus()
         assert mobile.locator('[data-mobile-action-bar]').count() == 0
         mobile.goto('http://127.0.0.1:3001/build')
