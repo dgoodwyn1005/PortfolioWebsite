@@ -27,10 +27,11 @@ export function MobileActionBar({ primary, secondary, tone = "neutral" }: { prim
         return rect.bottom > 70 && rect.top < height
       }
       const media = Array.from(main?.querySelectorAll("iframe, video, audio") ?? []).some(intersects)
-      const atContact = intersects(contactForm) || intersects(contact)
+      const focusedControl = active instanceof HTMLElement && active.matches("a, button, summary") && active.closest("main") && active.getBoundingClientRect().bottom > height - 90
+      const atContact = intersects(contactForm) || intersects(contact) || intersects(document.getElementById("work-with-me"))
       const footer = document.querySelector("footer")
       const atFooter = intersects(footer)
-      const show = !!hero && hero.getBoundingClientRect().bottom < height * .55 && window.innerWidth < 1024 && !editing && !keyboard && !menu && !dialog && !media && !atContact && !atFooter && !document.fullscreenElement
+      const show = !!hero && hero.getBoundingClientRect().bottom < height * .55 && window.innerWidth < 1024 && !editing && !focusedControl && !keyboard && !menu && !dialog && !media && !atContact && !atFooter && !document.fullscreenElement
       setVisible(show)
     }
     function schedule() { if (!frame) frame = requestAnimationFrame(measure) }
