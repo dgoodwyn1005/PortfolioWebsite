@@ -102,6 +102,13 @@ try:
         page.on('console', lambda message: errors.append(message.text)
                 if message.type == 'error' and any(word in message.text.lower()
                     for word in ['hydration', 'did not match', 'minified react']) else None)
+        page.goto('http://127.0.0.1:3001/')
+        assert page.locator('link[rel="icon"][href*="/brand-icon"]').count() >= 1
+        assert page.locator('link[rel="icon"][href*="apple-icon.png"]').count() == 0
+        assert page.locator('[data-profile-portrait]').count() == 0
+        icon = page.request.get('http://127.0.0.1:3001/brand-icon')
+        assert icon.status == 200 and icon.headers['content-type'].startswith('image/png')
+        print('PASS personal favicon fallback and no empty profile image frame')
         for route in ['/', '/career', '/build', '/build/sonisphere', '/music', '/life', '/wyntech', '/wynora']:
             response = page.goto('http://127.0.0.1:3001' + route)
             assert response.status == 200, (route, response.status)
