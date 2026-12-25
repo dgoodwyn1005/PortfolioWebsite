@@ -78,6 +78,7 @@ export function Navbar({
   const shouldReduceMotion =
     useReducedMotion()
 
+  const [failedLogo, setFailedLogo] = useState<string | null>(null)
   const [isOpen, setIsOpen] =
     useState(false)
 
@@ -208,9 +209,10 @@ export function Navbar({
           aria-label="Deshawn Goodwyn — Home"
           className="relative z-50 flex min-h-11 items-center gap-3"
         >
-          {logo ? (
+          {logo && logo !== failedLogo ? (
             <img
               src={logo}
+              onError={() => setFailedLogo(logo)}
               alt=""
               aria-hidden="true"
               className="h-8 w-auto object-contain"
