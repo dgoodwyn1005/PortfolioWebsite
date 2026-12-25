@@ -98,9 +98,11 @@ export async function generateMetadata(): Promise<Metadata> {
     for (const candidate of [settings.site_favicon, settings.site_logo]) {
       if (typeof candidate !== "string" || !candidate.trim()) continue
       const value = candidate.trim()
-      const url = new URL(value, siteUrl)
-      if (url.protocol !== "https:" || url.username || url.password || /^\/(apple-icon\.png|icon\.svg|placeholder-logo\.(png|svg))$/i.test(url.pathname)) continue
-      return { ...baseMetadata, icons: { icon: url.href, apple: url.href } }
+      try {
+        const url = new URL(value, siteUrl)
+        if (url.protocol !== "https:" || url.username || url.password || /^\/(apple-icon\.png|icon\.svg|placeholder-logo\.(png|svg))$/i.test(url.pathname)) continue
+        return { ...baseMetadata, icons: { icon: url.href, apple: url.href } }
+      } catch { continue }
     }
   } catch {
     // Branding must not prevent the public site from rendering.
