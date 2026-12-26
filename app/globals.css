@@ -177,3 +177,19 @@
 
 /* Fixed headers must not cover linked forms or service headings. */
 main section[id] { scroll-margin-top: 5rem; }
+
+/* Decorative arrival. Content is never gated on the animation. */
+.dg-arrival-reveal { animation: dg-arrival-out 2.6s cubic-bezier(.22,1,.36,1) both; }
+.dg-arrival-first { animation: dg-arrival-type .95s cubic-bezier(.22,1,.36,1) .12s both; }
+.dg-arrival-last { animation: dg-arrival-type .95s cubic-bezier(.22,1,.36,1) .42s both; }
+.dg-arrival-caption { animation: dg-arrival-caption .65s ease-out .88s both; }
+.dg-arrival-rule { animation: dg-arrival-rule .75s ease-out .95s both; }
+@keyframes dg-arrival-out { 0%, 74% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes dg-arrival-type { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes dg-arrival-caption { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dg-arrival-rule { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+.dg-mobile-action-bar { padding-bottom: max(.5rem, env(safe-area-inset-bottom)); }
+@media (max-width: 1023px) {
+  html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .dg-arrival-reveal { display: none !important; } }

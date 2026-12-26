@@ -67,8 +67,8 @@ export function Navbar({
   linkedinUrl = null,
 }: NavbarProps) {
   const pathname = usePathname()
-  const commercialHref = pathname === "/music" ? "/wynora#contact" : pathname === "/build" ? "/wyntech#contact" : "/#contact"
-  const commercialLabel = pathname === "/music" ? "Request Booking" : pathname === "/build" ? "Start a Project" : "Work With Me"
+  const commercialHref = pathname === "/music" ? "/wynora#contact" : pathname === "/build" || pathname === "/build/sonisphere" ? "/wyntech#contact" : pathname === "/career" ? "/#contact" : "/#work-with-me"
+  const commercialLabel = pathname === "/music" ? "Request Booking" : pathname === "/build" || pathname === "/build/sonisphere" ? "Start a Project" : "Work With Me"
 
   const {
     resolvedTheme,
@@ -289,7 +289,7 @@ export function Navbar({
         </div>
 
         <div className="relative z-50 flex shrink-0 items-center gap-1 lg:hidden">
-          <Link href={commercialHref} onClick={() => setIsOpen(false)} className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-foreground px-3 text-xs font-medium text-background">{pathname === "/music" ? "Book" : pathname === "/build" ? "Hire" : "Work with me"}</Link>
+          <Link href={commercialHref} onClick={() => setIsOpen(false)} className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-foreground px-3 text-xs font-medium text-background">{pathname === "/music" ? "Book" : pathname === "/build" || pathname === "/build/sonisphere" ? "Hire" : "Work with me"}</Link>
           {mounted && (
             <button
               type="button"
@@ -444,6 +444,7 @@ export function Navbar({
 
               <div className="mt-8 space-y-3">
                 {mounted && <button type="button" onClick={toggleTheme} className="flex min-h-11 items-center gap-2 text-sm min-[420px]:hidden">{resolvedTheme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />} Switch theme</button>}
+                <Link href="/career" onClick={() => setIsOpen(false)} className="flex min-h-12 items-center justify-between rounded-full border border-border px-5 text-sm font-medium">Career & résumé <ArrowUpRight className="size-4" /></Link>
                 <Link href="/wynora#contact" onClick={() => setIsOpen(false)} className="flex min-h-12 items-center justify-between rounded-full border border-border px-5 text-sm font-medium">Book piano & music <ArrowUpRight className="size-4" /></Link>
                 <Link href="/wyntech#contact" onClick={() => setIsOpen(false)} className="flex min-h-12 items-center justify-between rounded-full border border-border px-5 text-sm font-medium">Hire Wyntech <ArrowUpRight className="size-4" /></Link>
                 <Link

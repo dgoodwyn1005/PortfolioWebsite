@@ -7,6 +7,7 @@ import type {
 } from "react"
 import {
   useEffect,
+  useRef,
   useState,
 } from "react"
 
@@ -167,6 +168,7 @@ export function ContactForm({
     setIsSubmitted,
   ] = useState(false)
 
+  const started = useRef(false)
   const [error, setError] =
     useState("")
 
@@ -385,6 +387,7 @@ export function ContactForm({
           variant="outline"
           onClick={() => {
             setIsSubmitted(false)
+            started.current = false
             setError("")
           }}
           className="mt-8 min-h-12 px-5"
@@ -399,9 +402,14 @@ export function ContactForm({
     <form
       id="contact-form"
       onSubmit={handleSubmit}
+      onFocusCapture={event => {
+        if (started.current || !(event.target instanceof HTMLElement) || event.target.id === "website" || !event.target.matches("input, textarea, [role=combobox]")) return
+        started.current = true
+        try { track("inquiry_started", { venture: companySlug === "wynora" ? "wynora" : companySlug === "wyntech" ? "wyntech" : "general", service_selected: Boolean(formData.selectedService) }) } catch { /* non-blocking */ }
+      }}
       aria-busy={isSubmitting}
       className={[
-        "space-y-6",
+        "scroll-mt-24 space-y-4 sm:space-y-6",
         className,
       ].join(" ")}
     >
@@ -537,7 +545,7 @@ export function ContactForm({
                     }),
                   )
                 }
-                className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                className="min-h-11 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
               >
                 Change
               </button>
@@ -545,8 +553,44 @@ export function ContactForm({
           </div>
         )}
 
+      <div className="space-y-2">
+        <Label htmlFor="message">
+          {isBuildForm
+            ? "What do you want to build?"
+            : isMusicForm
+              ? "Tell me about the event or music you need."
+              : "Message"}
+        </Label>
+
+        <Textarea
+          id="message"
+          name="message"
+          placeholder={
+            isBuildForm
+              ? "A short description is enough to start."
+              : isMusicForm
+                ? "Share the important details. We can work out the rest after I review it."
+                : "How can I help?"
+          }
+          value={formData.message}
+          onChange={(event: { target: { value: string } }) =>
+            updateField(
+              "message",
+              event.target.value,
+            )
+          }
+          required
+          disabled={isSubmitting}
+          className="min-h-28 resize-y text-base sm:min-h-36"
+        />
+      </div>
+
+      {(isBuildForm || isMusicForm) && (
+        <details className="rounded-xl border border-border bg-muted/15 p-4">
+          <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">{isMusicForm ? "Add event details (optional)" : "Add project details (optional)"}</summary>
+          <p className="text-xs leading-relaxed text-muted-foreground">Share extra details if you know them. You can send your inquiry without filling these in.</p>
       {isBuildForm && (
-        <div className="space-y-6 border-y border-border/70 py-8">
+        <div className="space-y-4 pt-4">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
               Project
@@ -731,7 +775,7 @@ export function ContactForm({
       )}
 
       {isMusicForm && (
-        <div className="space-y-6 border-y border-border/70 py-8">
+        <div className="space-y-4 pt-4">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
               Booking
@@ -865,37 +909,8 @@ export function ContactForm({
         </div>
       )}
 
-      <div className="space-y-2">
-        <Label htmlFor="message">
-          {isBuildForm
-            ? "What do you want to build?"
-            : isMusicForm
-              ? "Tell me about the event or music you need."
-              : "Message"}
-        </Label>
-
-        <Textarea
-          id="message"
-          name="message"
-          placeholder={
-            isBuildForm
-              ? "A short description is enough to start."
-              : isMusicForm
-                ? "Share the important details. We can work out the rest after I review it."
-                : "How can I help?"
-          }
-          value={formData.message}
-          onChange={(event: { target: { value: string } }) =>
-            updateField(
-              "message",
-              event.target.value,
-            )
-          }
-          required
-          disabled={isSubmitting}
-          className="min-h-36 resize-y text-base"
-        />
-      </div>
+        </details>
+      )}
 
       {error && (
         <div

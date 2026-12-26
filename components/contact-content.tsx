@@ -199,7 +199,6 @@ export function ContactContent({
 
           {/* Direct contact */}
           <div
-            id="contact-form"
             className="scroll-mt-24 border-t border-border/70 pt-12 sm:pt-16 lg:pt-20"
           >
             <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">

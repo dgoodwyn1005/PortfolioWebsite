@@ -21,7 +21,7 @@ export function CompanyHero({ company }: { company: Company }) {
   const hasImage = Boolean(company.hero_background_image)
   return (
     <section 
-      className="min-h-[75svh] sm:min-h-[82svh] flex items-center justify-center relative overflow-hidden bg-cover bg-center"
+      className="sm:min-h-[75svh] lg:min-h-[82svh] flex items-center justify-center relative overflow-hidden bg-cover bg-center"
       style={{
         backgroundImage: company.hero_background_image 
           ? `url('${company.hero_background_image}')` 
@@ -42,7 +42,7 @@ export function CompanyHero({ company }: { company: Company }) {
         }}
       />
 
-      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 pt-28 sm:py-28 relative z-10">
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 pt-24 sm:py-28 relative z-10">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -54,12 +54,12 @@ export function CompanyHero({ company }: { company: Company }) {
               initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.1 }}
-              className="mb-8"
+              className="mb-4 sm:mb-8"
             >
               <img 
                 src={company.logo_url} 
                 alt={company.name} 
-                className="h-24 max-w-full object-contain sm:h-32 md:h-40 lg:h-48 w-auto mx-auto"
+                className="h-16 max-w-full object-contain sm:h-32 md:h-40 lg:h-48 w-auto mx-auto"
               />
             </motion.div>
           )}
@@ -78,16 +78,16 @@ export function CompanyHero({ company }: { company: Company }) {
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className={`text-4xl md:text-6xl lg:text-7xl font-bold mb-6 text-balance ${hasImage ? "text-white" : "text-foreground"}`}
+            className={`text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-4 text-balance ${hasImage ? "text-white" : "text-foreground"}`}
           >
-            {company.hero_title}
+            {company.slug === "wynora" && company.hero_title?.trim().toLowerCase() === "music that heals" ? "Live piano for your occasion." : company.hero_title}
           </motion.h1>
 
           <motion.p
             initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4 }}
-            className={`text-lg md:text-xl max-w-2xl mx-auto mb-8 text-pretty ${hasImage ? "text-white/85" : "text-muted-foreground"}`}
+            className={`text-base md:text-xl max-w-2xl mx-auto mb-5 text-pretty ${hasImage ? "text-white/85" : "text-muted-foreground"}`}
           >
             {company.hero_subtitle}
           </motion.p>
@@ -96,7 +96,7 @@ export function CompanyHero({ company }: { company: Company }) {
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center"
+            className="flex flex-col sm:flex-row gap-2 sm:gap-4 justify-center"
           >
             <Button size="lg" className={hasImage ? "min-h-12 bg-white text-slate-950 hover:bg-white/90" : "min-h-12 bg-foreground text-background"} asChild>
               <a href="#contact">

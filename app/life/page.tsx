@@ -4,6 +4,8 @@ import {
   ArrowDown,
 } from "lucide-react"
 
+import { MobileActionBar } from "@/components/mobile-action-bar"
+import { MobileWorldLinks } from "@/components/mobile-world-links"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 
@@ -52,9 +54,9 @@ export default async function LifePage() {
 
       <main id="main-content">
         <section
-          className={`${styles.lifeCanvas} min-h-[95svh] border-b border-border/50`}
+          className={`${styles.lifeCanvas} lg:min-h-[95svh] border-b border-border/50`}
         >
-          <div className="mx-auto flex min-h-[95svh] max-w-7xl flex-col px-4 pb-10 pt-32 sm:px-6 sm:pb-14 lg:px-8 lg:pb-16 lg:pt-40">
+          <div className="mx-auto flex lg:min-h-[95svh] max-w-7xl flex-col px-4 pb-8 pt-24 sm:px-6 sm:pb-14 lg:px-8 lg:pb-16 lg:pt-40">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <p className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
                 03 / Life
@@ -65,7 +67,7 @@ export default async function LifePage() {
               </div>
             </div>
 
-            <div className="flex flex-1 items-center py-14 sm:py-20">
+            <div className="flex flex-1 items-center py-8 sm:py-20">
               <div className="w-full">
                 <div className="grid items-end gap-10 lg:grid-cols-12">
                   <div className="lg:col-span-8">
@@ -122,7 +124,7 @@ export default async function LifePage() {
         </section>
 
         {stats.length > 0 && (
-          <section className="portfolio-reveal border-b border-border/50 py-20 sm:py-28 lg:py-36">
+          <section className="portfolio-reveal border-b border-border/50 py-12 sm:py-28 lg:py-36">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="grid gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-4">
@@ -177,7 +179,7 @@ export default async function LifePage() {
         )}
 
         <section
-          className={`${styles.lifeCanvas} border-b border-border/50 py-20 sm:py-28 lg:py-40`}
+          className={`${styles.lifeCanvas} border-b border-border/50 py-12 sm:py-28 lg:py-40`}
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid items-start gap-10 lg:grid-cols-12">
@@ -221,7 +223,7 @@ export default async function LifePage() {
         </section>
 
         {photos.length > 0 && (
-          <section className="portfolio-reveal border-b border-border/50 py-20 sm:py-28 lg:py-36">
+          <section className="portfolio-reveal border-b border-border/50 py-12 sm:py-28 lg:py-36">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="grid items-end gap-8 lg:grid-cols-12">
                 <div className="lg:col-span-4">
@@ -296,9 +298,11 @@ export default async function LifePage() {
             </div>
           </div>
         </section>
+        <MobileWorldLinks current="/life" />
       </main>
 
       <Footer />
+      <MobileActionBar primary={{ href: "/#work-with-me", label: "Work with me" }} secondary={{ href: "/career", label: "Career" }} />
     </>
   )
 }

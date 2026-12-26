@@ -1,3 +1,5 @@
+import { MobileActionBar } from "@/components/mobile-action-bar"
+import { MobileWorldLinks } from "@/components/mobile-world-links"
 import type {
   Metadata,
 } from "next"
@@ -67,9 +69,9 @@ export default async function BuildPage() {
 
       <main id="main-content">
         <section
-          className={`${styles.buildGrid} min-h-[88svh] border-b border-border/60`}
+          className={`${styles.buildGrid} lg:min-h-[88svh] border-b border-border/60`}
         >
-          <div className="mx-auto flex min-h-[88svh] max-w-7xl flex-col justify-between px-4 pb-10 pt-32 sm:px-6 sm:pb-14 lg:px-8 lg:pb-16 lg:pt-40">
+          <div className="mx-auto flex lg:min-h-[88svh] max-w-7xl flex-col justify-between px-4 pb-8 pt-24 sm:px-6 sm:pb-14 lg:px-8 lg:pb-16 lg:pt-40">
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <p className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
@@ -101,7 +103,7 @@ export default async function BuildPage() {
                 <Link href="/career" className="mr-4 mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4">Career & résumé <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
                 {flagship && <Link href="/build/sonisphere" className="mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4">Explore Sonisphere <ArrowUpRight className="size-4" aria-hidden="true" /></Link>}
 
-                <div className="mt-12 grid overflow-hidden border border-border/70 bg-border/70 sm:grid-cols-3">
+                <div className="mt-6 hidden overflow-hidden sm:grid border border-border/70 bg-border/70 sm:grid-cols-3">
                   {[
                     [
                       "01",
@@ -140,7 +142,7 @@ export default async function BuildPage() {
               </div>
             </div>
 
-            <div className="mt-16 grid gap-8 border-t border-border/70 pt-6 lg:grid-cols-12">
+            <div className="mt-8 grid gap-4 border-t border-border/70 pt-6 lg:grid-cols-12">
               <ArrowDown className="size-5 text-muted-foreground lg:col-span-4" />
 
               <div className="lg:col-span-8 lg:flex lg:items-end lg:justify-between lg:gap-10">
@@ -162,7 +164,7 @@ export default async function BuildPage() {
         </section>
 
         {projects.length > 0 && (
-          <section className="portfolio-reveal border-b border-border/60 bg-muted/15 py-16 sm:py-24 lg:py-32">
+          <section id="projects" className="portfolio-reveal border-b border-border/60 bg-muted/15 py-16 sm:py-24 lg:py-32">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="grid gap-8 lg:grid-cols-12">
                 <div className="lg:col-span-4">
@@ -297,9 +299,11 @@ export default async function BuildPage() {
             </div>
           </section>
         )}
+        <MobileWorldLinks current="/build" />
       </main>
 
       <Footer />
+      <MobileActionBar tone="build" primary={wyntech ? { href: "/wyntech#contact", label: "Start a project" } : { href: "/#contact", label: "Contact me" }} secondary={projects.length ? { href: "#projects", label: "Projects" } : undefined} />
     </>
   )
 }

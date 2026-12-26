@@ -9,16 +9,21 @@ import {
   ArrowDown,
   FileText,
   ArrowUpRight,
+  Code2,
+  Music2,
+  Camera,
 } from "lucide-react"
 
 import {
   motion,
 } from "framer-motion"
 
+import { ArrivalReveal } from "@/components/arrival-reveal"
 import styles from "@/styles/worlds.module.css"
 
 const worlds = [
   {
+    icon: Code2,
     number: "01",
     name: "Build",
     kicker: "Structure",
@@ -28,6 +33,7 @@ const worlds = [
     visualClass: styles.homeBuildTile,
   },
   {
+    icon: Music2,
     number: "02",
     name: "Music",
     kicker: "Presence",
@@ -37,6 +43,7 @@ const worlds = [
     visualClass: styles.homeMusicTile,
   },
   {
+    icon: Camera,
     number: "03",
     name: "Life",
     kicker: "Motion",
@@ -82,8 +89,9 @@ export function HeroSection({
   return (
     <section
       aria-labelledby="home-heading"
-      className="relative isolate min-h-[100svh] overflow-hidden"
+      className="relative isolate overflow-hidden lg:min-h-[100svh]"
     >
+      <ArrivalReveal />
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-20"
@@ -103,7 +111,7 @@ export function HeroSection({
       />
 
       {hasSonisphere && <div aria-hidden="true" className={styles.homeOrbit} />}
-      <div className="mx-auto flex min-h-[100svh] max-w-7xl flex-col px-4 pb-8 pt-28 sm:px-6 sm:pb-10 sm:pt-32 lg:px-8 lg:pb-12">
+      <div className="mx-auto flex max-w-7xl flex-col px-4 pb-8 pt-24 sm:px-6 sm:pb-10 sm:pt-28 lg:min-h-[100svh] lg:px-8 lg:pb-12 lg:pt-32">
         <div className="flex flex-1 items-center">
           <div className="w-full">
             <motion.p
@@ -122,7 +130,7 @@ export function HeroSection({
               transition={
                 transition
               }
-              className="mb-5 text-xs font-medium uppercase tracking-[0.24em] text-muted-foreground sm:text-sm"
+              className="mb-3 text-xs font-medium uppercase tracking-[0.24em] text-muted-foreground sm:text-sm"
             >
               Build · Music · Life
             </motion.p>
@@ -149,7 +157,7 @@ export function HeroSection({
                     ? 0
                     : 0.08,
               }}
-              className="max-w-6xl text-[clamp(3.6rem,15vw,9.5rem)] font-semibold leading-[0.82] tracking-[-0.07em] text-foreground"
+              className="max-w-6xl text-[clamp(3rem,12vw,9.5rem)] font-semibold leading-[0.82] tracking-[-0.07em] text-foreground"
             >
               <span className="block">
                 Deshawn
@@ -181,33 +189,20 @@ export function HeroSection({
                     ? 0
                     : 0.18,
               }}
-              className="mt-8 max-w-2xl sm:mt-10"
+              className="mt-5 max-w-2xl sm:mt-8"
             >
-              <p className="text-base leading-relaxed text-muted-foreground sm:text-lg lg:text-xl">
-                {description}
-              </p>
-
-              <div className="mt-6 border-l-2 border-foreground/40 pl-4">
-                <p className="text-sm font-semibold">Expected graduation · {graduation}</p>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{availability}</p>
-                <div className="mt-3 flex flex-wrap gap-3">
-                  <Link href="/career" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-4 text-sm font-semibold text-background"><FileText className="size-4" aria-hidden="true" /> Career & résumé <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
-                  {resume && <a href={resume} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium">View résumé <ArrowUpRight className="size-4" aria-hidden="true" /></a>}
-                </div>
+              <p className="text-lg font-medium leading-snug text-foreground sm:text-2xl">Software builder. Pianist. Student-athlete.</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Virginia State University · <span>Expected graduation · {graduation}</span></p>
+              <div className="mt-5 grid gap-2 sm:flex sm:flex-wrap">
+                <Link href="#work-with-me" className="inline-flex min-h-12 items-center justify-between gap-2 rounded-xl bg-foreground px-4 py-3 text-sm font-semibold text-background">Book or work with me <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
+                <Link href="#explore" className="inline-flex min-h-12 items-center justify-between gap-2 rounded-xl border border-border bg-background/70 px-4 py-3 text-sm font-medium">Explore my world <ArrowDown className="size-4" aria-hidden="true" /></Link>
               </div>
-              <Link
-                href="/#projects"
-                className="group mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-foreground"
-              >
-                Selected work
-
-                <ArrowDown className="size-4 transition-transform group-hover:translate-y-1" />
-              </Link>
-              {hasSonisphere && <Link href="/build/sonisphere" className="mt-4 flex w-fit min-h-12 max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-violet-400/40 bg-background/85 px-4 py-3 text-sm transition-colors hover:border-violet-400"><span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Flagship</span><span className="font-medium">Sonisphere · Music, made spatial.</span><ArrowUpRight className="size-4" aria-hidden="true" /></Link>}
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Link href="/wynora#contact" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border bg-background/80 px-4 text-sm font-medium">Book piano & music <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
-                <Link href="/wyntech#contact" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border bg-background/80 px-4 text-sm font-medium">Hire Wyntech <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+                <Link href="/career" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4"><FileText className="size-4" aria-hidden="true" /> Career & résumé</Link>
+                {resume && <a href={resume} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4">View résumé <ArrowUpRight className="size-4" aria-hidden="true" /></a>}
               </div>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{availability}</p>
+              <details className="mt-1 max-w-xl text-sm text-muted-foreground"><summary className="min-h-11 cursor-pointer py-3 font-medium">More about my path</summary><p className="pb-3 leading-relaxed">{description || "I build digital products, make music, compete, and document the work and life connecting it all."}</p></details>
             </motion.div>
           </div>
         </div>
@@ -233,7 +228,9 @@ export function HeroSection({
                 ? 0
                 : 0.35,
           }}
-          className="mt-12 grid border-t border-border/70 md:grid-cols-3"
+          id="explore"
+          aria-label="Explore my world"
+          className="mt-4 grid scroll-mt-24 grid-cols-3 gap-2 sm:gap-3 lg:mt-12"
         >
           {worlds.map(
             (world) => (
@@ -243,20 +240,14 @@ export function HeroSection({
                 className={[
                   styles.homeWorldTile,
                   world.visualClass,
-                  "group relative flex min-h-36 flex-col justify-between",
-                  "border-b border-border/70 py-5",
-                  "transition-colors",
-                  "md:min-h-48 md:border-b-0 md:px-6 md:py-6",
-                  "md:first:pl-0",
-                  "md:not-first:border-l md:not-first:border-border/70",
+                  "group relative flex min-h-24 min-w-0 flex-col justify-between rounded-xl border border-border/70 p-3 sm:p-5",
+                  "transition-colors lg:min-h-40",
                 ].join(" ")}
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <span className="font-mono text-xs text-muted-foreground">
-                      {world.number}
-                    </span>
-                    <p className="mt-2 text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                    <world.icon className="size-5 text-foreground sm:size-6" aria-hidden="true" />
+                    <p className="mt-2 hidden text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground sm:block">
                       {world.kicker}
                     </p>
                   </div>
@@ -264,12 +255,12 @@ export function HeroSection({
                   <ArrowUpRight className="size-4 text-muted-foreground transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-foreground" />
                 </div>
 
-                <div className="mt-8">
-                  <h2 className="text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
+                <div className="mt-3">
+                  <h2 className="text-base font-semibold tracking-tight text-foreground sm:text-3xl">
                     {world.name}
                   </h2>
 
-                  <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2 hidden max-w-xs text-sm leading-relaxed text-muted-foreground sm:block">
                     {world.description}
                   </p>
                 </div>
@@ -277,6 +268,7 @@ export function HeroSection({
             ),
           )}
         </motion.div>
+        {hasSonisphere && <Link href="/build/sonisphere" className="mt-3 flex min-h-16 items-center justify-between gap-3 rounded-xl border border-violet-400/40 bg-background/85 px-4 py-3"><span className="min-w-0"><span className="block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Flagship product</span><span className="mt-1 block text-sm font-semibold sm:text-base">Sonisphere · Music, made spatial.</span></span><ArrowUpRight className="size-5 shrink-0 text-violet-500 dark:text-violet-300" aria-hidden="true"/></Link>}
       </div>
     </section>
   )

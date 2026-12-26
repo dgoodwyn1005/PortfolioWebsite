@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 
+import { MobileActionBar } from "@/components/mobile-action-bar"
+import { WorkWithMe } from "@/components/sections/work-with-me"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 
@@ -67,6 +69,8 @@ export default async function Home() {
           }
         />
 
+        <WorkWithMe />
+
         <ProjectsSection
           projects={projects}
         />
@@ -89,6 +93,7 @@ export default async function Home() {
       </main>
 
       <Footer />
+      <MobileActionBar primary={{ href: "/#work-with-me", label: "Book or work with me" }} secondary={{ href: "/#projects", label: "Work" }} />
     </>
   )
 }
