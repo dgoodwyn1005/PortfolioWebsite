@@ -206,7 +206,19 @@ try:
         assert mobile.locator('[data-arrival-reveal]').count() == 0
         assert mobile.locator('main #explore a').count() == 3
         assert mobile.locator('iframe').count() == 0
+        # Verify real scrolling from the header, not merely the existence of a link.
+        mobile.goto('http://127.0.0.1:3001/?utm_source=instagram&utm_medium=social&utm_campaign=bio')
+        top_cta = mobile.locator('nav[aria-label="Primary navigation"] a[href="#work-with-me"]:visible')
+        assert top_cta.count() == 1
+        top_cta.tap()
+        mobile.wait_for_function("location.hash === '#work-with-me' && location.search.includes('utm_source=instagram') && document.getElementById('work-with-me-heading').getBoundingClientRect().top >= 64 && document.getElementById('work-with-me-heading').getBoundingClientRect().top < innerHeight - 40")
+        mobile.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+        top_cta.tap()
+        mobile.wait_for_function("document.getElementById('work-with-me-heading').getBoundingClientRect().top >= 64 && document.getElementById('work-with-me-heading').getBoundingClientRect().top < innerHeight - 40")
+        mobile.evaluate("window.scrollTo({top:0,behavior:'instant'})")
         first_action.tap()
+        mobile.wait_for_function("document.getElementById('work-with-me-heading').getBoundingClientRect().top < innerHeight - 40")
+        print('PASS top Work with me button, tagged bio links, repeat taps and hero scroll')
         mobile.locator('#work-with-me a[href="/wynora#contact"]').first.tap()
         mobile.wait_for_url('**/wynora#contact')
         mobile.locator('form#contact-form').wait_for()
@@ -234,6 +246,11 @@ try:
         assert arrival.locator('[data-arrival-reveal]').count() == 0
         arrival.close()
         print('PASS nonblocking once-per-session name reveal')
+        page.set_viewport_size({'width': 1280, 'height': 850})
+        page.goto('http://127.0.0.1:3001/')
+        page.locator('nav[aria-label="Primary navigation"] a[href="#work-with-me"]:visible').click()
+        page.wait_for_function("location.hash === '#work-with-me' && document.getElementById('work-with-me-heading').getBoundingClientRect().top >= 64 && document.getElementById('work-with-me-heading').getBoundingClientRect().top < innerHeight - 40")
+        print('PASS desktop Work with me header navigation')
         page.emulate_media(reduced_motion="no-preference")
         for route in ['/', '/career', '/build', '/build/sonisphere', '/music', '/life', '/wyntech', '/wynora']:
             assert page.goto('http://127.0.0.1:3001' + route).status == 200
