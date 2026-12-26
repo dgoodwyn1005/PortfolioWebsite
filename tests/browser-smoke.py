@@ -224,8 +224,11 @@ try:
         print('PASS small touch viewport, direct booking, safe contextual action visibility')
         arrival = browser.new_page(viewport={'width': 390, 'height': 740}, is_mobile=True, has_touch=True, reduced_motion='no-preference')
         arrival.goto('http://127.0.0.1:3001/')
-        arrival.wait_for_function("sessionStorage.getItem('dg-arrival-v1') === '1'")
-        arrival.locator('[data-arrival-reveal]').wait_for(state='hidden')
+        arrival.wait_for_function("sessionStorage.getItem('dg-arrival-v2') === '1'")
+        arrival.locator('[data-arrival-reveal]').wait_for(state='visible')
+        assert arrival.locator('.dg-arrival-first').evaluate("e => getComputedStyle(e).animationDuration") == '0.95s'
+        assert arrival.locator('.dg-arrival-last').evaluate("e => getComputedStyle(e).animationDelay") == '0.42s'
+        arrival.locator('[data-arrival-reveal]').wait_for(state='hidden', timeout=5000)
         arrival.goto('http://127.0.0.1:3001/')
         arrival.wait_for_timeout(400)
         assert arrival.locator('[data-arrival-reveal]').count() == 0
