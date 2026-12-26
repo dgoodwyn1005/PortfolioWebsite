@@ -67,7 +67,7 @@ export function Navbar({
   linkedinUrl = null,
 }: NavbarProps) {
   const pathname = usePathname()
-  const commercialHref = pathname === "/music" ? "/wynora#contact" : pathname === "/build" || pathname === "/build/sonisphere" ? "/wyntech#contact" : pathname === "/career" ? "/#contact" : "/#work-with-me"
+  const commercialHref = pathname === "/music" ? "/wynora#contact" : pathname === "/build" || pathname === "/build/sonisphere" ? "/wyntech#contact" : pathname === "/career" ? "/#contact" : pathname === "/" ? "#work-with-me" : "/#work-with-me"
   const commercialLabel = pathname === "/music" ? "Request Booking" : pathname === "/build" || pathname === "/build/sonisphere" ? "Start a Project" : "Work With Me"
 
   const {
@@ -279,17 +279,17 @@ export function Navbar({
             </button>
           )}
 
-          <Link
+          <a
             href={commercialHref}
             className="ml-2 inline-flex min-h-10 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-85"
           >
             {commercialLabel}
             <ArrowUpRight className="size-4" />
-          </Link>
+          </a>
         </div>
 
         <div className="relative z-50 flex shrink-0 items-center gap-1 lg:hidden">
-          <Link href={commercialHref} onClick={() => setIsOpen(false)} className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-foreground px-3 text-xs font-medium text-background">{pathname === "/music" ? "Book" : pathname === "/build" || pathname === "/build/sonisphere" ? "Hire" : "Work with me"}</Link>
+          <a href={commercialHref} onClick={() => setIsOpen(false)} className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-foreground px-3 text-xs font-medium text-background">{pathname === "/music" ? "Book" : pathname === "/build" || pathname === "/build/sonisphere" ? "Hire" : "Work with me"}</a>
           {mounted && (
             <button
               type="button"
@@ -447,7 +447,7 @@ export function Navbar({
                 <Link href="/career" onClick={() => setIsOpen(false)} className="flex min-h-12 items-center justify-between rounded-full border border-border px-5 text-sm font-medium">Career & résumé <ArrowUpRight className="size-4" /></Link>
                 <Link href="/wynora#contact" onClick={() => setIsOpen(false)} className="flex min-h-12 items-center justify-between rounded-full border border-border px-5 text-sm font-medium">Book piano & music <ArrowUpRight className="size-4" /></Link>
                 <Link href="/wyntech#contact" onClick={() => setIsOpen(false)} className="flex min-h-12 items-center justify-between rounded-full border border-border px-5 text-sm font-medium">Hire Wyntech <ArrowUpRight className="size-4" /></Link>
-                <Link
+                <a
                   href={commercialHref}
                   onClick={() =>
                     setIsOpen(false)
@@ -456,7 +456,7 @@ export function Navbar({
                 >
                   {commercialLabel}
                   <ArrowUpRight className="size-5" />
-                </Link>
+                </a>
 
                 {linkedinUrl && (
                   <a
