@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Link from "next/link"
 import { ArrowUpRight, Compass, Layers3 } from "lucide-react"
 
 type Action = { href: string; label: string }
@@ -48,13 +47,14 @@ export function MobileActionBar({ primary, secondary, tone = "neutral" }: { prim
       if (frame) cancelAnimationFrame(frame)
     }
   }, [])
+  const localHref = (href: string) => typeof window !== "undefined" && href.startsWith("/#") && window.location.pathname === "/" ? href.slice(1) : href
   const primaryStyle = tone === "music" ? "bg-[#f0d0a0] text-[#201810]" : tone === "build" ? "bg-[#dbeafe] text-[#10151e]" : tone === "sonisphere" ? "bg-[#d9ccff] text-[#171126]" : "bg-foreground text-background"
   if (!visible) return null
   return <nav data-mobile-action-bar aria-label="Quick actions" className="dg-mobile-action-bar fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-3 pt-2 shadow-[0_-4px_20px_rgba(0,0,0,.08)] backdrop-blur lg:hidden">
     <div className="mx-auto flex max-w-lg items-center gap-2">
-      <Link href="/#explore" className="flex min-h-12 shrink-0 flex-col items-center justify-center gap-1 rounded-lg px-2 text-xs font-medium text-muted-foreground"><Compass className="size-5" aria-hidden="true" /> Explore</Link>
-      {secondary && <Link href={secondary.href} className="flex min-h-12 shrink-0 flex-col items-center justify-center gap-1 rounded-lg px-2 text-xs font-medium text-muted-foreground"><Layers3 className="size-5" aria-hidden="true" /> {secondary.label}</Link>}
-      <Link href={primary.href} className={`flex min-h-12 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-center text-sm font-semibold ${primaryStyle}`}>{primary.label}<ArrowUpRight className="size-4 shrink-0" aria-hidden="true" /></Link>
+      <a href={localHref("/#explore")} className="flex min-h-12 shrink-0 flex-col items-center justify-center gap-1 rounded-lg px-2 text-xs font-medium text-muted-foreground"><Compass className="size-5" aria-hidden="true" /> Explore</a>
+      {secondary && <a href={localHref(secondary.href)} className="flex min-h-12 shrink-0 flex-col items-center justify-center gap-1 rounded-lg px-2 text-xs font-medium text-muted-foreground"><Layers3 className="size-5" aria-hidden="true" /> {secondary.label}</a>}
+      <a href={localHref(primary.href)} className={`flex min-h-12 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-center text-sm font-semibold ${primaryStyle}`}>{primary.label}<ArrowUpRight className="size-4 shrink-0" aria-hidden="true" /></a>
     </div>
   </nav>
 }
