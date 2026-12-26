@@ -194,8 +194,8 @@ export function HeroSection({
               <p className="text-lg font-medium leading-snug text-foreground sm:text-2xl">Software builder. Pianist. Student-athlete.</p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Virginia State University · <span>Expected graduation · {graduation}</span></p>
               <div className="mt-5 grid gap-2 sm:flex sm:flex-wrap">
-                <Link href="#work-with-me" className="inline-flex min-h-12 items-center justify-between gap-2 rounded-xl bg-foreground px-4 py-3 text-sm font-semibold text-background">Book or work with me <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
-                <Link href="#explore" className="inline-flex min-h-12 items-center justify-between gap-2 rounded-xl border border-border bg-background/70 px-4 py-3 text-sm font-medium">Explore my world <ArrowDown className="size-4" aria-hidden="true" /></Link>
+                <a href="#work-with-me" className="inline-flex min-h-12 items-center justify-between gap-2 rounded-xl bg-foreground px-4 py-3 text-sm font-semibold text-background">Book or work with me <ArrowUpRight className="size-4" aria-hidden="true" /></a>
+                <a href="#explore" className="inline-flex min-h-12 items-center justify-between gap-2 rounded-xl border border-border bg-background/70 px-4 py-3 text-sm font-medium">Explore my world <ArrowDown className="size-4" aria-hidden="true" /></a>
               </div>
               <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
                 <Link href="/career" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4"><FileText className="size-4" aria-hidden="true" /> Career & résumé</Link>
