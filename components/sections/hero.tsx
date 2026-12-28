@@ -66,7 +66,7 @@ export function HeroSection({
   hasSonisphere = false,
   resumeUrl = null,
   description =
-    "I build digital products, make music, compete, and document the work and life connecting it all.",
+    "I build digital products, play piano, and carry the discipline of collegiate athletics into everything I do.",
 }: HeroSectionProps) {
   const shouldReduceMotion =
     useReducedMotion()
@@ -191,7 +191,7 @@ export function HeroSection({
               }}
               className="mt-5 max-w-2xl sm:mt-8"
             >
-              <p className="text-lg font-medium leading-snug text-foreground sm:text-2xl">Software builder. Pianist. Student-athlete.</p>
+              <p className="text-lg font-medium leading-snug text-foreground sm:text-2xl">Software builder. Pianist. Athlete.</p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Virginia State University · <span>Expected graduation · {graduation}</span></p>
               <div className="mt-5 grid gap-2 sm:flex sm:flex-wrap">
                 <a href="#work-with-me" className="inline-flex min-h-12 items-center justify-between gap-2 rounded-xl bg-foreground px-4 py-3 text-sm font-semibold text-background">Book or work with me <ArrowUpRight className="size-4" aria-hidden="true" /></a>
@@ -202,7 +202,7 @@ export function HeroSection({
                 {resume && <a href={resume} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4">View résumé <ArrowUpRight className="size-4" aria-hidden="true" /></a>}
               </div>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{availability}</p>
-              <details className="mt-1 max-w-xl text-sm text-muted-foreground"><summary className="min-h-11 cursor-pointer py-3 font-medium">More about my path</summary><p className="pb-3 leading-relaxed">{description || "I build digital products, make music, compete, and document the work and life connecting it all."}</p></details>
+              <details className="mt-1 max-w-xl text-sm text-muted-foreground"><summary className="min-h-11 cursor-pointer py-3 font-medium">More about my path</summary><p className="pb-3 leading-relaxed">{description || "I build digital products, play piano, and carry the discipline of collegiate athletics into everything I do."}</p></details>
             </motion.div>
           </div>
         </div>

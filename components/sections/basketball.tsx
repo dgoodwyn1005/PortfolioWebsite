@@ -84,8 +84,7 @@ export function BasketballSection({ pricing, videos }: { pricing: Pricing[]; vid
                 <span className="text-lg font-semibold text-foreground">Basketball</span>
               </div>
               <p className="text-muted-foreground leading-relaxed">
-                Current D2 starter · Private shooting and guard training available. Two-time Virginia HS 3-point record
-                holder with a proven track record of elite marksmanship.
+                NCAA Division I and II basketball experience · Private shooting and guard training available. Virginia high school record-book entries of 107 and 105 three-pointers in consecutive seasons.
               </p>
 
               <div className="space-y-4">

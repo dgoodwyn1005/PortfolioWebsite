@@ -176,6 +176,19 @@ export default async function MusicPage() {
         </section>
 
 
+        <section id="performance-experience" aria-labelledby="performance-heading" className="border-b border-border/60 py-10 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Experience / At the piano</p>
+            <h2 id="performance-heading" className="mt-4 text-3xl font-medium tracking-tight sm:text-5xl">A lifetime of listening, learning and playing.</h2>
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              {[{value:"250+",label:"Performances"},{value:"200+",label:"Chord charts"}].map(({value,label})=><div key={label} className="rounded-xl border border-border/60 bg-card p-4 sm:p-6"><p className="text-4xl font-semibold tracking-tight sm:text-5xl">{value}</p><p className="mt-2 text-sm text-muted-foreground">{label}</p></div>)}
+            </div>
+            <p className="mt-6 max-w-3xl leading-relaxed text-muted-foreground">Self-taught since age 12, I play piano and keyboard across gospel, R&amp;B and soul, jazz and pop. My approach combines music theory, chord charts and listening to the character of each song.</p>
+            <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">Church experience includes Quioccasin Baptist Church (since 2015), Saint Elizabeth Catholic Church (since 2019) and St. Paul’s Catholic Church. Selected performances include the jazz gala for Quioccasin’s 250th anniversary.</p>
+            <p className="mt-4 max-w-3xl text-sm text-muted-foreground">Musical collaborations include Romar Freeman, Ronee Martin and Matthew Steele.</p>
+          </div>
+        </section>
+
         {wynora && (
           <section id="wynora" aria-labelledby="wynora-heading" className="scroll-mt-24 border-b border-border/60 py-16 sm:py-24 lg:py-28">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -193,7 +206,7 @@ export default async function MusicPage() {
                     </div>
                     <h2 id="wynora-heading" className="mt-7 text-5xl font-semibold tracking-[-0.06em] sm:text-6xl lg:text-7xl">{wynora.company.name}</h2>
                     <p className="mt-4 max-w-xl text-2xl font-medium leading-tight tracking-tight sm:text-3xl">Bring the music into the room.</p>
-                    <p className="mt-5 max-w-lg leading-relaxed text-[#e2d2bf]">Live piano for weddings, church services and private events, plus accompaniment, arrangements and recording.</p>
+                    <p className="mt-5 max-w-lg leading-relaxed text-[#e2d2bf]">Live piano for weddings, church services and private events, plus accompaniment, arrangements and recording. Founded in January 2025.</p>
                     {wynora.company.tagline && <p className="mt-3 text-sm text-[#e2d2bf]">{wynora.company.tagline}</p>}
                     <div className="mt-8 flex flex-wrap gap-3">
                       <Link href="/wynora#contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#f0d0a0] px-5 py-3 text-sm font-semibold text-[#201810] hover:bg-[#ffe5c4]">Request a booking <ArrowRight className="size-4" aria-hidden="true" /></Link>
