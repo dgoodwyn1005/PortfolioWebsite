@@ -114,6 +114,20 @@ try:
             assert response.status == 200, (route, response.status)
             page.wait_for_timeout(350)
             assert page.locator('main').count() == 1, route
+            if route == '/career':
+                assert 'VSU GPA 3.44/4.0' in page.locator('main').inner_text()
+                assert 'May 2027 graduate opportunities' in page.locator('main').inner_text()
+                assert 'Founder & Software Developer' in page.locator('main').inner_text()
+            elif route == '/life':
+                assert 'Aug 2025 – Feb 2026' in page.locator('#athletic-history').inner_text()
+                assert '107 and 105 three-pointers' in page.locator('#athletic-history').inner_text()
+            elif route == '/music':
+                assert '250+' in page.locator('#performance-experience').inner_text()
+                assert '200+' in page.locator('#performance-experience').inner_text()
+            elif route == '/wynora':
+                assert '250+' in page.locator('section[aria-label="Performance experience"]').inner_text()
+            elif route == '/build/sonisphere':
+                assert 'October 16, 2026' in page.locator('#engineering').inner_text()
             print('PASS route', route)
         for width in [320, 375, 430, 768, 1024, 1280]:
             page.set_viewport_size({'width': width, 'height': 850})
