@@ -146,7 +146,7 @@ try:
                     assert page.locator('a[href="https://github.com/dgoodwyn1005/Sonisphere"]').count() == 0
                     assert page.get_by_role('heading', name='The hard decisions.').count() == 1
                 elif route == '/career':
-                    assert page.get_by_text('Computer Science · Expected graduation May 2027', exact=True).count() == 1
+                    assert page.get_by_text('B.S. in Computer Science · Expected graduation May 2027 · VSU GPA 3.44/4.0', exact=True).count() == 1
                     assert page.locator('main a[href="/build/sonisphere#engineering"]').count() == 1
                     assert page.get_by_role('link', name='View résumé', exact=True).count() == 0
                 elif route == '/':
