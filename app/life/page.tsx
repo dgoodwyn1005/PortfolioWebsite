@@ -123,6 +123,18 @@ export default async function LifePage() {
           </div>
         </section>
 
+        <section id="athletic-history" aria-labelledby="athletic-history-heading" className="border-b border-border/50 py-12 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">The court / 2022–2026</p>
+            <h2 id="athletic-history-heading" className="mt-4 text-3xl font-medium tracking-tight sm:text-5xl">Three programs. One journey.</h2>
+            <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">College basketball taught me to adapt, work with different teams and manage competing demands. I’m not currently competing collegiately; my focus is completing computer science studies, building software and performing music.</p>
+            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              {[{school:"American University",level:"NCAA Division I",dates:"Aug 2022 – May 2023"},{school:"Gardner-Webb University",level:"NCAA Division I",dates:"Aug 2023 – May 2025"},{school:"Virginia State University",level:"NCAA Division II",dates:"Aug 2025 – Feb 2026"}].map(({school,level,dates}) => <article key={school} className="rounded-2xl border border-border/60 bg-card p-5"><p className="text-xs text-muted-foreground">{dates}</p><h3 className="mt-3 font-semibold">{school}</h3><p className="mt-1 text-sm text-muted-foreground">{level}</p></article>)}
+            </div>
+            <p className="mt-6 text-sm leading-relaxed text-muted-foreground">Virginia high school record-book entries: 107 and 105 three-pointers in consecutive seasons; over 1,200 career points. Collegiate team achievements include the CIAA Northern Division championship and Black College Invitational championship.</p>
+          </div>
+        </section>
+
         {stats.length > 0 && (
           <section className="portfolio-reveal border-b border-border/50 py-12 sm:py-28 lg:py-36">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -203,7 +215,7 @@ export default async function LifePage() {
                     <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
                       Life keeps moving
                       while the work,
-                      competition, music,
+                      athletic experiences, music,
                       relationships, and
                       learning overlap.
                     </p>
