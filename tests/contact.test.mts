@@ -49,9 +49,9 @@ test("lead persistence and notification failure boundaries", async t => {
     reset(); notificationThrows = failure === "notification"; statusThrows = failure === "status"
     assert.equal((await post(valid)).status, 201); assert.equal(inserts.length, 1)
   })
-  await t.test("duplicates reuse persistence even when email throws", async () => {
+  await t.test("duplicates reuse persistence without sending another email", async () => {
     reset(); duplicate = {id: "existing"}; notificationThrows = true
-    assert.equal((await post(valid)).status, 201); assert.equal(inserts.length, 0)
+    assert.equal((await post(valid)).status, 201); assert.equal(inserts.length, 0); assert.equal(notifications, 0)
   })
   await t.test("honeypot bypasses persistence and email", async () => {
     reset(); assert.equal((await post({...valid, website: "spam"})).status, 201); assert.equal(inserts.length, 0); assert.equal(notifications, 0)
