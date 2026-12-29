@@ -74,7 +74,7 @@ try:
         # before parsing a body or invoking Stripe/Blob.
         for method, path in [
             ('POST', '/api/upload'), ('GET', '/api/images'), ('DELETE', '/api/images'),
-            ('POST', '/api/stripe/invoice'), ('GET', '/api/stripe/seed-products'),
+            ('POST', '/api/stripe/invoice'), ('POST', '/api/admin/leads/retry-owner'), ('GET', '/api/stripe/seed-products'),
             ('POST', '/api/stripe/seed-products'), ('POST', '/api/stripe/test'),
             ('POST', '/api/stripe/products'), ('PUT', '/api/stripe/products'),
             ('DELETE', '/api/stripe/products'),
@@ -89,6 +89,8 @@ try:
             response = page.request.get('http://127.0.0.1:3001' + route, max_redirects=0)
             assert response.status in [307, 308], (route, response.status)
             assert '/admin/login' in response.headers.get('location', ''), route
+        webhook = page.request.post('http://127.0.0.1:3001/api/stripe/webhook', data={'type':'invoice.paid'})
+        assert webhook.status == 503, webhook.status
         checkout = page.request.post('http://127.0.0.1:3001/api/stripe/checkout', data={'priceId':'price_untrusted','successUrl':'https://example.test'})
         assert checkout.status == 503
         assert 'no-store' in checkout.headers['cache-control']
