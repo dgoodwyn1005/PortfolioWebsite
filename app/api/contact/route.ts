@@ -724,6 +724,7 @@ export async function POST(
           code: countError.code,
         },
       )
+      return NextResponse.json({ error: "Unable to verify request limits. Please try again." }, { status: 503 })
     } else if (
       typeof count === "number" &&
       count >= 4
