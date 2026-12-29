@@ -130,9 +130,7 @@ async function sendEmail({
   }
 }
 
-export async function sendLeadNotifications(
-  lead: LeadNotificationInput,
-): Promise<LeadNotificationResult> {
+export async function sendOwnerNotification(lead: LeadNotificationInput): Promise<DeliveryState> {
   const notificationEmail =
     process.env
       .LEAD_NOTIFICATION_EMAIL
@@ -216,7 +214,7 @@ export async function sendLeadNotifications(
     )
     .join("\n")
 
-  const owner = await sendEmail({
+  return sendEmail({
     to: notificationEmail,
     replyTo: lead.email,
     subject: ownerSubject,
@@ -225,6 +223,10 @@ export async function sendLeadNotifications(
       `lead-owner/${lead.id}`,
   })
 
+}
+
+export async function sendLeadNotifications(lead: LeadNotificationInput): Promise<LeadNotificationResult> {
+  const owner = await sendOwnerNotification(lead)
   let acknowledgement:
     DeliveryState = "disabled"
 
