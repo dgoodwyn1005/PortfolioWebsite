@@ -4,7 +4,7 @@ import { useRef, useState } from "react"
 import { ArrowUpRight, Play } from "lucide-react"
 import { track } from "@vercel/analytics"
 
-export const identityReelUrl = "https://www.instagram.com/reel/DYhiQHSucmg/"
+const identityReelUrl = "https://www.instagram.com/reel/DYhiQHSucmg/"
 const embedUrl = "https://www.instagram.com/reel/DYhiQHSucmg/embed/"
 
 export function IdentityFilm() {
@@ -40,7 +40,7 @@ export function IdentityFilm() {
                     <span className="text-xs text-slate-300">Instagram Reel</span>
                     <button type="button" onClick={close} className="min-h-11 rounded-lg border border-white/25 px-3 text-sm font-medium">Close film</button>
                   </div>
-                  <iframe id="identity-reel" title="Identity — Deshawn Goodwyn on Instagram" src={embedUrl} className="block h-[min(780px,calc(177vw-32px))] w-full rounded-xl border-0 bg-white sm:h-[780px]" allow="fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+                  <iframe id="identity-reel" title="Identity — Deshawn Goodwyn on Instagram" src={embedUrl} className="block h-[min(780px,177vw)] w-full rounded-xl border-0 bg-white sm:h-[780px]" allow="fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
                   <p className="mt-3 text-xs leading-relaxed text-slate-300">If the Reel does not load, use the Watch on Instagram link.</p>
                 </div>
               ) : (
