@@ -141,7 +141,7 @@ export function SubmissionsManager({ initialView = "all", initialStatus = "all",
     } else if (view === "open") {
       query = query.in("status", ["new", "contacted", "qualified"])
     } else if (view === "delivery") {
-      query = query.in("owner_notification_status", ["failed", "skipped"])
+      query = query.in("owner_notification_status", ["failed", "skipped", "pending"])
     }
     if (statusFilter !== "all") {
       query = query.eq("status", statusFilter)
@@ -329,7 +329,7 @@ export function SubmissionsManager({ initialView = "all", initialStatus = "all",
               submission.subject ? `Re: ${submission.subject}` : "Following up on your inquiry",
             )
             const mailto = `mailto:${submission.email}?subject=${replySubject}`
-            const notificationIssue = ["failed", "skipped"].includes(
+            const notificationIssue = ["failed", "skipped", "pending"].includes(
               submission.owner_notification_status ?? "",
             )
 
