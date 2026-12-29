@@ -1,6 +1,8 @@
+import { requireAdmin } from "@/lib/admin/require-admin"
 import { SilentPianistManager } from "@/components/admin/silent-pianist-manager"
 
-export default function SilentPianistPage() {
+export default async function SilentPianistPage() {
+  await requireAdmin()
   return (
     <div className="space-y-6">
       <div>
