@@ -606,10 +606,7 @@ export async function POST(
 
     /*
      * Keep duplicate retries from creating a
-     * pile of identical leads. If the original
-     * notification failed, retrying with the same
-     * submission id is safe because the email
-     * provider receives an idempotency key.
+     * pile of identical leads. Delivery recovery is administrator-controlled, not triggered by anonymous retries.
      */
     const duplicateSince =
       new Date(
@@ -649,41 +646,8 @@ export async function POST(
     }
 
     if (duplicate) {
-      try {
-        const notification =
-          await sendLeadNotifications({
-            id: duplicate.id,
-            name,
-            email,
-            subject,
-            message,
-            companySlug,
-            submissionType,
-            selectedService,
-            budgetRange,
-            timeline,
-            eventDate,
-            eventLocation,
-          })
-
-        await recordNotificationState(
-          supabase,
-          duplicate.id,
-          notification,
-        )
-
-        console.info(
-          "[contact] Duplicate submission reused:",
-          {
-            id: duplicate.id,
-            notification:
-              notification.owner,
-          },
-        )
-      } catch (error) {
-        console.error("[contact] Duplicate notification failed:",
-          error instanceof Error ? error.message : "Unknown error")
-      }
+      // Reuse the saved lead without re-sending mail on repeated public requests.
+      // An administrator can explicitly retry an unresolved owner alert.
       return successResponse()
     }
 
