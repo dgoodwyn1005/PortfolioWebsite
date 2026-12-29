@@ -725,6 +725,7 @@ export async function POST(
           selectedService,
 
         status: "new",
+        owner_notification_attempted_at: new Date().toISOString(),
 
         // Build
         project_type:
