@@ -1,7 +1,9 @@
+import { requireAdmin } from "@/lib/admin/require-admin"
 import { Suspense } from "react"
 import { ImageManager } from "@/components/admin/image-manager"
 
-export default function ImagesPage() {
+export default async function ImagesPage() {
+  await requireAdmin()
   return (
     <div className="space-y-6">
       <div>
