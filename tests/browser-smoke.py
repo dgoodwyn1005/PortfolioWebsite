@@ -157,6 +157,33 @@ try:
                     assert page.locator('main a[href="/wyntech#contact"]').first.is_visible()
             print('PASS public responsive routes and conversion links', width)
         page.set_viewport_size({'width': 1280, 'height': 900})
+        # Identity film: simulate Instagram to verify opt-in, fallback and responsive layout.
+        identity_url = 'https://www.instagram.com/reel/DYhiQHSucmg/embed/'
+        identity_requests = []
+        def identity_fixture(route):
+            identity_requests.append(route.request.url)
+            route.fulfill(status=200, content_type='text/html', body='<html><body>Fixture Instagram reel</body></html>')
+        page.route(identity_url, identity_fixture)
+        for width in [320, 430, 1280]:
+            page.set_viewport_size({'width': width, 'height': 850})
+            page.goto('http://127.0.0.1:3001/#identity')
+            identity = page.locator('#identity')
+            assert identity.get_by_role('heading', name='Identity.').count() == 1
+            assert identity.locator('iframe').count() == 0
+            before = len(identity_requests)
+            assert identity.get_by_role('link', name='Watch on Instagram').get_attribute('href') == 'https://www.instagram.com/reel/DYhiQHSucmg/'
+            identity.get_by_role('button', name='Load Identity film').click()
+            identity.frame_locator('iframe').get_by_text('Fixture Instagram reel').wait_for()
+            assert len(identity_requests) == before + 1
+            assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+            identity.get_by_role('button', name='Close film').click()
+            assert identity.locator('iframe').count() == 0
+            identity.get_by_role('button', name='Load Identity film').wait_for()
+        page.unroute(identity_url, identity_fixture)
+        page.goto('http://127.0.0.1:3001/life')
+        assert page.locator('main a[href="/#identity"]').count() == 1
+        page.set_viewport_size({'width': 1280, 'height': 900})
+        print('PASS Identity opt-in, mocked Instagram, responsive frame, close and Life link')
         # Mock the allowlisted production embed; no external renderer or audio runs in CI.
         page.route('https://www.sonisphere.dev/embed', lambda route: route.fulfill(status=200, content_type='text/html', body='<html><body>Fixture stage<script>setTimeout(() => parent.postMessage({type:"sonisphere:embed-ready"}, "*"), 300)</script></body></html>'))
         page.goto('http://127.0.0.1:3001/build/sonisphere')
