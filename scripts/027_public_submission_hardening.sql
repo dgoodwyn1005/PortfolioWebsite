@@ -1,4 +1,5 @@
--- Apply after the server-only testimonial query and server submission routes deploy.
+-- Compatibility: current public testimonials have no contact emails and no waitlists are open.
+-- Apply before or with the server-only query and submission routes.
 -- Existing approved testimonials have no contact emails. Retain those public rows
 -- for older deployments, but never expose rows containing private contact emails.
 alter policy public_read on public.company_testimonials
