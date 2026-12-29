@@ -1,6 +1,8 @@
+import { requireAdmin } from "@/lib/admin/require-admin"
 import { InvoiceCreator } from "@/components/admin/invoice-creator"
 
-export default function InvoicesPage() {
+export default async function InvoicesPage() {
+  await requireAdmin()
   return (
     <div className="space-y-8">
       <div>
