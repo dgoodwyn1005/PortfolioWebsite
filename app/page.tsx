@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
 import { MobileActionBar } from "@/components/mobile-action-bar"
+import { IdentityFilm } from "@/components/identity-film"
 import { WorkWithMe } from "@/components/sections/work-with-me"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
@@ -70,6 +71,8 @@ export default async function Home() {
         />
 
         <WorkWithMe />
+
+        <IdentityFilm />
 
         <ProjectsSection
           projects={projects}
