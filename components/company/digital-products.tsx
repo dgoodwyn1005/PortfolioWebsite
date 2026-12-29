@@ -204,7 +204,7 @@ export function DigitalProducts({ companyId, primaryColor = "#D4AF37" }: Digital
                     {product.waitlist_enabled ? (waitlistSuccess[product.id] ? (
                       <div className="flex items-center gap-2 text-sm text-green-600 dark:text-green-400">
                         <CheckCircle className="h-4 w-4" />
-                        You&apos;re on the list! We&apos;ll notify you when it&apos;s ready.
+                        You&apos;re on the list! Thank you for your interest.
                       </div>
                     ) : (
                       <div className="flex gap-2">
