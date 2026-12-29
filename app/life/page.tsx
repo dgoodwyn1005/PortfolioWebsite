@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 
 import {
   ArrowDown,
+  ArrowUpRight,
 } from "lucide-react"
 
 import { MobileActionBar } from "@/components/mobile-action-bar"
@@ -120,6 +121,13 @@ export default async function LifePage() {
                 later.
               </p>
             </div>
+          </div>
+        </section>
+
+        <section aria-label="Identity film" className="border-b border-border/50 py-10 sm:py-14">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-4 sm:px-6 lg:px-8">
+            <div><p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Personal film / 02:27</p><h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Identity.</h2><p className="mt-2 text-sm text-muted-foreground">My story. My ambitions.</p></div>
+            <a href="/#identity" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border px-5 text-sm font-medium">Watch Identity <ArrowUpRight className="size-4" aria-hidden="true" /></a>
           </div>
         </section>
 
