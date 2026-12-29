@@ -85,6 +85,21 @@ try:
             result = page.request.fetch('http://127.0.0.1:3001' + path, method=method)
             assert result.status == 401, (method, path, result.status)
         print('PASS anonymous privileged API rejection')
+        for route in ['/admin/audio', '/admin/images', '/admin/invoices', '/admin/submissions', '/admin/companies/digital-products', '/admin/companies/silent-pianist']:
+            response = page.request.get('http://127.0.0.1:3001' + route, max_redirects=0)
+            assert response.status in [307, 308], (route, response.status)
+            assert '/admin/login' in response.headers.get('location', ''), route
+        checkout = page.request.post('http://127.0.0.1:3001/api/stripe/checkout', data={'priceId':'price_untrusted','successUrl':'https://example.test'})
+        assert checkout.status == 503
+        assert 'no-store' in checkout.headers['cache-control']
+        for route in ['/api/testimonials', '/api/waitlist']:
+            invalid = page.request.post('http://127.0.0.1:3001' + route, data={'status':'approved','email':'not-an-email'})
+            assert invalid.status == 400, (route, invalid.status)
+        page.goto('http://127.0.0.1:3001/success')
+        assert page.get_by_role('heading', name='Payment status').count() == 1
+        assert page.get_by_text('This page does not verify a payment.', exact=False).count() == 1
+        print('PASS admin route boundaries, disabled public checkout and honest payment status')
+
         empty_resume = page.request.get('http://127.0.0.1:3001/resume.pdf')
         assert empty_resume.status == 404, empty_resume.status
         assert 'no-store' in empty_resume.headers['cache-control']
