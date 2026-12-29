@@ -41,14 +41,14 @@ export default async function OrdersPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardDescription>Recorded completed USD</CardDescription>
-            <CardTitle className="text-3xl">{orderError ? "—" : `${(totalRecordedUsd / 100).toFixed(2)}`}</CardTitle>
+            <CardTitle className="text-3xl">{orderError ? "—" : `USD ${(totalRecordedUsd / 100).toFixed(2)}`}</CardTitle>
           </CardHeader>
         </Card>
       </div>
 
       <Card><CardHeader><CardTitle>Verified Stripe invoice receipts</CardTitle><CardDescription>Latest 100 paid invoices originating from this website. Test records are labeled separately. Not net revenue; refunds, disputes and payments made elsewhere are not reconciled here.</CardDescription></CardHeader><CardContent className="space-y-3">
         <p className="text-sm text-muted-foreground">{process.env.STRIPE_WEBHOOK_SECRET ? "Webhook signing secret is configured; verify event delivery in Stripe." : "Webhook is not configured. Add the signing secret and register the invoice.paid event in Stripe before relying on this ledger."}</p>
-        {receiptError ? <p role="alert">Receipt history unavailable.</p> : !receipts?.length ? <p className="text-sm text-muted-foreground">No verified receipts recorded yet.</p> : receipts.map(receipt => <div key={receipt.stripe_invoice_id} className="flex flex-wrap items-center justify-between gap-2 border-t border-border py-3"><div><p className="text-sm font-medium break-all">{receipt.stripe_invoice_id}</p><p className="text-xs text-muted-foreground">{receipt.paid_at ? new Date(receipt.paid_at).toLocaleDateString("en-US", { timeZone: "UTC" }) + " UTC" : "Date unavailable"}</p></div><div className="text-right"><p className="font-medium">{receipt.currency.toUpperCase()} {receipt.amount_paid.toLocaleString("en-US")} minor units</p><Badge variant="secondary">{receipt.livemode ? "Live · paid" : "Test · paid"}</Badge></div></div>)}
+        {receiptError ? <p role="alert">Receipt history unavailable.</p> : !receipts?.length ? <p className="text-sm text-muted-foreground">No verified receipts recorded yet.</p> : receipts.map(receipt => <div key={receipt.stripe_invoice_id} className="flex flex-wrap items-center justify-between gap-2 border-t border-border py-3"><div><p className="text-sm font-medium break-all">{receipt.stripe_invoice_id}</p><p className="text-xs text-muted-foreground">{receipt.paid_at ? new Date(receipt.paid_at).toLocaleDateString("en-US", { timeZone: "UTC" }) + " UTC" : "Date unavailable"}</p></div><div className="text-right"><p className="font-medium">{receipt.currency === "usd" ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(receipt.amount_paid / 100) : `${receipt.currency.toUpperCase()} ${receipt.amount_paid.toLocaleString("en-US")} minor units`}</p><Badge variant="secondary">{receipt.livemode ? "Live · paid" : "Test · paid"}</Badge></div></div>)}
         <a href="https://dashboard.stripe.com/invoices" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">View authoritative invoices in Stripe</a>
       </CardContent></Card>
       {orderError && <p role="alert">Legacy order records unavailable.</p>}
