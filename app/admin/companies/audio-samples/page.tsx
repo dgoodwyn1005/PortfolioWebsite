@@ -1,6 +1,8 @@
+import { requireAdmin } from "@/lib/admin/require-admin"
 import { AudioSamplesManager } from "@/components/admin/audio-samples-manager"
 
-export default function AudioSamplesPage() {
+export default async function AudioSamplesPage() {
+  await requireAdmin()
   return (
     <div className="space-y-6">
       <div>
