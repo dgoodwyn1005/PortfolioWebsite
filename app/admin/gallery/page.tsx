@@ -1,6 +1,8 @@
+import { requireAdmin } from "@/lib/admin/require-admin"
 import { PhotoGalleryManager } from "@/components/admin/photo-gallery-manager"
 
-export default function GalleryAdminPage() {
+export default async function GalleryAdminPage() {
+  await requireAdmin()
   return (
     <div>
       <div className="mb-8">
