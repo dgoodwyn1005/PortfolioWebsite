@@ -1,6 +1,6 @@
 import "server-only"
 
-import { createPublicClient } from "@/lib/supabase/server"
+import { createPublicClient, createAdminClient } from "@/lib/supabase/server"
 
 function logError(
   label: string,
@@ -76,9 +76,9 @@ export async function getCompanyPageData(
           ascending: true,
         }),
 
-      supabase
+      createAdminClient()
         .from("company_testimonials")
-        .select("*")
+        .select("id,client_name,client_role,client_company,content,rating,image_url")
         .eq("company_id", company.id)
         .eq("is_visible", true)
         .eq("status", "approved")

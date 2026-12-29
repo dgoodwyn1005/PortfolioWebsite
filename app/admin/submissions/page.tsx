@@ -1,7 +1,9 @@
+import { requireAdmin } from "@/lib/admin/require-admin"
 import { parseLeadCompany, parseLeadStatus, parseLeadView } from "@/lib/admin/lead-views"
 import { SubmissionsManager } from "@/components/admin/submissions-manager"
 
 export default async function SubmissionsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  await requireAdmin()
   const params = await searchParams
   const view = parseLeadView(params.view)
   const status = parseLeadStatus(params.status)

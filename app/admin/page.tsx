@@ -89,7 +89,7 @@ export default async function AdminDashboard() {
     supabase
       .from("contact_submissions")
       .select("id", { count: "exact", head: true })
-      .in("owner_notification_status", ["failed", "skipped"]),
+      .in("owner_notification_status", ["failed", "skipped", "pending"]),
     supabase
       .from("contact_submissions")
       .select("id,name,email,status,selected_service,company_slug,created_at,owner_notification_status")
@@ -109,7 +109,7 @@ export default async function AdminDashboard() {
     supabase.from("contact_submissions").select("id", { count: "exact", head: true }).in("status", ["contacted", "qualified"]).or(followupFilter()),
     supabase.from("contact_submissions").select("id", { count: "exact", head: true }).eq("company_slug", "wyntech").in("status", ["new", "contacted", "qualified"]),
     supabase.from("contact_submissions").select("id", { count: "exact", head: true }).eq("company_slug", "wynora").in("status", ["new", "contacted", "qualified"]),
-    supabase.from("contact_submissions").select("id", { count: "exact", head: true }).or("status.eq.new,owner_notification_status.in.(failed,skipped)"),
+    supabase.from("contact_submissions").select("id", { count: "exact", head: true }).or("status.eq.new,owner_notification_status.in.(failed,skipped,pending)"),
   ])
 
   const newLeads = metric(newLeadsRes.count)
@@ -186,7 +186,7 @@ export default async function AdminDashboard() {
   const workQueue = [
     { label: "New inquiries", value: newLeadsRes.error ? "—" : newLeads, detail: "Respond to new interest", href: "/admin/submissions?status=new" },
     { label: "Follow-up review", value: followupRes.error ? "—" : metric(followupRes.count), detail: "Contacted or qualified · 7 days without update", href: "/admin/submissions?view=followup" },
-    { label: "Delivery issues", value: notificationIssuesRes.error ? "—" : notificationIssues, detail: "Failed or skipped owner notifications", href: "/admin/submissions?view=delivery" },
+    { label: "Delivery issues", value: notificationIssuesRes.error ? "—" : notificationIssues, detail: "Pending, failed or skipped owner notifications", href: "/admin/submissions?view=delivery" },
     { label: "Wyntech open leads", value: wyntechOpenRes.error ? "—" : metric(wyntechOpenRes.count), detail: "New, contacted or qualified", href: "/admin/submissions?view=open&company=wyntech" },
     { label: "Wynora open leads", value: wynoraOpenRes.error ? "—" : metric(wynoraOpenRes.count), detail: "New, contacted or qualified", href: "/admin/submissions?view=open&company=wynora" },
     { label: "Orders recorded", value: ordersRes.error ? "—" : metric(ordersRes.count), detail: "Order records, not total revenue", href: "/admin/orders" },
@@ -294,7 +294,7 @@ export default async function AdminDashboard() {
             {
               label: "Notification health",
               value: notificationIssuesRes.error ? "Unavailable" : notificationIssues === 0 ? "Clear" : notificationIssues.toString(),
-              detail: notificationIssuesRes.error ? "Unable to load delivery status" : notificationIssues === 0 ? "No recorded failed or skipped alerts" : "Failed or skipped alerts",
+              detail: notificationIssuesRes.error ? "Unable to load delivery status" : notificationIssues === 0 ? "No recorded pending, failed or skipped alerts" : "Pending, failed or skipped alerts",
               icon: notificationIssues === 0 ? CheckCircle2 : BellRing,
               href: "/admin/submissions",
             },

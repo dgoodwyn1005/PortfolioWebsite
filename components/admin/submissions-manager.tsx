@@ -90,6 +90,8 @@ export function SubmissionsManager({ initialView = "all", initialStatus = "all",
   const [view, setView] = useState<LeadView>(initialView)
   const [loadError, setLoadError] = useState("")
   const [mutationError, setMutationError] = useState("")
+  const [deliveryMessage, setDeliveryMessage] = useState("")
+  const [retrying, setRetrying] = useState<string | null>(null)
   const [companyFilter, setCompanyFilter] = useState(initialCompany)
   const [search, setSearch] = useState("")
   const [debouncedSearch, setDebouncedSearch] = useState("")
@@ -141,7 +143,7 @@ export function SubmissionsManager({ initialView = "all", initialStatus = "all",
     } else if (view === "open") {
       query = query.in("status", ["new", "contacted", "qualified"])
     } else if (view === "delivery") {
-      query = query.in("owner_notification_status", ["failed", "skipped"])
+      query = query.in("owner_notification_status", ["failed", "skipped", "pending"])
     }
     if (statusFilter !== "all") {
       query = query.eq("status", statusFilter)
@@ -206,6 +208,20 @@ export function SubmissionsManager({ initialView = "all", initialStatus = "all",
     } else { setMutationError("Status update failed. Refresh and try again.") }
   }
 
+  const retryOwner = async (id: string) => {
+    if (retrying || !window.confirm("Retry the owner notification only? Check your inbox first; an earlier delivery may already have succeeded.")) return
+    setRetrying(id)
+    setMutationError("")
+    setDeliveryMessage("")
+    try {
+      const response = await fetch("/api/admin/leads/retry-owner", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.error || "Unable to retry owner alert.")
+      setDeliveryMessage(result.state === "sent" ? "Provider accepted the owner notification. Check your inbox." : "Owner notification status: " + result.state + ".")
+    } catch (error) { setMutationError(error instanceof Error ? error.message : "Unable to retry owner alert.") }
+    finally { setRetrying(null); void fetchSubmissions() }
+  }
+
   const visibleRange = useMemo(() => {
     if (total === 0) return "0"
     const start = page * PAGE_SIZE + 1
@@ -219,6 +235,7 @@ export function SubmissionsManager({ initialView = "all", initialStatus = "all",
         {([["all", "All inquiries"], ["open", "Open inquiries"], ["followup", "Follow-up · 7 days"], ["delivery", "Delivery issues"]] as const).map(([value, label]) => <Button key={value} variant={view === value ? "default" : "outline"} aria-pressed={view === value} onClick={() => { setView(value); setStatusFilter("all") }}>{label}</Button>)}
       </div>
       {view === "followup" && <p className="text-sm text-muted-foreground">Contacted or qualified inquiries with no recorded update in seven days. Review before following up; no messages are sent automatically.</p>}
+      {deliveryMessage && <p role="status" className="rounded-lg border border-border p-3 text-sm">{deliveryMessage}</p>}
       {mutationError && <p role="alert" className="rounded-lg border border-destructive p-3 text-sm text-destructive">{mutationError}</p>}
       <div className="grid gap-3 sm:grid-cols-3 xl:grid-cols-6">
         {leadStatuses.map((status) => (
@@ -329,7 +346,7 @@ export function SubmissionsManager({ initialView = "all", initialStatus = "all",
               submission.subject ? `Re: ${submission.subject}` : "Following up on your inquiry",
             )
             const mailto = `mailto:${submission.email}?subject=${replySubject}`
-            const notificationIssue = ["failed", "skipped"].includes(
+            const notificationIssue = ["failed", "skipped", "pending"].includes(
               submission.owner_notification_status ?? "",
             )
 
@@ -376,6 +393,7 @@ export function SubmissionsManager({ initialView = "all", initialStatus = "all",
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">
+                      {notificationIssue && <Button type="button" size="sm" variant="outline" disabled={retrying !== null} onClick={() => void retryOwner(submission.id)}>{retrying === submission.id ? "Retrying…" : "Retry owner alert"}</Button>}
                       <Button asChild variant="outline" size="sm">
                         <a href={mailto}>
                           <Mail className="mr-2 size-4" />

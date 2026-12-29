@@ -36,6 +36,7 @@ export function DigitalProducts({ companyId, primaryColor = "#D4AF37" }: Digital
   const [waitlistEmail, setWaitlistEmail] = useState<Record<string, string>>({})
   const [waitlistSubmitting, setWaitlistSubmitting] = useState<Record<string, boolean>>({})
   const [waitlistSuccess, setWaitlistSuccess] = useState<Record<string, boolean>>({})
+  const [waitlistError, setWaitlistError] = useState<Record<string, string>>({})
 
   useEffect(() => {
     fetchProducts()
@@ -62,17 +63,20 @@ export function DigitalProducts({ companyId, primaryColor = "#D4AF37" }: Digital
 
     setWaitlistSubmitting({ ...waitlistSubmitting, [productId]: true })
 
-    const supabase = createClient()
-    const { error } = await supabase.from("product_waitlist").insert({
-      product_id: productId,
-      email: email,
-    })
-
-    setWaitlistSubmitting({ ...waitlistSubmitting, [productId]: false })
-
-    if (!error) {
-      setWaitlistSuccess({ ...waitlistSuccess, [productId]: true })
-      setWaitlistEmail({ ...waitlistEmail, [productId]: "" })
+    setWaitlistError(prev => ({ ...prev, [productId]: "" }))
+    try {
+      const response = await fetch("/api/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ productId, email }) })
+      const data = await response.json()
+      if (!response.ok) {
+        setWaitlistError(prev => ({ ...prev, [productId]: data.error || "Unable to join. Try again." }))
+        return
+      }
+      setWaitlistSuccess(prev => ({ ...prev, [productId]: true }))
+      setWaitlistEmail(prev => ({ ...prev, [productId]: "" }))
+    } catch {
+      setWaitlistError(prev => ({ ...prev, [productId]: "Unable to join. Try again." }))
+    } finally {
+      setWaitlistSubmitting(prev => ({ ...prev, [productId]: false }))
     }
   }
 
@@ -197,15 +201,17 @@ export function DigitalProducts({ companyId, primaryColor = "#D4AF37" }: Digital
                       </Badge>
                     </div>
                     
-                    {waitlistSuccess[product.id] ? (
+                    {product.waitlist_enabled ? (waitlistSuccess[product.id] ? (
                       <div className="flex items-center gap-2 text-sm text-green-600 dark:text-green-400">
                         <CheckCircle className="h-4 w-4" />
-                        You&apos;re on the list! We&apos;ll notify you when it&apos;s ready.
+                        You&apos;re on the list! Thank you for your interest.
                       </div>
                     ) : (
                       <div className="flex gap-2">
                         <Input
                           type="email"
+                          aria-label={`Email for ${product.title} waitlist`}
+                          maxLength={254}
                           placeholder="Enter your email"
                           value={waitlistEmail[product.id] || ""}
                           onChange={(e) => 
@@ -227,7 +233,8 @@ export function DigitalProducts({ companyId, primaryColor = "#D4AF37" }: Digital
                           )}
                         </Button>
                       </div>
-                    )}
+                    )) : <p className="text-sm text-muted-foreground">Waitlist not open yet.</p>}
+                    {waitlistError[product.id] && <p role="alert" className="text-sm text-destructive">{waitlistError[product.id]}</p>}
                   </div>
                 ) : (
                   <div className="w-full flex items-center justify-center">

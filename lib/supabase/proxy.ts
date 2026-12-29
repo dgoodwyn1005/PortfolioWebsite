@@ -7,7 +7,10 @@ const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? proc
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request })
 
+  const pathname = request.nextUrl.pathname
+  const protectedAdmin = (pathname === "/admin" || pathname.startsWith("/admin/")) && pathname !== "/admin/login"
   if (!supabaseUrl || !supabaseAnonKey) {
+    if (protectedAdmin) return new NextResponse("Administration temporarily unavailable.", { status: 503, headers: { "Cache-Control": "no-store" } })
     return supabaseResponse
   }
 
@@ -32,7 +35,6 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  const pathname = request.nextUrl.pathname
   const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/")
   const isAdminLogin = pathname === "/admin/login"
 

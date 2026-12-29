@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -17,6 +17,7 @@ interface InvoiceItem {
 }
 
 export function InvoiceCreator() {
+  const requestRef = useRef<{ id: string; payload: string } | null>(null)
   const [customerEmail, setCustomerEmail] = useState("")
   const [customerName, setCustomerName] = useState("")
   const [memo, setMemo] = useState("")
@@ -51,16 +52,17 @@ export function InvoiceCreator() {
     setResult(null)
 
     try {
+      const payload = { customerEmail, customerName, items, dueDate: dueDate || undefined, memo: memo || undefined }
+      const serialized = JSON.stringify(payload)
+      if (requestRef.current && requestRef.current.payload !== serialized) {
+        setResult({ success: false, error: "The previous request was not confirmed. Review Stripe before changing or creating another invoice." })
+        return
+      }
+      if (!requestRef.current) requestRef.current = { id: crypto.randomUUID(), payload: serialized }
       const response = await fetch("/api/stripe/invoice", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          customerEmail,
-          customerName,
-          items: items.filter((item) => item.description && item.amount > 0),
-          dueDate: dueDate || undefined,
-          memo: memo || undefined,
-        }),
+        body: JSON.stringify({ ...payload, requestId: requestRef.current.id }),
       })
 
       const data = await response.json()
@@ -69,6 +71,7 @@ export function InvoiceCreator() {
         throw new Error(data.error || "Failed to create invoice")
       }
 
+      requestRef.current = null
       setResult({ success: true, invoiceUrl: data.invoiceUrl })
       // Reset form
       setCustomerEmail("")
@@ -94,7 +97,7 @@ export function InvoiceCreator() {
           <div className="flex flex-col items-center justify-center p-8 text-center">
             <CheckCircle className="h-16 w-16 text-green-500 mb-4" />
             <h3 className="text-xl font-semibold mb-2">Invoice Sent!</h3>
-            <p className="text-muted-foreground mb-4">The invoice has been emailed to the customer.</p>
+            <p className="text-muted-foreground mb-4">Stripe accepted the invoice send request. Check Stripe for delivery and payment status.</p>
             {result.invoiceUrl && (
               <Button variant="outline" asChild className="mb-4 bg-transparent">
                 <a href={result.invoiceUrl} target="_blank" rel="noopener noreferrer">
@@ -201,7 +204,7 @@ export function InvoiceCreator() {
               />
             </div>
 
-            {result?.error && <p className="text-sm text-red-500">{result.error}</p>}
+            {result?.error && <div role="alert" className="space-y-2 text-sm"><p className="text-red-500">{result.error}</p><a className="underline" href="https://dashboard.stripe.com/invoices" target="_blank" rel="noopener noreferrer">Review invoices in Stripe</a><Button type="button" variant="outline" onClick={() => { requestRef.current = null; setResult(null) }}>I checked Stripe — start a new request</Button></div>}
 
             <Button type="submit" className="w-full" disabled={isSubmitting}>
               {isSubmitting ? (
