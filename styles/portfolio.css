@@ -1,0 +1,186 @@
+/* Shared by the public worlds. Keep theme and admin token values intact. */
+:root {
+  --dg-build: #1969aa;
+  --dg-music: #925112;
+  --dg-life: #b13838;
+  --dg-creator: #6943c4;
+  --dg-hairline: rgb(16 21 58 / .12);
+  --dg-shadow: 0 2px 4px rgb(12 16 40 / .04), 0 12px 32px rgb(26 36 71 / .06);
+  --dg-ease: cubic-bezier(.2, .8, .2, 1);
+  --dg-hover: 220ms var(--dg-ease);
+  --dg-press: 120ms var(--dg-ease);
+}
+
+.dark {
+  --dg-build: #84cfff;
+  --dg-music: #ffcb86;
+  --dg-life: #ff9c89;
+  --dg-creator: #bcadff;
+  --dg-hairline: rgb(211 222 255 / .16);
+  --dg-shadow: inset 0 1px rgb(255 255 255 / .04), 0 3px 8px rgb(0 0 0 / .17), 0 16px 32px rgb(0 0 0 / .22);
+}
+
+:is([data-portfolio], [data-world]) { --dg-tone: var(--dg-creator); }
+:is([data-portfolio="build"], [data-world="build"]) { --dg-tone: var(--dg-build); }
+:is([data-portfolio="music"], [data-world="music"]) { --dg-tone: var(--dg-music); }
+:is([data-portfolio="life"], [data-world="life"]) { --dg-tone: var(--dg-life); }
+[data-portfolio] :is(h1,h2,h3) { text-wrap: balance; }
+[data-portfolio] :is(a,button,summary):focus-visible,
+nav[aria-label="Primary navigation"] :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--background), 0 0 0 6px var(--foreground);
+}
+
+/* Three existing destinations, with the same cues on the film and in the hero. */
+@property --dg-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8575f6;
+}
+.dg-home, .dg-film {
+  --dg-light: #8575f6;
+  transition: --dg-light 380ms var(--dg-ease);
+}
+:is(.dg-home,.dg-film):has([data-world="build"]:is(:hover,:focus-visible)) { --dg-light: #36a9ee; }
+:is(.dg-home,.dg-film):has([data-world="music"]:is(:hover,:focus-visible)) { --dg-light: #eaa856; }
+:is(.dg-home,.dg-film):has([data-world="life"]:is(:hover,:focus-visible)) { --dg-light: #ed7461; }
+
+.dg-home::before, .dg-home::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  z-index: -2;
+}
+.dg-home::before {
+  background:
+    radial-gradient(ellipse at 77% 30%, color-mix(in srgb, var(--dg-light) 24%, transparent), transparent 45%),
+    radial-gradient(ellipse at 26% 0%, rgb(57 153 228 / .09), transparent 55%),
+    radial-gradient(ellipse at 90% 62%, rgb(251 152 112 / .09), transparent 45%);
+}
+@media (min-width: 768px) {
+  .dg-home::after {
+    background:
+      radial-gradient(circle at 2px 2px, currentColor .6px, transparent .9px) 0 0 / 9px 7px,
+      radial-gradient(circle at 3px 4px, currentColor .6px, transparent .9px) 0 0 / 7px 11px;
+    opacity: .026;
+  }
+}
+@media (max-width: 767px) {
+  .dg-home::before { background: radial-gradient(ellipse at 80% 20%, color-mix(in srgb, var(--dg-light) 19%, transparent), transparent 52%); }
+}
+.dg-kicker {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  font-family: var(--font-geist-mono), monospace;
+}
+.dg-kicker::before {
+  content: "";
+  width: 2rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--dg-build), var(--dg-creator), var(--dg-life));
+}
+.dg-arrival-reveal { position: absolute; inset: 0; pointer-events: none; }
+.dg-primary { box-shadow: var(--dg-shadow); }
+#explore a, .dg-feature, #work-with-me article, #athletic-history article,
+#performance-experience h2 + div > div, .portfolio-flagship {
+  border-color: color-mix(in srgb, var(--dg-tone) 22%, var(--dg-hairline));
+  background-image: linear-gradient(120deg, color-mix(in srgb, var(--dg-tone) 8%, transparent), transparent 76%);
+  background-color: var(--card);
+  box-shadow: var(--dg-shadow);
+}
+#explore a svg:first-child, #performance-experience h2 + div > div > p:first-child,
+#athletic-history article p:first-child { color: var(--dg-tone); }
+#athletic-history article { border-top: 2px solid var(--dg-life); }
+#athletic-history article p:first-child { font-variant-numeric: tabular-nums; }
+.dg-feature, .portfolio-flagship { --dg-tone: var(--dg-creator); }
+.dg-feature { background-image: linear-gradient(105deg, rgb(132 97 244 / .12), transparent 45%, rgb(93 142 248 / .1)); }
+.dg-film {
+  box-shadow: var(--dg-shadow);
+  background-image: radial-gradient(ellipse at 0 0, color-mix(in srgb, var(--dg-light) 22%, transparent), transparent 60%);
+}
+.dg-film [data-world] { color: #fff; }
+.dg-film [data-world="build"] svg { color: #84cfff; }
+.dg-film [data-world="music"] svg { color: #ffcb86; }
+.dg-film [data-world="life"] svg { color: #ff9c89; }
+.dg-film-launch {
+  background:
+    radial-gradient(ellipse at 50% 33%, color-mix(in srgb, var(--dg-light) 32%, transparent), transparent 70%),
+    repeating-radial-gradient(circle at 50% 35%, transparent 0 33px, rgb(214 211 255 / .08) 34px, transparent 35px),
+    #10111d;
+}
+.dg-film button > span:first-child { box-shadow: 0 0 0 8px rgb(255 255 255 / .045), 0 8px 36px rgb(15 12 34 / .35); }
+.portfolio-project-frame { border-radius: 1rem; }
+.portfolio-project-frame img { object-position: 50% 45%; }
+
+/* Current location remains distinguishable without color or motion. */
+nav[aria-label="Primary navigation"] a[aria-current] { color: var(--foreground); font-weight: 600; }
+.dg-nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto .85rem 2px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform var(--dg-hover);
+}
+.dg-nav-link:is([aria-current],:focus-visible)::after { transform: scaleX(1); }
+@media (max-width: 1023px) {
+  nav[aria-label="Primary navigation"] a[aria-current] > div > span:first-child {
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
+}
+
+:is(#explore a,.dg-feature,.portfolio-project-frame) {
+  transition: translate var(--dg-hover), box-shadow var(--dg-hover), border-color var(--dg-hover);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dg-nav-link:hover::after { transform: scaleX(1); }
+  :is(#explore a,.dg-feature):hover, article:has(a) .portfolio-project-frame:hover,
+  article:focus-within .portfolio-project-frame {
+    border-color: var(--dg-tone);
+    box-shadow: var(--dg-shadow), 0 6px 28px color-mix(in srgb, var(--dg-tone) 14%, transparent);
+  }
+}
+
+/* Content sits at its final position without JS. Only decorate the first arrival. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .dg-home:has(.dg-arrival-reveal) .dg-kicker::before { animation: dg-rule 1.2s var(--dg-ease); transform-origin: left; }
+  .dg-home:has(.dg-arrival-reveal)::before { animation: dg-light 1.2s var(--dg-ease); }
+  .dg-home:has(.dg-arrival-reveal) #home-heading span {
+    animation: dg-name 650ms var(--dg-ease);
+  }
+  .dg-home:has(.dg-arrival-reveal) #home-heading span + span { animation-duration: 880ms; }
+  @keyframes dg-name { from { translate: 0 5px; } }
+  [data-portfolio]:not([data-portfolio="home"]) > section:first-child { animation: dg-enter 280ms var(--dg-ease); }
+  [data-portfolio] .dg-in-view { animation: dg-enter 500ms var(--dg-ease); }
+  :where([data-portfolio]) :where(a,button) { transition: color var(--dg-hover), background-color var(--dg-hover), scale var(--dg-press); }
+  [data-portfolio] :is(a,button):active { scale: .98; transition: scale var(--dg-press); }
+  :is(.dg-primary,.dg-feature,#work-with-me,.dg-film,.portfolio-flagship) svg,
+  .dg-primary > span, .dg-film button > span:first-child { transition: transform var(--dg-hover); }
+  @keyframes dg-rule { from { transform: scaleX(.15); } }
+  @keyframes dg-light { from { opacity: .45; } }
+  @keyframes dg-enter { from { opacity: .88; translate: 0 9px; } }
+  @supports (animation-timeline: view()) {
+    .sonisphere-stage:not(:has(iframe))::before {
+      animation: dg-bloom linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 65%;
+    }
+    @keyframes dg-bloom { from { opacity: .25; } to { opacity: 1; } }
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .dg-primary > span { transform: translate(var(--pull-x, 0), var(--pull-y, 0)); }
+  :is(#explore a,.dg-feature):hover { translate: 0 -3px; }
+  :is(.dg-feature,#work-with-me a,.dg-film a,.portfolio-flagship a):hover svg { transform: translate(2px,-2px); }
+  .dg-film button:hover > span:first-child { transform: scale(1.06); }
+  .portfolio-project-frame img { transition: transform 500ms var(--dg-ease); }
+  article:is(:hover,:focus-within) .portfolio-project-frame img { transform: translateY(-1.5%) scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  #explore a svg { scale: none !important; translate: none !important; }
+}

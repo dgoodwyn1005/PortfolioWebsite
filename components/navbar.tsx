@@ -67,6 +67,37 @@ export function Navbar({
   linkedinUrl = null,
 }: NavbarProps) {
   const pathname = usePathname()
+  const [inWork, setInWork] = useState(false)
+  const current = (href: string) => {
+    if (href === "/#projects") return pathname === "/" && inWork ? "location" : undefined
+    if (pathname === href) return "page"
+    return pathname.startsWith(href + "/") ? "location" : undefined
+  }
+
+  useEffect(() => {
+    const work = pathname === "/" && document.getElementById("projects")
+    if (!work || typeof IntersectionObserver === "undefined") return
+    const observer = new IntersectionObserver(([entry]) => setInWork(entry.isIntersecting), {
+      rootMargin: "-64px 0px -50% 0px",
+    })
+    observer.observe(work)
+    return () => observer.disconnect()
+  }, [pathname])
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        observer.unobserve(entry.target)
+        entry.target.classList.add("dg-in-view")
+      }
+    })
+    document.querySelectorAll("[data-portfolio] :is(.portfolio-reveal, #identity, #work-with-me, #athletic-history, #performance-experience, #projects)")
+      .forEach(section => observer.observe(section))
+    return () => observer.disconnect()
+  }, [pathname])
+
   const commercialHref = pathname === "/music" ? "/wynora#contact" : pathname === "/build" || pathname === "/build/sonisphere" ? "/wyntech#contact" : pathname === "/" ? "#work-with-me" : "/#work-with-me"
   const commercialLabel = pathname === "/music" ? "Request Booking" : pathname === "/build" || pathname === "/build/sonisphere" ? "Start a Project" : "Work With Me"
 
@@ -206,7 +237,6 @@ export function Navbar({
       >
         <Link
           href="/"
-          aria-label="Deshawn Goodwyn — Home"
           className="relative z-50 flex min-h-11 items-center gap-3"
         >
           {logo && logo !== failedLogo ? (
@@ -223,9 +253,10 @@ export function Navbar({
             </span>
           )}
 
-          <span className="hidden text-sm font-medium tracking-tight text-foreground sm:block">
+          <span className="sr-only text-sm font-medium tracking-tight text-foreground sm:not-sr-only">
             Deshawn Goodwyn
           </span>
+          <span className="sr-only"> — Home</span>
         </Link>
 
         <div className="hidden items-center gap-1 lg:flex">
@@ -234,7 +265,8 @@ export function Navbar({
               <Link
                 key={link.name}
                 href={link.href}
-                className="rounded-full px-3.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
+                aria-current={current(link.href)}
+                className="dg-nav-link relative rounded-full px-3.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
               >
                 {link.name}
               </Link>
@@ -410,6 +442,7 @@ export function Navbar({
                         }}
                       >
                         <Link
+                          aria-current={current(link.href)}
                           href={
                             link.href
                           }

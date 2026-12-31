@@ -53,7 +53,7 @@ export default async function LifePage() {
         }
       />
 
-      <main id="main-content">
+      <main id="main-content" data-portfolio="life">
         <section
           className={`${styles.lifeCanvas} lg:min-h-[95svh] border-b border-border/50`}
         >
@@ -76,11 +76,11 @@ export default async function LifePage() {
                       No finished version
                     </p>
 
-                    <h1 className="text-[clamp(5rem,15vw,12rem)] font-medium leading-[0.72] tracking-[-0.085em]">
+                    <h1 className="text-[clamp(5rem,15vw,12rem)] lg:text-[min(12vw,9.5rem)] font-medium leading-[0.72] tracking-[-0.085em]">
                       Still
                     </h1>
 
-                    <h1 className="ml-[8vw] mt-3 text-[clamp(4.75rem,14vw,11rem)] font-medium leading-[0.76] tracking-[-0.08em] sm:ml-[12vw] lg:ml-32">
+                    <h1 className="ml-[8vw] mt-3 text-[clamp(4.75rem,14vw,11rem)] font-medium leading-[0.76] tracking-[-0.08em] sm:ml-[12vw] lg:ml-[min(7vw,6rem)] lg:text-[min(10.5vw,8.4rem)]">
                       becoming.
                     </h1>
                   </div>

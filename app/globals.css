@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "../styles/portfolio.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -155,42 +156,15 @@
 }
 
 /* Public portfolio refinement; never hide server-rendered content. */
-.portfolio-flagship { border-color: color-mix(in oklab, var(--border) 70%, #8980ea 30%); }
 .sonisphere-stage { isolation: isolate; }
 .sonisphere-stage::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(ellipse at 65% 40%, rgb(137 128 234 / .21), transparent 68%);
   opacity: .65;
 }
-@keyframes sonisphere-ambient { from { opacity: .45; } to { opacity: 1; } }
-@media (prefers-reduced-motion: no-preference) {
-  .sonisphere-stage::before { animation: sonisphere-ambient 6s ease-in-out infinite alternate; }
-  @supports (animation-timeline: view()) {
-    .portfolio-reveal {
-      animation: portfolio-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 75%;
-    }
-    @keyframes portfolio-rise { from { transform: translateY(12px); } to { transform: translateY(0); } }
-  }
-}
-@media (hover: hover) and (pointer: fine) {
-  .portfolio-project-frame:hover { border-color: color-mix(in oklab, var(--border) 40%, var(--primary) 60%); }
-}
-
 /* Fixed headers must not cover linked forms or service headings. */
 main section[id] { scroll-margin-top: 5rem; }
 
-/* Decorative arrival. Content is never gated on the animation. */
-.dg-arrival-reveal { animation: dg-arrival-out 2.6s cubic-bezier(.22,1,.36,1) both; }
-.dg-arrival-first { animation: dg-arrival-type .95s cubic-bezier(.22,1,.36,1) .12s both; }
-.dg-arrival-last { animation: dg-arrival-type .95s cubic-bezier(.22,1,.36,1) .42s both; }
-.dg-arrival-caption { animation: dg-arrival-caption .65s ease-out .88s both; }
-.dg-arrival-rule { animation: dg-arrival-rule .75s ease-out .95s both; }
-@keyframes dg-arrival-out { 0%, 74% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
-@keyframes dg-arrival-type { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes dg-arrival-caption { from { opacity: 0; } to { opacity: 1; } }
-@keyframes dg-arrival-rule { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
 .dg-mobile-action-bar { padding-bottom: max(.5rem, env(safe-area-inset-bottom)); }
 @media (max-width: 1023px) {
   html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }

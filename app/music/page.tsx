@@ -59,7 +59,7 @@ export default async function MusicPage() {
         }
       />
 
-      <main id="main-content">
+      <main id="main-content" data-portfolio="music">
         <section
           className={`${styles.musicStage} lg:min-h-[92svh] border-b border-border/60`}
         >
@@ -85,7 +85,7 @@ export default async function MusicPage() {
                 piano.
               </h1>
 
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              <p className="mt-[clamp(1.25rem,3.6vw,3.5rem)] max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                 Performance,
                 arranging, listening,
                 learning, and the
