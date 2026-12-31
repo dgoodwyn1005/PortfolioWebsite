@@ -236,7 +236,6 @@
   aspect-ratio: 1;
   top: max(5rem, calc(50% - 26rem));
   left: calc(50% + min(5vw, 5rem));
-  background: url("/sonisphere-orbit.svg") center / contain no-repeat;
 }
 
 @media (max-width: 1023px) {
@@ -258,6 +257,11 @@
   @keyframes unfold {
     from { transform: rotate(-12deg) scale(.92); opacity: .54; }
   }
+  /* A single gentle float. No idle animation loop or competing renderer. */
+  .homeOrbit > g {
+    animation: float 4.8s ease-in-out;
+  }
+  @keyframes float { 50% { translate: 0 -4px; } }
   @supports (animation-timeline: scroll()) {
     .homeOrbit {
       animation: drift linear both;

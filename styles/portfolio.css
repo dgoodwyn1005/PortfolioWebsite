@@ -59,9 +59,16 @@ nav[aria-label="Primary navigation"] :focus-visible {
     radial-gradient(ellipse at 26% 0%, rgb(57 153 228 / .09), transparent 55%),
     radial-gradient(ellipse at 90% 62%, rgb(251 152 112 / .09), transparent 45%);
 }
-.dg-home::after {
-  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' width='150' height='150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.83' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' d='M0 0h150v150H0z'/%3E%3C/svg%3E");
-  opacity: .026;
+@media (min-width: 768px) {
+  .dg-home::after {
+    background:
+      radial-gradient(circle at 2px 2px, currentColor .6px, transparent .9px) 0 0 / 9px 7px,
+      radial-gradient(circle at 3px 4px, currentColor .6px, transparent .9px) 0 0 / 7px 11px;
+    opacity: .026;
+  }
+}
+@media (max-width: 767px) {
+  .dg-home::before { background: radial-gradient(ellipse at 80% 20%, color-mix(in srgb, var(--dg-light) 19%, transparent), transparent 52%); }
 }
 .dg-kicker {
   display: flex;

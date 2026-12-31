@@ -1,7 +1,6 @@
-"use client"
-
 import { graduation, availability, publicResumeUrl } from "@/lib/content/career"
-import type { PointerEvent } from "react"
+import { HeroAction } from "@/components/hero-action"
+import { HomeOrbit } from "@/components/home-orbit"
 
 import Link from "next/link"
 
@@ -57,20 +56,6 @@ interface HeroSectionProps {
   resumeUrl?: string | null
 }
 
-// Only the contents move. The link stays under the pointer at the edges.
-function attract(event: PointerEvent<HTMLAnchorElement>) {
-  if (event.pointerType !== "mouse" || !window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return
-  const button = event.currentTarget
-  const rect = button.getBoundingClientRect()
-  button.style.setProperty("--pull-x", `${8 * ((event.clientX - rect.left) / rect.width - 0.5)}px`)
-  button.style.setProperty("--pull-y", `${6 * ((event.clientY - rect.top) / rect.height - 0.5)}px`)
-}
-
-function release(event: PointerEvent<HTMLAnchorElement>) {
-  event.currentTarget.style.removeProperty("--pull-x")
-  event.currentTarget.style.removeProperty("--pull-y")
-}
-
 export function HeroSection({
   backgroundImage = null,
   hasSonisphere = false,
@@ -104,7 +89,7 @@ export function HeroSection({
         className="absolute inset-0 -z-10 bg-gradient-to-b from-background/60 via-background/80 to-background"
       />
 
-      {hasSonisphere && <div aria-hidden="true" className={styles.homeOrbit} />}
+      {hasSonisphere && <HomeOrbit />}
       <div className="mx-auto flex max-w-7xl flex-col px-4 pb-8 pt-24 sm:px-6 sm:pb-10 sm:pt-28 lg:min-h-[100svh] lg:px-8 lg:pb-12 lg:pt-32">
         <div className="flex flex-1 items-center">
           <div className="w-full">
@@ -133,9 +118,7 @@ export function HeroSection({
               <p className="text-lg font-medium leading-snug text-foreground sm:text-2xl">Software builder. Pianist. Athlete.</p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Virginia State University · <span>Expected graduation · {graduation}</span></p>
               <div className="mt-5 grid gap-2 sm:flex sm:flex-wrap">
-                <a href="#work-with-me" onPointerMove={attract} onPointerLeave={release} onPointerCancel={release} className="dg-primary inline-flex min-h-12 items-center rounded-xl bg-foreground px-4 py-3 text-sm font-semibold text-background">
-                  <span className="flex w-full items-center justify-between gap-2">Book or work with me <ArrowUpRight className="size-4" aria-hidden="true" /></span>
-                </a>
+                <HeroAction />
                 <a href="#explore" className="inline-flex min-h-12 items-center justify-between gap-2 rounded-xl border border-border bg-background/70 px-4 py-3 text-sm font-medium">Explore my world <ArrowDown className="size-4" aria-hidden="true" /></a>
               </div>
               <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
