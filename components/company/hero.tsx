@@ -68,8 +68,7 @@ export function CompanyHero({ company }: { company: Company }) {
             initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="text-sm uppercase tracking-widest mb-4"
-            style={{ color: hasImage ? "#ffffff" : company.primary_color }}
+            className={`text-sm uppercase tracking-widest mb-4 ${hasImage ? "text-white" : "text-muted-foreground"}`}
           >
             {company.tagline}
           </motion.p>
