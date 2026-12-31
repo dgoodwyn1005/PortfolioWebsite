@@ -289,6 +289,7 @@ try:
         assert rect and rect['y'] + rect['height'] <= 568, rect
         assert mobile.locator('[data-arrival-reveal]').count() == 0
         assert mobile.locator('main #explore a').count() == 3
+        assert mobile.locator(".dg-home > svg").count() == 0
         assert mobile.locator('iframe').count() == 0
         # Verify real scrolling from the header, not merely the existence of a link.
         mobile.goto('http://127.0.0.1:3001/?utm_source=instagram&utm_medium=social&utm_campaign=bio')

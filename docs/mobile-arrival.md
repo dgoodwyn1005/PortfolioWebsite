@@ -2,7 +2,7 @@
 
 The home page remains the canonical bio destination. A short introduction, primary work/booking action, three compact world entry points and a Sonisphere spotlight replace the long biographical opening. The original CMS biography remains accessible in More about my path. Career availability remains visible. No new database schema or changes to personal content settings.
 
-The decorative 1.2-second opening accents the existing heading, light and optional static SVG orbit with CSS and sessionStorage. It uses no overlay, focus trap or interaction lock. It skips reduced motion, direct section links, scrolled returns, and storage-disabled browsers. It is dismissed by interaction. It is not a loading screen.
+The decorative 1.2-second opening accents the existing heading and lighting with CSS and sessionStorage. It uses no overlay, focus trap or interaction lock. It skips reduced motion, direct section links, scrolled returns, and storage-disabled browsers. It is dismissed by interaction. It is not a loading screen.
 
 Mobile quick actions appear after the opening section on supported public pages. They account for safe-area padding, hide near the contact form, work chooser, visible media, footer, menu, dialog or focused input, and respond to visual viewport changes. Touch sizing and actual device keyboard behavior still require hardware testing. The main navigation remains available.
 

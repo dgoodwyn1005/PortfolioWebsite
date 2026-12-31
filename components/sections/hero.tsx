@@ -1,6 +1,5 @@
 import { graduation, availability, publicResumeUrl } from "@/lib/content/career"
 import { HeroAction } from "@/components/hero-action"
-import { HomeOrbit } from "@/components/home-orbit"
 
 import Link from "next/link"
 
@@ -89,7 +88,6 @@ export function HeroSection({
         className="absolute inset-0 -z-10 bg-gradient-to-b from-background/60 via-background/80 to-background"
       />
 
-      {hasSonisphere && <HomeOrbit />}
       <div className="mx-auto flex max-w-7xl flex-col px-4 pb-8 pt-24 sm:px-6 sm:pb-10 sm:pt-28 lg:min-h-[100svh] lg:px-8 lg:pb-12 lg:pt-32">
         <div className="flex flex-1 items-center">
           <div className="w-full">
