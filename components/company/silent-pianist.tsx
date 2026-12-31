@@ -256,7 +256,7 @@ export function SilentPianist({
           className="mx-auto mb-12 max-w-3xl text-center"
         >
           <div className="mb-4 flex items-center justify-center gap-3">
-            <Piano className="size-6 text-primary" />
+            <Piano className="size-6 text-primary-ink" />
             <p className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
               Performance series
             </p>
