@@ -237,7 +237,7 @@ export function Navbar({
       >
         <Link
           href="/"
-          aria-label="Deshawn Goodwyn — Home"
+          aria-label={logo && logo !== failedLogo ? "Deshawn Goodwyn — Home" : "DG Deshawn Goodwyn — Home"}
           className="relative z-50 flex min-h-11 items-center gap-3"
         >
           {logo && logo !== failedLogo ? (

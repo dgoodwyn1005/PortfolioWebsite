@@ -105,7 +105,7 @@ nav[aria-label="Primary navigation"] :focus-visible {
 .dg-film [data-world="build"] svg { color: #84cfff; }
 .dg-film [data-world="music"] svg { color: #ffcb86; }
 .dg-film [data-world="life"] svg { color: #ff9c89; }
-.dg-film button[aria-label="Load Identity film"] {
+.dg-film-launch {
   background:
     radial-gradient(ellipse at 50% 33%, color-mix(in srgb, var(--dg-light) 32%, transparent), transparent 70%),
     repeating-radial-gradient(circle at 50% 35%, transparent 0 33px, rgb(214 211 255 / .08) 34px, transparent 35px),

@@ -211,16 +211,17 @@ try:
             identity = page.locator('#identity')
             assert identity.get_by_role('heading', name='Identity.').count() == 1
             assert identity.locator('iframe').count() == 0
+            assert page.locator('nav[aria-label="Primary navigation"]').get_by_role('link', name='DG Deshawn Goodwyn — Home').count() == 1
             assert identity.locator('[data-world]').evaluate_all('(els) => els.map(e => e.pathname)') == ['/build', '/music', '/life']
             before = len(identity_requests)
             assert identity.get_by_role('link', name='Watch on Instagram').get_attribute('href') == 'https://www.instagram.com/reel/DYhiQHSucmg/'
-            identity.get_by_role('button', name='Load Identity film').click()
+            identity.get_by_role('button', name='Watch Identity').click()
             identity.frame_locator('iframe').get_by_text('Fixture Instagram reel').wait_for()
             assert len(identity_requests) == before + 1
             assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
             identity.get_by_role('button', name='Close film').click()
             assert identity.locator('iframe').count() == 0
-            identity.get_by_role('button', name='Load Identity film').wait_for()
+            identity.get_by_role('button', name='Watch Identity').wait_for()
         page.unroute(identity_url, identity_fixture)
         page.goto('http://127.0.0.1:3001/life')
         assert page.locator('main a[href="/#identity"]').count() == 1

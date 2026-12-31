@@ -53,7 +53,7 @@ export function IdentityFilm() {
                   <p className="mt-3 text-xs leading-relaxed text-slate-300">If the Reel does not load, use the Watch on Instagram link.</p>
                 </div>
               ) : (
-                <button ref={launch} type="button" onClick={open} aria-label="Load Identity film" className="group relative flex min-h-52 w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-[radial-gradient(ellipse_at_50%_35%,#36404e_0%,#1e222b_45%,#12151b_85%)] px-5 py-10 text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:min-h-72">
+                <button ref={launch} type="button" onClick={open} className="dg-film-launch group relative flex min-h-52 w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-[radial-gradient(ellipse_at_50%_35%,#36404e_0%,#1e222b_45%,#12151b_85%)] px-5 py-10 text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:min-h-72">
                   <span className="flex size-16 items-center justify-center rounded-full border border-white/30 bg-white/10 transition-colors group-hover:bg-white/20"><Play className="ml-1 size-7 fill-current" aria-hidden="true" /></span>
                   <span className="mt-5 text-lg font-semibold">Watch Identity</span>
                   <span className="mt-2 text-xs text-slate-300">2:27 · Loads the Instagram player on request</span>
