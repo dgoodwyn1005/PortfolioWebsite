@@ -237,7 +237,6 @@ export function Navbar({
       >
         <Link
           href="/"
-          aria-label={logo && logo !== failedLogo ? "Deshawn Goodwyn — Home" : "DG Deshawn Goodwyn — Home"}
           className="relative z-50 flex min-h-11 items-center gap-3"
         >
           {logo && logo !== failedLogo ? (
@@ -254,9 +253,10 @@ export function Navbar({
             </span>
           )}
 
-          <span className="hidden text-sm font-medium tracking-tight text-foreground sm:block">
+          <span className="sr-only text-sm font-medium tracking-tight text-foreground sm:not-sr-only">
             Deshawn Goodwyn
           </span>
+          <span className="sr-only"> — Home</span>
         </Link>
 
         <div className="hidden items-center gap-1 lg:flex">
