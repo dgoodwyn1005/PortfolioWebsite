@@ -223,11 +223,7 @@ export function CompanyNavbar({
                 />
               ) : (
                 <span
-                  className="truncate text-lg font-bold"
-                  style={{
-                    color:
-                      company.primary_color,
-                  }}
+                  className="truncate text-lg font-bold text-foreground"
                 >
                   {company.name}
                 </span>
@@ -273,11 +269,7 @@ export function CompanyNavbar({
 
             <a
               href="#contact"
-              className="ml-2 inline-flex min-h-10 items-center gap-2 rounded-full px-5 text-sm font-medium text-white transition-opacity hover:opacity-85"
-              style={{
-                backgroundColor:
-                  company.primary_color,
-              }}
+              className="ml-2 inline-flex min-h-10 items-center gap-2 rounded-full px-5 text-sm font-medium bg-foreground text-background transition-opacity hover:opacity-85"
             >
               {commercialLabel}
 
@@ -395,11 +387,7 @@ export function CompanyNavbar({
                 onClick={() =>
                   setIsOpen(false)
                 }
-                className="mt-4 flex min-h-14 w-full items-center justify-between rounded-full px-6 text-base font-medium text-white"
-                style={{
-                  backgroundColor:
-                    company.primary_color,
-                }}
+                className="mt-4 flex min-h-14 w-full items-center justify-between rounded-full px-6 text-base font-medium bg-foreground text-background"
               >
                 {
                   commercialLabel
