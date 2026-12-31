@@ -67,7 +67,7 @@ export function Navbar({
   linkedinUrl = null,
 }: NavbarProps) {
   const pathname = usePathname()
-  const commercialHref = pathname === "/music" ? "/wynora#contact" : pathname === "/build" || pathname === "/build/sonisphere" ? "/wyntech#contact" : pathname === "/career" ? "/#contact" : pathname === "/" ? "#work-with-me" : "/#work-with-me"
+  const commercialHref = pathname === "/music" ? "/wynora#contact" : pathname === "/build" || pathname === "/build/sonisphere" ? "/wyntech#contact" : pathname === "/" ? "#work-with-me" : "/#work-with-me"
   const commercialLabel = pathname === "/music" ? "Request Booking" : pathname === "/build" || pathname === "/build/sonisphere" ? "Start a Project" : "Work With Me"
 
   const {

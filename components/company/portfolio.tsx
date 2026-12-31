@@ -46,15 +46,15 @@ interface Company {
 function getStatusColor(status?: string) {
   switch (status) {
     case "completed":
-      return "bg-green-500/10 text-green-600 border-green-500/20 dark:text-green-400"
+      return "bg-green-500/10 text-green-800 border-green-500/20 dark:text-green-400"
     case "in_progress":
-      return "bg-blue-500/10 text-blue-600 border-blue-500/20 dark:text-blue-400"
+      return "bg-blue-500/10 text-blue-800 border-blue-500/20 dark:text-blue-400"
     case "maintenance":
-      return "bg-yellow-500/10 text-yellow-700 border-yellow-500/20 dark:text-yellow-400"
+      return "bg-yellow-500/10 text-yellow-800 border-yellow-500/20 dark:text-yellow-400"
     case "archived":
       return "bg-muted text-muted-foreground border-border"
     default:
-      return "bg-green-500/10 text-green-600 border-green-500/20 dark:text-green-400"
+      return "bg-green-500/10 text-green-800 border-green-500/20 dark:text-green-400"
   }
 }
 
@@ -257,11 +257,7 @@ export function CompanyPortfolio({
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="mt-2 w-full justify-between text-xs"
-                      style={{
-                        color:
-                          company.primary_color,
-                      }}
+                      className="mt-2 w-full justify-between text-xs text-foreground"
                     >
                       View case details
                       <ChevronRight className="size-3" />
@@ -347,11 +343,7 @@ export function CompanyPortfolio({
                             Income Generated
                           </div>
                           <p
-                            className="text-lg font-semibold"
-                            style={{
-                              color:
-                                company.primary_color,
-                            }}
+                            className="text-lg font-semibold text-foreground"
                           >
                             {selectedItem.income_generated}
                           </p>
@@ -365,11 +357,7 @@ export function CompanyPortfolio({
                             Time to Build
                           </div>
                           <p
-                            className="text-lg font-semibold"
-                            style={{
-                              color:
-                                company.primary_color,
-                            }}
+                            className="text-lg font-semibold text-foreground"
                           >
                             {selectedItem.time_to_build}
                           </p>
@@ -489,11 +477,7 @@ export function CompanyPortfolio({
                       href={selectedItem.project_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
-                      style={{
-                        backgroundColor:
-                          company.primary_color,
-                      }}
+                      className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium bg-foreground text-background transition-opacity hover:opacity-90"
                     >
                       <ExternalLink className="size-4" />
                       View Project

@@ -16,7 +16,7 @@ export function CompanyFooter({ company }: { company: Company }) {
             {company.logo_url ? (
               <img src={company.logo_url} alt={company.name} className="h-6 w-auto" />
             ) : (
-              <span className="font-bold" style={{ color: company.primary_color }}>
+              <span className="font-bold text-foreground">
                 {company.name}
               </span>
             )}

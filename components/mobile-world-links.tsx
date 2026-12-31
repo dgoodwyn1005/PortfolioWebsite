@@ -12,7 +12,7 @@ export function MobileWorldLinks({ current }: { current?: string }) {
       <h2 className="text-lg font-semibold tracking-tight">Keep exploring</h2>
       <div className="mt-4 grid grid-cols-3 gap-2">
         {worlds.filter(world => world.href !== current).map(({name,href,icon: Icon,detail,tone}) => <Link key={name} href={href} className="flex min-h-24 min-w-0 flex-col justify-between rounded-xl border border-border bg-card p-3"><Icon className={`size-5 ${tone}`} aria-hidden="true"/><span className="mt-2 text-sm font-medium">{name}</span><span className="text-[10px] leading-snug text-muted-foreground">{detail}</span></Link>)}
-        {current && <Link href="/#work-with-me" className="flex min-h-24 min-w-0 flex-col justify-between rounded-xl border border-border bg-card p-3"><ArrowUpRight className="size-5" aria-hidden="true"/><span className="mt-2 text-sm font-medium">Contact</span><span className="text-[10px] leading-snug text-muted-foreground">Work together</span></Link>}
+        {current && <Link href="/#work-with-me" className="flex min-h-24 min-w-0 flex-col justify-between rounded-xl border border-border bg-card p-3"><ArrowUpRight className="size-5" aria-hidden="true"/><span className="mt-2 text-sm font-medium">Work with me</span><span className="text-[10px] leading-snug text-muted-foreground">Choose an inquiry</span></Link>}
       </div>
     </div>
   </section>

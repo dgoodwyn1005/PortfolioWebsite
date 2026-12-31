@@ -81,7 +81,7 @@ export function MusicSection({ clips, companyName = "Our" }: MusicSectionProps) 
           className="mx-auto mb-12 max-w-3xl text-center"
         >
           <div className="mb-4 flex items-center justify-center gap-2">
-            <Volume2 className="size-5 text-primary" />
+            <Volume2 className="size-5 text-primary-ink" />
             <p className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
               Deeper listening
             </p>

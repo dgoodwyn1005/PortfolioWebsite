@@ -91,7 +91,7 @@ export function ShopContent() {
   if (loading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <Loader2 className="h-8 w-8 animate-spin text-primary-ink" />
       </div>
     )
   }
@@ -161,7 +161,7 @@ export function ShopContent() {
                     {product.description && <CardDescription>{product.description}</CardDescription>}
                   </CardHeader>
                   <CardContent className="flex-1">
-                    <div className="text-2xl font-bold text-primary">
+                    <div className="text-2xl font-bold text-primary-ink">
                       {price ? formatPrice(price.unit_amount, price.currency) : "Contact for pricing"}
                       {isRecurring && price.recurring && (
                         <span className="text-sm font-normal text-muted-foreground">/{price.recurring.interval}</span>
