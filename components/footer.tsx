@@ -20,7 +20,7 @@ const footerLinks = [
   },
   {
     name: "Work With Me",
-    href: "/#contact",
+    href: "/#work-with-me",
   },
 ]
 
