@@ -145,7 +145,21 @@ try:
                 assert '250+' in page.locator('section[aria-label="Performance experience"]').inner_text()
             elif route == '/build/sonisphere':
                 assert 'October 16, 2026' in page.locator('#engineering').inner_text()
+            if route not in ['/wyntech', '/wynora']:
+                assert page.locator('nav[aria-label="Footer navigation"] a[href="/#work-with-me"]').count() == 1, route
+            if route in ['/', '/career', '/life']:
+                href = '#work-with-me' if route == '/' else '/#work-with-me'
+                assert page.locator(f'nav[aria-label="Primary navigation"] a[href="{href}"]:visible').count() == 1, route
             print('PASS route', route)
+        page.goto('http://127.0.0.1:3001/career')
+        page.locator('nav[aria-label="Primary navigation"] a[href="/#work-with-me"]:visible').click()
+        page.wait_for_url('**/#work-with-me')
+        page.wait_for_function("document.getElementById('work-with-me-heading').getBoundingClientRect().top >= 64 && document.getElementById('work-with-me-heading').getBoundingClientRect().top < innerHeight - 40")
+        page.goto('http://127.0.0.1:3001/life')
+        page.locator('nav[aria-label="Footer navigation"] a[href="/#work-with-me"]').click()
+        page.wait_for_url('**/#work-with-me')
+        page.wait_for_function("document.getElementById('work-with-me-heading').getBoundingClientRect().top >= 64 && document.getElementById('work-with-me-heading').getBoundingClientRect().top < innerHeight - 40")
+        print('PASS consistent Work With Me navigation from career and footer')
         for width in [320, 375, 430, 768, 1024, 1280]:
             page.set_viewport_size({'width': width, 'height': 850})
             for route in ['/', '/career', '/build', '/build/sonisphere', '/music', '/life']:
