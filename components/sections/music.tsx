@@ -60,7 +60,7 @@ export function MusicSection({ pricing, videos }: { pricing: Pricing[]; videos: 
 
           <div className="grid lg:grid-cols-3 gap-8 mb-12">
             <div className="lg:col-span-1 space-y-6">
-              <div className="flex items-center gap-3 text-primary">
+              <div className="flex items-center gap-3 text-primary-ink">
                 <Music className="h-6 w-6" />
                 <span className="text-lg font-semibold text-foreground">Piano & Keys</span>
               </div>
@@ -81,7 +81,7 @@ export function MusicSection({ pricing, videos }: { pricing: Pricing[]; videos: 
                         <div className="flex items-start justify-between">
                           <div>
                             <h4 className="font-semibold text-foreground">{service.title}</h4>
-                            <p className="text-2xl font-bold text-primary mt-1">{service.price}</p>
+                            <p className="text-2xl font-bold text-primary-ink mt-1">{service.price}</p>
                           </div>
                           {isOutOfStock && <Badge variant="destructive">Sold Out</Badge>}
                           {!service.is_available && !isOutOfStock && <Badge variant="secondary">Unavailable</Badge>}
@@ -93,7 +93,7 @@ export function MusicSection({ pricing, videos }: { pricing: Pricing[]; videos: 
                           <ul className="text-sm text-muted-foreground space-y-1">
                             {service.features.map((feature, idx) => (
                               <li key={idx} className="flex items-center gap-2">
-                                <Check className="h-3 w-3 text-primary" />
+                                <Check className="h-3 w-3 text-primary-ink" />
                                 {feature}
                               </li>
                             ))}
