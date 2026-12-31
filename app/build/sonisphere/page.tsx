@@ -49,7 +49,7 @@ export default async function SonispherePage() {
   return (
     <>
       <Navbar logo={site.navigation.logo} linkedinUrl={site.navigation.linkedinUrl} />
-      <main id="main-content">
+      <main id="main-content" data-portfolio="sonisphere">
         <section className={styles.sonisphereHero + " relative overflow-hidden border-b border-white/10 bg-[#080a13] text-white"}>
           <div className="mx-auto max-w-7xl px-4 pb-10 pt-24 sm:px-6 sm:pb-20 lg:px-8 lg:pt-32">
             <Link href="/build" className="inline-flex min-h-11 items-center gap-2 text-sm text-slate-300 hover:text-white"><ArrowLeft className="size-4" aria-hidden="true" /> Back to Build</Link>

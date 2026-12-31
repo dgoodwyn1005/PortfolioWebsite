@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react"
 import { ArrowUpRight, Play } from "lucide-react"
+import Link from "next/link"
 import { track } from "@vercel/analytics"
 
 const identityReelUrl = "https://www.instagram.com/reel/DYhiQHSucmg/"
@@ -24,14 +25,22 @@ export function IdentityFilm() {
   return (
     <section id="identity" aria-labelledby="identity-heading" className="scroll-mt-24 border-b border-border/60 py-12 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#111318] text-white sm:rounded-[2rem]">
+        <div className="dg-film overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#111318] text-white sm:rounded-[2rem]">
           <div className="grid items-center lg:grid-cols-[1fr_1fr]">
             <div className="min-w-0 p-6 sm:p-10 lg:p-12">
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-300">Personal film / 02:27</p>
               <h2 id="identity-heading" className="mt-4 text-5xl font-semibold tracking-[-0.055em] sm:text-7xl">Identity.</h2>
               <p className="mt-4 text-xl font-medium text-slate-100">My story. My ambitions.</p>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">A short film about my life, the things that shaped me, and where I want to go.</p>
-              <a href={identityReelUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-slate-100 underline underline-offset-4">Watch on Instagram <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" /></a>
+              <div className="mt-3 flex flex-wrap gap-x-5">
+                {["Build", "Music", "Life"].map(name => (
+                  <Link key={name} href={`/${name.toLowerCase()}`} data-world={name.toLowerCase()}
+                    className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline-offset-4 hover:underline">
+                    {name}<ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+              <a href={identityReelUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-slate-100 underline underline-offset-4">Watch on Instagram <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" /></a>
             </div>
             <div className="min-w-0 border-t border-white/10 p-4 sm:p-6 lg:border-l lg:border-t-0 lg:p-8">
               {opened ? (

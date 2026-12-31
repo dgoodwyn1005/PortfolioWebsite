@@ -166,9 +166,19 @@ try:
                 assert page.goto('http://127.0.0.1:3001' + route).status == 200
                 page.wait_for_timeout(350)
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), (route, width)
+                if width >= 1024 and route in ['/build', '/life', '/music', '/build/sonisphere']:
+                    current = page.locator('nav[aria-label="Primary navigation"] a[aria-current]:visible')
+                    assert current.get_attribute('href') == '/' + route.split('/')[1]
+                    if route == '/life':
+                        assert page.locator('main h1').last.evaluate("""el => {
+                            const text = document.createRange()
+                            text.selectNodeContents(el)
+                            return text.getBoundingClientRect().right < el.parentElement.nextElementSibling.getBoundingClientRect().left
+                        }"""), (width, "Life headline overlaps story card")
                 if route == '/music':
                     assert page.locator('main a[href="/wynora#contact"]').first.is_visible(), (route, width, 'booking link')
                 elif route == '/build':
+                    assert page.locator('#sonisphere').get_by_text('Web Audio', exact=True).count() == 1
                     assert page.locator('a[href="https://github.com/dgoodwyn1005/Sonisphere"]').count() == 0
                     assert page.locator('main a[href="/wyntech#contact"]').first.is_visible(), (route, width, 'project link')
                 elif route == '/build/sonisphere':
@@ -201,6 +211,7 @@ try:
             identity = page.locator('#identity')
             assert identity.get_by_role('heading', name='Identity.').count() == 1
             assert identity.locator('iframe').count() == 0
+            assert identity.locator('[data-world]').evaluate_all('(els) => els.map(e => e.pathname)') == ['/build', '/music', '/life']
             before = len(identity_requests)
             assert identity.get_by_role('link', name='Watch on Instagram').get_attribute('href') == 'https://www.instagram.com/reel/DYhiQHSucmg/'
             identity.get_by_role('button', name='Load Identity film').click()
@@ -310,20 +321,34 @@ try:
         arrival.goto('http://127.0.0.1:3001/')
         arrival.wait_for_function("sessionStorage.getItem('dg-arrival-v2') === '1'")
         arrival.locator('[data-arrival-reveal]').wait_for(state='visible')
-        assert arrival.locator('.dg-arrival-first').evaluate("e => getComputedStyle(e).animationDuration") == '0.95s'
-        assert arrival.locator('.dg-arrival-last').evaluate("e => getComputedStyle(e).animationDelay") == '0.42s'
-        arrival.locator('[data-arrival-reveal]').wait_for(state='hidden', timeout=5000)
+        assert arrival.locator('.dg-arrival-reveal').evaluate("e => getComputedStyle(e).pointerEvents") == 'none'
+        assert arrival.locator('#home-heading').is_visible()
+        assert arrival.locator('.dg-primary').evaluate("""el => {
+            const r = el.getBoundingClientRect()
+            return el.contains(document.elementFromPoint(r.x + r.width/2, r.y + r.height/2))
+        }""")
+        assert arrival.locator('#explore a').evaluate_all('(els) => els.map(e => e.pathname)') == ['/build', '/music', '/life']
+        arrival.locator('[data-arrival-reveal]').wait_for(state='hidden', timeout=2000)
         arrival.goto('http://127.0.0.1:3001/')
         arrival.wait_for_timeout(400)
         assert arrival.locator('[data-arrival-reveal]').count() == 0
         arrival.close()
-        print('PASS nonblocking once-per-session name reveal')
+        print('PASS unobstructed once-per-session arrival and world order')
         page.set_viewport_size({'width': 1280, 'height': 850})
         page.goto('http://127.0.0.1:3001/')
         page.locator('nav[aria-label="Primary navigation"] a[href="#work-with-me"]:visible').click()
         page.wait_for_function("location.hash === '#work-with-me' && document.getElementById('work-with-me-heading').getBoundingClientRect().top >= 64 && document.getElementById('work-with-me-heading').getBoundingClientRect().top < innerHeight - 40")
         print('PASS desktop Work with me header navigation')
+        page.locator('nav[aria-label="Primary navigation"] a[href="/#projects"]:visible').click()
+        page.locator('.dg-nav-link[aria-current="location"][href="/#projects"]').wait_for()
+        page.locator('.dg-primary').hover()
+        assert page.locator('.dg-primary').evaluate("el => !el.style.getPropertyValue('--pull-x')")
         page.emulate_media(reduced_motion="no-preference")
+        page.locator('.dg-primary').hover(position={'x': 8, 'y': 8})
+        page.wait_for_function("document.querySelector('.dg-primary').style.getPropertyValue('--pull-x') !== ''")
+        page.mouse.move(1, 1)
+        page.wait_for_function("!document.querySelector('.dg-primary').style.getPropertyValue('--pull-x')")
+        print('PASS active Work indicator, reduced motion and pointer release')
         for route in ['/', '/career', '/build', '/build/sonisphere', '/music', '/life', '/wyntech', '/wynora']:
             assert page.goto('http://127.0.0.1:3001' + route).status == 200
             page.wait_for_timeout(600)

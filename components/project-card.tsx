@@ -134,7 +134,7 @@ export function ProjectCard({
                       .join(" · ")
                   : "Project preview"
               }
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+              className="object-cover"
             />
 
             <div

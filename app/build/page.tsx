@@ -67,7 +67,7 @@ export default async function BuildPage() {
         }
       />
 
-      <main id="main-content">
+      <main id="main-content" data-portfolio="build">
         <section
           className={`${styles.buildGrid} lg:min-h-[88svh] border-b border-border/60`}
         >

@@ -58,7 +58,7 @@ export default async function Home() {
         }
       />
 
-      <main id="main-content">
+      <main id="main-content" data-portfolio="home">
         <HeroSection
           hasSonisphere={projects.some(isSonisphere)}
           resumeUrl={about.resumeUrl}
