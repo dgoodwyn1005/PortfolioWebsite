@@ -5,13 +5,13 @@ import { Archive, ArrowUpRight, Copy, Download, FileText, Loader2, Upload, Refre
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { MAX_RESUME_BYTES, RESUME_PATH, type ResumeVersion } from "@/lib/resume"
+import { MAX_RESUME_BYTES, disciplines, names, resumePath, type Discipline, type ResumeVersion } from "@/lib/resume"
 
 const endpoint = "/api/admin/resumes"
-const publicUrl = "https://www.deshawngoodwyn.com" + RESUME_PATH
 
-async function request(options?: RequestInit) {
-  const response = await fetch(endpoint, { ...options, cache: "no-store" })
+
+async function request(url: string, options?: RequestInit) {
+  const response = await fetch(url, { ...options, cache: "no-store" })
   const data = await response.json()
   if (!response.ok) throw new Error(data.error || "Request failed.")
   return data
@@ -20,6 +20,21 @@ function date(value: string) {
   return new Date(value).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })
 }
 export function ResumeManager() {
+  const [kind, setKind] = useState<Discipline>("technology")
+  return <div className="space-y-5">
+    <div className="flex flex-wrap gap-2" role="group" aria-label="Résumé discipline">
+      {disciplines.map(item => <Button key={item} aria-pressed={item === kind}
+        variant={item === kind ? "default" : "outline"} onClick={() => setKind(item)}>
+        {names[item]}
+      </Button>)}
+    </div>
+    <ArchivePanel key={kind} kind={kind} />
+  </div>
+}
+
+function ArchivePanel({ kind }: { kind: Discipline }) {
+  const url = endpoint + "?discipline=" + kind
+  const publicUrl = "https://www.deshawngoodwyn.com" + resumePath(kind)
   const [versions, setVersions] = useState<ResumeVersion[]>([])
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
@@ -41,7 +56,7 @@ export function ResumeManager() {
     setLoading(true)
     setError("")
     try {
-      const data = await request()
+      const data = await request(url)
       setVersions(data.versions)
       setLoaded(true)
     } catch (err) {
@@ -61,7 +76,7 @@ export function ResumeManager() {
       const form = new FormData()
       form.append("file", file)
       form.append("label", label.trim())
-      await request({ method: "POST", body: form })
+      await request(url, { method: "POST", body: form })
       setFile(null); setLabel("")
       if (fileInput.current) fileInput.current.value = ""
       await reload()
@@ -74,7 +89,7 @@ export function ResumeManager() {
     const id = confirm === "unpublish" ? null : confirm
     setBusy(true); setError(""); setNotice(""); setConfirm(null)
     try {
-      await request({ method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) })
+      await request(url, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) })
       await reload()
       setNotice(id ? "Publication updated. The previous version is retained privately." : "Public PDF unpublished. All versions remain in the archive.")
     } catch (err) { setError(err instanceof Error ? err.message : "Publication failed.") }
@@ -87,12 +102,12 @@ export function ResumeManager() {
 
   return <div className="space-y-6">
     <section className="rounded-2xl border border-border bg-card p-5 sm:p-7">
-      <div className="flex flex-wrap items-start justify-between gap-4"><div><p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Public edition</p><h2 className="mt-2 text-2xl font-semibold">{loading ? "Checking publication…" : !loaded ? "Publication status unavailable" : active?.label ?? "No managed résumé published"}</h2>{active && <p className="mt-2 break-all text-sm text-muted-foreground">{active.filename} · Published {active.published_at ? date(active.published_at) : "—"}</p>}</div><span className="rounded-full border border-border px-3 py-1.5 text-xs font-medium">{loaded && !loading ? active ? "Live" : "Private archive" : "Unknown"}</span></div>
+      <div className="flex flex-wrap items-start justify-between gap-4"><div><p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{names[kind]} · Public edition</p><h2 className="mt-2 text-2xl font-semibold">{loading ? "Checking publication…" : !loaded ? "Publication status unavailable" : active?.label ?? "No managed résumé published"}</h2>{active && <p className="mt-2 break-all text-sm text-muted-foreground">{active.filename} · Published {active.published_at ? date(active.published_at) : "—"}</p>}</div><span className="rounded-full border border-border px-3 py-1.5 text-xs font-medium">{loaded && !loading ? active ? "Live" : "Private archive" : "Unknown"}</span></div>
       <p className="mt-4 text-sm text-muted-foreground">A single permanent address always serves the selected version. Older editions stay in private storage, not at public version-specific links.</p>
       <p className="mt-3 break-all rounded-lg bg-muted p-3 font-mono text-xs">{publicUrl}</p>
       <div className="mt-4 flex flex-wrap gap-2">
         <Button variant="outline" disabled={!active || !loaded || busy || loading} onClick={copyLink}><Copy className="mr-2 size-4" /> Copy link</Button>
-        {active && loaded && <Button asChild variant="outline"><a href={RESUME_PATH} target="_blank" rel="noopener noreferrer">View current PDF <ArrowUpRight className="ml-2 size-4" /></a></Button>}
+        {active && loaded && <Button asChild variant="outline"><a href={resumePath(kind)} target="_blank" rel="noopener noreferrer">View current PDF <ArrowUpRight className="ml-2 size-4" /></a></Button>}
         {active && <Button variant="ghost" disabled={!loaded || busy || loading} onClick={() => setConfirm("unpublish")}>Unpublish</Button>}
       </div>
     </section>
@@ -115,7 +130,7 @@ export function ResumeManager() {
       <div className="flex items-center justify-between gap-3"><div><h2 className="text-xl font-semibold">Version history</h2><p className="mt-1 text-sm text-muted-foreground">{loaded ? `${versions.length} retained version${versions.length === 1 ? "" : "s"}` : "Archive status unavailable"}</p></div><Button variant="outline" size="icon" aria-label="Refresh résumé archive" disabled={busy || loading} onClick={() => void reload()}><RefreshCw className="size-4" /></Button></div>
       {loading ? <p className="mt-5 text-sm text-muted-foreground">Loading archive…</p> : loaded && versions.length === 0 ? <div className="mt-5 rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground"><Archive className="mx-auto mb-3 size-7" /> No versions yet. Upload your first PDF to begin.</div> : loaded && <div className="mt-5 divide-y divide-border">{versions.map(version => <article key={version.id} className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-start gap-3"><FileText className="mt-1 size-5 shrink-0 text-muted-foreground" /><div className="min-w-0"><p className="break-words font-medium">{version.label}</p><p className="mt-1 break-all text-xs text-muted-foreground">{version.filename} · {(version.size_bytes / 1024).toFixed(0)} KB</p><p className="mt-1 text-xs text-muted-foreground">Saved {date(version.created_at)}{version.published_at ? ` · Last published ${date(version.published_at)}` : ""}</p><p className="mt-2 text-xs font-medium">{version.is_active ? "Published · current" : version.published_at ? "Archived · private" : "Draft · private"}</p></div></div>
-        <div className="flex shrink-0 flex-wrap gap-2"><Button asChild variant="outline" size="sm"><a href={endpoint + "?id=" + encodeURIComponent(version.id)}><Download className="mr-2 size-4" /> PDF</a></Button>{!version.is_active && <Button size="sm" disabled={busy || confirm !== null} onClick={() => setConfirm(version.id)}>{version.published_at ? "Restore" : "Publish"}</Button>}</div>
+        <div className="flex shrink-0 flex-wrap gap-2"><Button asChild variant="outline" size="sm"><a target="_blank" rel="noopener noreferrer" href={url + "&preview=1&id=" + encodeURIComponent(version.id)}>Preview</a></Button><Button asChild variant="outline" size="sm"><a href={url + "&id=" + encodeURIComponent(version.id)}><Download className="mr-2 size-4" /> PDF</a></Button>{!version.is_active && <Button size="sm" disabled={busy || confirm !== null} onClick={() => setConfirm(version.id)}>{version.published_at ? "Restore" : "Publish"}</Button>}</div>
       </article>)}</div>}
       <p className="mt-5 border-t border-border pt-4 text-xs text-muted-foreground">Versions are never automatically overwritten or deleted. A previously downloaded or externally hosted copy cannot be revoked by changing publication here.</p>
     </section>

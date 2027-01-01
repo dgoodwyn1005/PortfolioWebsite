@@ -1,3 +1,5 @@
+import { publishedDisciplines } from "@/lib/resume-server"
+import { ResumeLinks } from "@/components/resume-links"
 import type { Metadata } from "next"
 
 import Link from "next/link"
@@ -50,6 +52,8 @@ export default async function MusicPage() {
     audioClips,
   } = await getMusicPageData()
 
+  const available = (await publishedDisciplines()).includes("music")
+
   return (
     <>
       <Navbar
@@ -97,6 +101,7 @@ export default async function MusicPage() {
                 {wynora && <Link href="/wynora#contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-foreground px-6 text-sm font-semibold text-background">Request a booking <ArrowUpRight className="size-4" aria-hidden="true" /></Link>}
                 {videos.length > 0 && <Link href="#videos" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border bg-background/70 px-5 text-sm font-medium">Watch performances <ArrowDown className="size-4" aria-hidden="true" /></Link>}
                 {wynora && <Link href="/wynora#services" className="inline-flex min-h-12 items-center px-4 text-sm font-medium underline underline-offset-4">Services & pricing</Link>}
+                {available && <ResumeLinks kinds={["music"]} />}
               </div>
             </div>
 

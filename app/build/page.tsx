@@ -1,3 +1,6 @@
+import { publicResumeUrl } from "@/lib/content/career"
+import { publishedDisciplines } from "@/lib/resume-server"
+import { ResumeLinks } from "@/components/resume-links"
 import { MobileActionBar } from "@/components/mobile-action-bar"
 import { MobileWorldLinks } from "@/components/mobile-world-links"
 import type {
@@ -50,6 +53,7 @@ export const metadata: Metadata = {
 
 export default async function BuildPage() {
   const {
+    resumeUrl,
     navigation,
     projects,
     wyntech,
@@ -57,6 +61,9 @@ export default async function BuildPage() {
 
   const flagship = projects.find(isSonisphere)
   const otherProjects = projects.filter((project) => project.id !== flagship?.id)
+
+  const tech = publicResumeUrl(resumeUrl)
+  const available = tech || (await publishedDisciplines()).includes("technology")
 
   return (
     <>
@@ -102,6 +109,7 @@ export default async function BuildPage() {
                 {wyntech && <Link href="/wyntech#contact" className="mr-4 mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-medium text-background">Start a project <ArrowUpRight className="size-4" aria-hidden="true" /></Link>}
                 <Link href="/career" className="mr-4 mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4">Career & résumé <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
                 {flagship && <Link href="/build/sonisphere" className="mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4">Explore Sonisphere <ArrowUpRight className="size-4" aria-hidden="true" /></Link>}
+                {available && <ResumeLinks kinds={["technology"]} tech={tech} />}
 
                 <div className="mt-6 hidden overflow-hidden sm:grid border border-border/70 bg-border/70 sm:grid-cols-3">
                   {[

@@ -3,7 +3,7 @@ import { revalidatePath } from "next/cache"
 import { NextResponse } from "next/server"
 import { requireAdmin } from "@/lib/supabase/require-admin"
 import { createAdminClient } from "@/lib/supabase/server"
-import { MAX_RESUME_BYTES, RESUME_BUCKET, VERSION_ID, isPdfHeader, resumeObjectPath } from "@/lib/resume"
+import { isDiscipline, MAX_RESUME_BYTES, RESUME_BUCKET, VERSION_ID, isPdfHeader, resumeObjectPath } from "@/lib/resume"
 import { loadResumeVersions, readResumeFile, resumeResponse, versionFields } from "@/lib/resume-server"
 
 export const dynamic = "force-dynamic"
@@ -27,16 +27,18 @@ function sameOrigin(request: Request) {
 export async function GET(request: Request) {
   const denied = await requireAdmin()
   if (denied) return denied
+  const kind = new URL(request.url).searchParams.get("discipline") ?? "technology"
+  if (!isDiscipline(kind)) return jsonError("Unknown discipline.", 400)
   try {
     const id = new URL(request.url).searchParams.get("id")
     if (id !== null) {
       if (!VERSION_ID.test(id)) return jsonError("Invalid version.", 400)
-      const { data, error } = await createAdminClient().from("resume_versions").select("id").eq("id", id).maybeSingle()
+      const { data, error } = await createAdminClient().from("resume_versions").select("id").eq("discipline", kind).eq("id", id).maybeSingle()
       if (error) throw error
       if (!data) return jsonError("Version not found.", 404)
-      return resumeResponse(await readResumeFile(data.id), true)
+      return resumeResponse(await readResumeFile(data.id), !new URL(request.url).searchParams.has("preview"), kind)
     }
-    return json({ versions: await loadResumeVersions() })
+    return json({ versions: await loadResumeVersions(kind) })
   } catch {
     return jsonError("Unable to load résumé archive.", 503)
   }
@@ -45,6 +47,8 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const denied = await requireAdmin()
   if (denied) return denied
+  const kind = new URL(request.url).searchParams.get("discipline") ?? "technology"
+  if (!isDiscipline(kind)) return jsonError("Unknown discipline.", 400)
   if (!sameOrigin(request)) return jsonError("Invalid request origin.", 403)
   try {
     const declared = Number(request.headers.get("content-length") ?? "0")
@@ -62,7 +66,7 @@ export async function POST(request: Request) {
     const path = resumeObjectPath(id)
     const { error: uploadError } = await client.storage.from(RESUME_BUCKET).upload(path, bytes, { contentType: "application/pdf", upsert: false })
     if (uploadError) return jsonError("Upload failed. No existing résumé was changed.", 502)
-    const { data, error } = await client.from("resume_versions").insert({ id, filename: file.name.slice(0,160), label, size_bytes: file.size }).select(versionFields).single()
+    const { data, error } = await client.from("resume_versions").insert({ id, discipline: kind, filename: file.name.slice(0,160), label, size_bytes: file.size }).select(versionFields).single()
     if (error || !data) {
       // Do not delete on ambiguous database failures: a committed record may exist.
       // An unreferenced object remains private and can be reconciled by an administrator.
@@ -77,6 +81,8 @@ export async function POST(request: Request) {
 export async function PATCH(request: Request) {
   const denied = await requireAdmin()
   if (denied) return denied
+  const kind = new URL(request.url).searchParams.get("discipline") ?? "technology"
+  if (!isDiscipline(kind)) return jsonError("Unknown discipline.", 400)
   if (!sameOrigin(request)) return jsonError("Invalid request origin.", 403)
   try {
     const body = await request.json()
@@ -86,10 +92,11 @@ export async function PATCH(request: Request) {
       // Verify the private file is readable before changing the public pointer.
       await readResumeFile(id)
     }
-    const { error } = await createAdminClient().rpc("publish_resume_version", { p_version: id })
+    const { error } = await createAdminClient().rpc("publish_discipline_resume", { p_discipline: kind, p_version: id })
     if (error) return jsonError("Publication failed. Refresh to verify the current version.", 502)
     revalidatePath("/")
     revalidatePath("/career")
+    revalidatePath({ technology: "/build", music: "/music", athletics: "/life" }[kind])
     return json({ success: true })
   } catch {
     return jsonError("Unable to change publication. Refresh to verify the current version.", 502)
