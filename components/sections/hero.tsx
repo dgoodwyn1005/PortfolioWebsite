@@ -1,4 +1,7 @@
+import { publishedDisciplines } from "@/lib/resume-server"
+import { ResumeLinks } from "@/components/resume-links"
 import { graduation, availability, publicResumeUrl } from "@/lib/content/career"
+import { visibleResumes } from "@/lib/resume"
 import { HeroAction } from "@/components/hero-action"
 
 import Link from "next/link"
@@ -55,7 +58,7 @@ interface HeroSectionProps {
   resumeUrl?: string | null
 }
 
-export function HeroSection({
+export async function HeroSection({
   backgroundImage = null,
   hasSonisphere = false,
   resumeUrl = null,
@@ -63,6 +66,7 @@ export function HeroSection({
     "I build digital products, play piano, and carry the discipline of collegiate athletics into everything I do.",
 }: HeroSectionProps) {
   const resume = publicResumeUrl(resumeUrl)
+  const kinds = await publishedDisciplines()
 
   return (
     <section
@@ -121,7 +125,7 @@ export function HeroSection({
               </div>
               <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
                 <Link href="/career" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4"><FileText className="size-4" aria-hidden="true" /> Career & résumé</Link>
-                {resume && <a href={resume} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4">View résumé <ArrowUpRight className="size-4" aria-hidden="true" /></a>}
+                <ResumeLinks home tech={resume} kinds={visibleResumes(kinds, resume)} />
               </div>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{availability}</p>
               <details className="mt-1 max-w-xl text-sm text-muted-foreground"><summary className="min-h-11 cursor-pointer py-3 font-medium">More about my path</summary><p className="pb-3 leading-relaxed">{description || "I build digital products, play piano, and carry the discipline of collegiate athletics into everything I do."}</p></details>

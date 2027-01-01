@@ -14,3 +14,13 @@ test("immutable object names cannot select arbitrary storage paths", () => {
   assert.throws(() => resumeObjectPath("../private.pdf"))
   assert.throws(() => resumeObjectPath("https://example.test/resume.pdf"))
 })
+
+import { isDiscipline, resumePath, visibleResumes } from "../lib/resume"
+
+test("only published disciplines appear, technology first with the original URL", () => {
+  assert.deepEqual(visibleResumes([], null), [])
+  assert.deepEqual(visibleResumes(["music"], "/old.pdf"), ["technology", "music"])
+  assert.deepEqual(visibleResumes(["athletics", "technology", "music"], "/resume.pdf").map(resumePath),
+    ["/resume.pdf", "/music-resume.pdf", "/athletics-resume.pdf"])
+  for (const invalid of ["constructor", "all", null, "", "../music"]) assert.equal(isDiscipline(invalid), false)
+})

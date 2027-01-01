@@ -34,6 +34,7 @@ export async function getBuildPageData() {
     navigation:
       site.navigation,
 
+    resumeUrl: site.about.resumeUrl,
     projects,
 
     wyntech,

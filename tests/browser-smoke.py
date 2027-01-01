@@ -38,7 +38,9 @@ class Fixture(BaseHTTPRequestHandler):
                          hero_title='Professional services', hero_subtitle='Fixture introduction',
                          is_active=True, contact_email='test@example.test')]
         elif path.path.endswith('/resume_versions'):
-            rows = [dict(id=self.resume_id)] if self.resume_published else []
+            if self.resume_published and query.get('is_active') == ['eq.true']:
+                rows = [dict(id=self.resume_id, discipline=kind) for kind in ['technology', 'music', 'athletics']
+                        if query.get('discipline', ['eq.' + kind]) == ['eq.' + kind]]
         elif path.path.endswith('/projects'):
             rows = [dict(id='sonisphere', title='Sonisphere', slug='sonisphere', description='Interactive music visualization', tech=['Web Audio'], image_url=None, live_url='https://www.sonisphere.dev', github_url='https://github.com/dgoodwyn1005/Sonisphere', year=None, world='build')]
         elif path.path.endswith('/company_services'):
@@ -112,7 +114,24 @@ try:
         assert published_resume.body().startswith(b'%PDF-1.4')
         assert published_resume.headers['content-type'] == 'application/pdf'
         assert 'no-store' in published_resume.headers['cache-control']
+        for path, kind in [('/resume.pdf', 'technology'), ('/music-resume.pdf', 'music'), ('/athletics-resume.pdf', 'athletics')]:
+            response = page.request.get('http://127.0.0.1:3001' + path + '?download=1')
+            assert response.status == 200 and 'attachment' in response.headers['content-disposition']
+            if kind != 'technology':
+                assert kind in response.headers['content-disposition']
+        page.goto('http://127.0.0.1:3001/')
+        page.get_by_text('View résumés', exact=True).click()
+        for path in ['/resume.pdf','/music-resume.pdf','/athletics-resume.pdf']:
+            assert page.locator('.dg-home a[href="' + path + '"]').is_visible()
+        for route, expected in [('/build', ['/resume.pdf']), ('/music', ['/music-resume.pdf']),
+                                ('/life', ['/athletics-resume.pdf']),
+                                ('/career', ['/resume.pdf', '/music-resume.pdf', '/athletics-resume.pdf'])]:
+            page.goto('http://127.0.0.1:3001' + route)
+            assert page.locator('main a[download]').evaluate_all('(links) => links.map(a => a.pathname)') == expected
         Fixture.resume_published = False
+        for path in ['/music-resume.pdf','/athletics-resume.pdf']:
+            assert page.request.get('http://127.0.0.1:3001' + path).status == 404
+        print('PASS résumé selection, downloads and unpublished disciplines')
         print('PASS published resume uses only the active version, with no public archive selector')
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))

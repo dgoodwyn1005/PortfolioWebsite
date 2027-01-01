@@ -1,6 +1,9 @@
+import { publishedDisciplines } from "@/lib/resume-server"
+import { ResumeLinks } from "@/components/resume-links"
+import { visibleResumes } from "@/lib/resume"
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowUpRight, ArrowLeft, FileText } from "lucide-react"
+import { ArrowUpRight, ArrowLeft } from "lucide-react"
 import { MobileActionBar } from "@/components/mobile-action-bar"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
@@ -20,6 +23,7 @@ export default async function CareerPage() {
   const [site, projects] = await Promise.all([getHomeSiteContent(true), getProjectsByWorld("build", true)])
   const flagship = projects.find(isSonisphere)
   const resume = publicResumeUrl(site.about.resumeUrl)
+  const kinds = visibleResumes(await publishedDisciplines(), resume)
   return (
     <>
       <div className="print:hidden"><Navbar logo={site.navigation.logo} linkedinUrl={site.navigation.linkedinUrl} /></div>
@@ -31,11 +35,11 @@ export default async function CareerPage() {
           <p className="mt-4 text-xl font-medium sm:text-2xl">Software developer · Computer Science</p>
           <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">{availability}</p><p className="mt-2 text-sm text-muted-foreground">Richmond, Virginia · Open to international relocation · Flexible work arrangements</p>
           <div className="mt-6 flex flex-wrap gap-3 print:hidden">
-            {resume && <a href={resume} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-semibold text-background"><FileText className="size-4" aria-hidden="true" /> View résumé <ArrowUpRight className="size-4" aria-hidden="true" /></a>}
+            <ResumeLinks kinds={kinds} tech={resume} />
             <Link href="/#contact" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border px-5 text-sm font-medium">Career inquiries <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
             {site.navigation.linkedinUrl && <a href={site.navigation.linkedinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border px-5 text-sm font-medium">LinkedIn <ArrowUpRight className="size-4" aria-hidden="true" /></a>}
           </div>
-          {!resume && <p className="mt-4 text-sm text-muted-foreground print:hidden">Contact me for my current résumé.</p>}
+          {!kinds.length && <p className="mt-4 text-sm text-muted-foreground print:hidden">Contact me for my current résumé.</p>}
         </header>
         <section className="grid gap-4 border-b border-border py-8 sm:grid-cols-[1fr_2fr] print:break-inside-avoid">
           <h2 className="text-lg font-semibold">Education</h2>

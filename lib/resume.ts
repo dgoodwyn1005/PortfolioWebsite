@@ -21,3 +21,17 @@ export function resumeObjectPath(id: string) {
   if (!VERSION_ID.test(id)) throw new Error("Invalid version ID")
   return id + ".pdf"
 }
+
+export const disciplines = ["technology", "music", "athletics"] as const
+export type Discipline = typeof disciplines[number]
+export const names = { technology: "Technology", music: "Music", athletics: "Athletics" }
+export function isDiscipline(value: unknown): value is Discipline {
+  return disciplines.some(item => item === value)
+}
+export function resumePath(kind: Discipline) {
+  return kind === "technology" ? RESUME_PATH : "/" + kind + "-resume.pdf"
+}
+
+export function visibleResumes(active: Discipline[], tech: string | null) {
+  return disciplines.filter(kind => active.includes(kind) || (kind === "technology" && tech))
+}

@@ -1,9 +1,19 @@
 # Résumé manager
 
-Admin → Publish → Résumé Manager. Upload a PDF of at most 3 MiB, give it a version label, and save privately. Review the downloaded PDF before choosing Publish. Restoring an older edition republishes it without overwriting any file. Unpublish clears the active link but retains all documents.
+Open **Admin → Publish → Résumé manager** and select Technology, Music or Athletics. Upload a trusted PDF up to 3 MiB, label it, save privately and select Preview to check it in a new tab. Publish only after review. Each discipline has its own history, timestamps and public edition. Restore republishes an older version. Unpublish removes just that discipline from public access. Switching tabs resets unsaved form inputs.
 
-The permanent public URL is https://www.deshawngoodwyn.com/resume.pdf. The public route reads only the selected active version; query parameters do not select archives. The existing homepage and career links use the site setting updated atomically by the publication function. The public route does not cache PDF bytes. Archived downloads and mutations require an administrator session. Both version metadata and files remain private in Supabase. No permanent deletion action is exposed.
+| Discipline | Public PDF | Contextual link |
+| --- | --- | --- |
+| Technology | /resume.pdf | Build |
+| Music | /music-resume.pdf | Music |
+| Athletics | /athletics-resume.pdf | Life |
 
-Migration: scripts/026_resume_versions.sql creates private storage, restricted metadata, and a service-role-only publication function. Apply before deploying. The server must have its existing Supabase service-role/secret environment variable. A file uploaded before an ambiguous database failure may remain privately orphaned; reconcile privately instead of blindly deleting it. Review storage usage periodically. Upload checks size, type, extension and PDF signature; this is not a malware scanner. Only upload trusted documents.
+Home shows a chooser when multiple editions are live. Career lists published editions with Technology first. Managed URLs support ?download=1 and ignore archive IDs. External technology links remain unchanged until managed publication. Vercel Analytics event resume_intent records discipline and view/download clicks only, not successful transfers. No filenames or visitor data are passed in the event.
 
-Existing external résumé URLs remain unchanged until managed publication; external files and copies already downloaded by others cannot be recalled. No résumé has been uploaded as part of the release. Tests use isolated fixtures and rolled-back database publication records, not real résumé files.
+## Release order
+
+1. Test scripts/029_resume_disciplines.sql on an isolated database with migration 026 and one active synthetic PDF metadata record. Run tests/resume-publication.sql against that database only. It rolls back changes.
+2. After owner approval, apply 029 once before deploying the application. Existing records default to technology. The old publication function remains technology-only. No files move. Do not publish any additional discipline until the new app is live. Older builds expect one active row overall.
+3. Verify the published /resume.pdf and the two unpublished routes (404), then publish the other PDFs individually when ready. Before rolling the application back, unpublish Music and Athletics using the new manager. Existing downloaded copies and external URLs cannot be revoked.
+
+Storage and metadata remain private. The server needs its existing Supabase service role or secret key. A failed upload may leave an orphaned private object after an ambiguous database error. Reconcile privately before deleting anything. Header and size checks do not scan for malware.
